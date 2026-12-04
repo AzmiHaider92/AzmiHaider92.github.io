@@ -34,3 +34,49 @@ if (viewer && typeof viewer.showModal === 'function') {
   });
   viewer.addEventListener('close', () => opener?.focus());
 }
+
+const grid = document.querySelector('.photo-grid');
+if (grid) {
+  const figures = Array.from(grid.children);
+  let lastColumnCount;
+  function arrangeRows() {
+    const count = window.matchMedia('(max-width: 32rem)').matches ? 1
+      : window.matchMedia('(max-width: 50rem)').matches ? 2 : 3;
+    if (count === lastColumnCount) return;
+    lastColumnCount = count;
+    const units = [];
+    figures.forEach(figure => {
+      const pair = figure.dataset.photoPair;
+      const previous = units.at(-1);
+      if (count > 1 && pair && previous?.[0].dataset.photoPair === pair) previous.push(figure);
+      else units.push([figure]);
+      const image = figure.querySelector('img');
+      figure.style.setProperty('--photo-ratio', Number(image.getAttribute('width')) / Number(image.getAttribute('height')));
+    });
+    const rows = [];
+    let row = [];
+    function finishRow() {
+      if (!row.length) return;
+      // Avoid an isolated full-width photo at a row boundary.
+      if (count > 1 && row.length === 1 && rows.length) rows.at(-1).push(...row);
+      else rows.push(row);
+      row = [];
+    }
+    units.forEach(unit => {
+      if (row.length + unit.length > count) finishRow();
+      row.push(...unit);
+      if (row.length === count) finishRow();
+    });
+    finishRow();
+    grid.replaceChildren(...rows.map(items => {
+      const container = document.createElement('div');
+      container.className = 'photo-row';
+      container.append(...items);
+      return container;
+    }));
+    grid.classList.add('photo-grid--rows');
+  }
+  arrangeRows();
+  window.matchMedia('(max-width: 32rem)').addEventListener('change', arrangeRows);
+  window.matchMedia('(max-width: 50rem)').addEventListener('change', arrangeRows);
+}
