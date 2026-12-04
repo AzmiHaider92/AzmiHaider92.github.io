@@ -17,3 +17,8 @@
 .viewer-caption { margin: .75rem 0 0; color: var(--muted); text-align: center; font-size: .9rem; }
 @media (max-width: 50rem) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 32rem) { .photography { width: calc(100% - 2rem); } .photo-grid { grid-template-columns: 1fr; } }
+
+@media (min-width: 32.001rem) {
+  .photo-row .photo-shell { flex-grow: .6; }
+  .photo-row .photo-shell img { aspect-ratio: 3 / 5; object-fit: cover; }
+}
