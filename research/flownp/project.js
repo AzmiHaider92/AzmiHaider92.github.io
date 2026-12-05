@@ -1,22 +1,29 @@
-const budgetButtons = [...document.querySelectorAll('[data-steps]')];
-const flowSamples = document.getElementById('flownp-samples');
-const directSamples = document.getElementById('dflownp-samples');
-const budgetStatus = document.getElementById('budget-status');
+const samplingBudgets = [1, 2, 4, 8, 16, 32];
+for (const comparison of document.querySelectorAll('[data-comparison]')) {
+  const budgetButtons = [...comparison.querySelectorAll('[data-steps]')];
+  const samples = [...comparison.querySelectorAll('[data-samples]')];
+  const budgetStatus = comparison.querySelector('[data-budget-status]');
+  comparison.querySelector('.budget-controls').hidden = false;
 
-document.querySelector('.budget-controls').hidden = false;
-for (const button of budgetButtons) {
-  button.addEventListener('click', () => {
-    const steps = button.dataset.steps;
-    const label = `${steps} sampling ${steps === '1' ? 'step' : 'steps'}`;
-    flowSamples.src = `./figures/flownp-${steps}.webp`;
-    directSamples.src = `./figures/dflownp-${steps}.webp`;
-    flowSamples.alt = `Four FlowNP posterior samples at ${label}.`;
-    directSamples.alt = `Four D-FlowNP posterior samples at ${label}.`;
-    for (const option of budgetButtons) {
-      option.setAttribute('aria-pressed', String(option === button));
-    }
-    budgetStatus.textContent = `${steps} ${steps === '1' ? 'step = 1 network evaluation' : `steps = ${steps} network evaluations`} per sample. Results from the paper; four samples per model.`;
-  });
+  for (const button of budgetButtons) {
+    button.addEventListener('click', () => {
+      const steps = Number(button.dataset.steps);
+      const row = samplingBudgets.indexOf(steps);
+      const label = `${steps} sampling ${steps === 1 ? 'step' : 'steps'}`;
+      for (const image of samples) {
+        if (image.dataset.pattern) {
+          image.src = image.dataset.pattern.replace('{steps}', String(steps));
+        } else if (image.hasAttribute('data-sprite')) {
+          image.style.transform = `translateY(-${row * 100 / samplingBudgets.length}%)`;
+        }
+        image.alt = `Four ${image.dataset.samples} ${comparison.dataset.comparison} posterior samples at ${label}.`;
+      }
+      for (const option of budgetButtons) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      budgetStatus.textContent = `${steps} ${steps === 1 ? 'step = 1 network evaluation' : `steps = ${steps} network evaluations`} per sample. Results from the paper; four samples per model.`;
+    });
+  }
 }
 
 const copyButton = document.querySelector('.copy-button');

@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows">
   <meta property="og:description" content="FlowNP and D-FlowNP: expressive uncertainty over functions, with efficient one-step and few-step posterior sampling. Accepted in MLST, 2026.">
-  <meta property="og:image" content="https://azmihaider92.github.io/research/flownp/figures/thumbnail.webp">
+  <meta property="og:image" content="https://azmihaider92.github.io/research/flownp/figures/thumbnail.svg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows">
   <meta name="citation_author" content="Haider, Azmi">
@@ -130,9 +130,20 @@
       </div>
     </section>
 
+    <section class="section alt" id="functions">
+      <div class="container">
+        <h2>Coherent functions with fewer evaluations</h2>
+        <p>When observations are sparse, many functions can explain them. Samples should preserve this uncertainty as well as the structure of the underlying process. On 1D Gaussian-process tasks, D-FlowNP retains smooth, diverse samples at low budgets, where a coarse FlowNP solver can collapse toward the mean.</p>
+        <figure class="figure">
+          <a class="figure-scroll" href="./figures/gp-samples.webp"><img src="./figures/gp-samples.webp" width="1800" height="1108" loading="lazy" alt="Two Gaussian-process regression examples. Each compares ground-truth posterior samples, FlowNP and D-FlowNP across six increasing sampling budgets."></a>
+          <figcaption><strong>Two regression tasks with the same context for both models.</strong> Each group shows the ground-truth posterior, FlowNP and D-FlowNP. Rows correspond to 1, 2, 4, 8, 16 and 32 steps, from top to bottom. With the Euler solver used here, each step uses one function evaluation (NFE).</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="teaser" aria-labelledby="teaser-title">
       <div class="container wide">
-        <div class="comparison">
+        <div class="comparison" data-comparison="CelebA">
           <h2 id="teaser-title">Sparse observations. <span>Diverse samples in a single step.</span></h2>
           <p class="comparison-intro">The same observed pixels, the same sampling budget. Compare FlowNP and D-FlowNP.</p>
           <div class="sample-grid">
@@ -142,11 +153,11 @@
             </figure>
             <figure>
               <figcaption>FlowNP</figcaption>
-              <img id="flownp-samples" src="./figures/flownp-1.webp" width="761" height="193" alt="Four FlowNP posterior samples at 1 sampling step.">
+              <img id="flownp-samples" data-samples="FlowNP" data-pattern="./figures/flownp-{steps}.webp" src="./figures/flownp-1.webp" width="761" height="193" alt="Four FlowNP posterior samples at 1 sampling step.">
             </figure>
             <figure>
               <figcaption class="direct-label">D-FlowNP</figcaption>
-              <img id="dflownp-samples" src="./figures/dflownp-1.webp" width="765" height="193" alt="Four D-FlowNP posterior samples at 1 sampling step.">
+              <img id="dflownp-samples" data-samples="D-FlowNP" data-pattern="./figures/dflownp-{steps}.webp" src="./figures/dflownp-1.webp" width="765" height="193" alt="Four D-FlowNP posterior samples at 1 sampling step.">
             </figure>
           </div>
           <div class="budget-controls" hidden>
@@ -160,46 +171,42 @@
               <button type="button" data-steps="32" aria-pressed="false">32</button>
             </div>
           </div>
-          <p class="comparison-note" id="budget-status" role="status">1 step = 1 network evaluation per sample. Results from the paper; four samples per model.</p>
+          <p class="comparison-note" id="budget-status" data-budget-status role="status">1 step = 1 network evaluation per sample. Results from the paper; four samples per model.</p>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="functions">
-      <div class="container">
-        <h2>Coherent functions with fewer evaluations</h2>
-        <p>When observations are sparse, many functions can explain them. Samples should preserve this uncertainty as well as the structure of the underlying process. On 1D Gaussian-process tasks, D-FlowNP retains smooth, diverse samples at low budgets, where a coarse FlowNP solver can collapse toward the mean.</p>
-        <figure class="figure">
-          <a class="figure-scroll" href="./figures/gp-samples.webp"><img src="./figures/gp-samples.webp" width="1800" height="1108" loading="lazy" alt="Two Gaussian-process regression examples. Each compares ground-truth posterior samples, FlowNP and D-FlowNP across six increasing sampling budgets."></a>
-          <figcaption><strong>Two regression tasks with the same context for both models.</strong> Each group shows the ground-truth posterior, FlowNP and D-FlowNP. Rows correspond to 1, 2, 4, 8, 16 and 32 steps, from top to bottom. With the Euler solver used here, each step uses one function evaluation (NFE).</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="physical-fields">
-      <div class="container">
-        <h2>Preserving detail under small sampling budgets</h2>
-        <p>The same reduction in inference cost applies to physical fields. Given sparse observations, D-FlowNP preserves coherent structures and sample diversity at low step counts, where coarse FlowNP sampling can become noisy or over-smoothed.</p>
-        <p class="field-key">Each row uses 1, 2, 4, 8, 16 or 32 steps, from top to bottom. Ground truth and context appear at the left of each grid.</p>
-        <div class="field-grid">
-        <figure class="figure field-example">
-          <h3>Black-hole imaging</h3>
-          <div class="model-labels" aria-hidden="true"><span>GT / Context</span><span>FlowNP</span><span>D-FlowNP</span></div>
-          <div class="field-with-steps">
-            <a class="figure-scroll" href="./figures/black-hole.webp"><img src="./figures/black-hole.webp" width="1600" height="1047" loading="lazy" alt="Black-hole imaging: ground truth and sparse context at left, FlowNP samples in the middle and D-FlowNP samples at right. Rows show 1, 2, 4, 8, 16 and 32 sampling steps."></a>
-            <div class="step-labels" aria-hidden="true"><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span></div>
+    <section class="teaser" id="physical-fields" aria-labelledby="black-hole-title">
+      <div class="container wide">
+        <div class="comparison" data-comparison="Black-hole imaging">
+          <h2 id="black-hole-title">Black-hole imaging. <span>Coherent samples with fewer steps.</span></h2>
+          <p class="comparison-intro">Simulated accretion disks from sparse observations. Compare both models at the same sampling budget.</p>
+          <div class="sample-grid">
+            <figure class="context-samples">
+              <figcaption>Ground truth · Context</figcaption>
+              <img src="./figures/black-hole-context.webp" width="440" height="216" loading="lazy" alt="Simulated black-hole ground truth beside the sparse observed pixels given to both models.">
+            </figure>
+            <figure>
+              <figcaption>FlowNP</figcaption>
+              <div class="sample-window" style="aspect-ratio: 1332 / 329"><img data-samples="FlowNP" data-sprite src="./figures/black-hole-flownp.webp" width="888" height="1316" loading="lazy" alt="Four FlowNP black-hole posterior samples at 1 sampling step."></div>
+            </figure>
+            <figure>
+              <figcaption class="direct-label">D-FlowNP</figcaption>
+              <div class="sample-window" style="aspect-ratio: 1320 / 329"><img data-samples="D-FlowNP" data-sprite src="./figures/black-hole-dflownp.webp" width="880" height="1316" loading="lazy" alt="Four D-FlowNP black-hole posterior samples at 1 sampling step."></div>
+            </figure>
           </div>
-          <figcaption><strong>Simulated accretion disks.</strong> D-FlowNP retains diverse ring structures even with a single network evaluation.</figcaption>
-        </figure>
-        <figure class="figure field-example">
-          <h3>Navier–Stokes</h3>
-          <div class="model-labels" aria-hidden="true"><span>GT / Context</span><span>FlowNP</span><span>D-FlowNP</span></div>
-          <div class="field-with-steps">
-            <a class="figure-scroll" href="./figures/navier-stokes.webp"><img src="./figures/navier-stokes.webp" width="1600" height="1025" loading="lazy" alt="Navier–Stokes: ground truth and sparse context at left, FlowNP samples in the middle and D-FlowNP samples at right. Rows show 1, 2, 4, 8, 16 and 32 sampling steps."></a>
-            <div class="step-labels" aria-hidden="true"><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span></div>
+          <div class="budget-controls" hidden>
+            <span id="black-hole-budget-label">Sampling steps</span>
+            <div class="budget-options" role="group" aria-labelledby="black-hole-budget-label">
+              <button type="button" data-steps="1" aria-pressed="true">1</button>
+              <button type="button" data-steps="2" aria-pressed="false">2</button>
+              <button type="button" data-steps="4" aria-pressed="false">4</button>
+              <button type="button" data-steps="8" aria-pressed="false">8</button>
+              <button type="button" data-steps="16" aria-pressed="false">16</button>
+              <button type="button" data-steps="32" aria-pressed="false">32</button>
+            </div>
           </div>
-          <figcaption><strong>Fluid-field reconstruction.</strong> D-FlowNP better preserves spatial structure at low sampling budgets.</figcaption>
-        </figure>
+          <p class="comparison-note" data-budget-status role="status">1 step = 1 network evaluation per sample. Results from the paper; four samples per model.</p>
         </div>
       </div>
     </section>
