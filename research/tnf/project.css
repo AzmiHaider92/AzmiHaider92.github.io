@@ -1,80 +1,13 @@
-.project { --panel: #fff; }
-.project-hero {
-  margin-bottom: 2rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid var(--line);
-}
-.back-link { display: inline-block; margin-bottom: 1.2rem; font-size: .9rem; }
-.project h1 { margin-bottom: 1rem; }
-.project h1 span {
-  display: block;
-  margin-top: .55rem;
-  font-size: clamp(1.2rem, 3vw, 1.85rem);
-  font-weight: 550;
-  letter-spacing: -.02em;
-  line-height: 1.25;
-}
-.authors { font-weight: 650; }
-.authors span { display: block; color: var(--muted); font-size: .9rem; font-weight: 450; }
-.project .contact-links { margin-bottom: 0; }
-.project .contact-links a { background: white; }
-.project .contact-links a:hover { background: #edf4fc; }
-.project section + section { margin-top: 2rem; padding-top: .25rem; border-top: 1px solid var(--line); }
-.project p { max-inline-size: none; }
-.project h2 { margin: 1.2rem 0 .55rem; }
-.project figure {
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: .7rem;
-  background: var(--panel);
-}
-.project figure a { display: block; }
-.project figure img { display: block; width: 100%; }
-.project figcaption { padding: .65rem .85rem; font-size: .87rem; color: var(--muted); }
-.project figure + figure { margin-top: 1rem; }
-.reconstruction-rows { display: grid; gap: .75rem; }
-.reconstruction-rows figcaption { border-bottom: 1px solid var(--line); }
-.comparison-labels {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: .5rem 0;
-  align-items: center;
-  line-height: 1.2;
-  background: #f1f6fc;
-  color: var(--ink);
-  text-align: center;
-  font-size: clamp(.75rem, 2vw, .9rem);
-  font-weight: 650;
-}
-.project .reconstruction-chart { margin: 1rem auto 0; max-width: 43rem; }
-
-.paired-labels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.77%;
-  text-align: center;
-}
-.paired-labels h3 {
-  margin: 0;
-  padding: .55rem .15rem;
-  font-size: clamp(.8rem, 2vw, 1rem);
-}
-.paired-labels h3 span {
-  display: block;
-  color: var(--muted);
-  font-size: .8em;
-  font-weight: 500;
-}
-.paired-labels .comparison-labels {
-  column-gap: 1.205%;
-  font-size: clamp(.65rem, 1.65vw, .9rem);
-}
-
+.reconstruction-rows { display: grid; gap: 1.25rem; }
+.paired-reconstructions { overflow-x: auto; }
+.paired-reconstructions > a, .paired-labels { min-width: 760px; }
+.paired-labels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.77%; text-align: center; }
+.paired-labels h3 { margin: 0; padding: .55rem .15rem; font-size: 1rem; }
+.paired-labels h3 span { display: block; color: var(--muted); font-size: .875rem; font-weight: 500; }
+.comparison-labels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .65rem 0; align-items: center; line-height: 1.3; color: var(--text); text-align: center; font-size: .875rem; font-weight: 600; }
+.paired-labels .comparison-labels { column-gap: 1.205%; }
 .era5-reconstruction .comparison-labels { column-gap: .888%; }
-@media (max-width: 42rem) {
-  .paired-labels .comparison-labels span {
-    padding-inline: .1rem;
-    text-wrap: balance;
-  }
-}
+.reconstruction-pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: 1.5rem; margin-top: 1.5rem; }
+.reconstruction-pair .figure { margin: 0; }
+.reconstruction-pair figcaption:first-child { padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 672px) { .reconstruction-pair { grid-template-columns: minmax(0, 1fr); } }

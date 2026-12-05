@@ -1,31 +1,7 @@
-.posterior-project .demo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-.posterior-project .demo-grid figure { margin: 0; }
-.posterior-project video { display: block; width: 100%; height: auto; background: white; }
-@media (max-width: 38rem) {
-  .posterior-project .demo-grid { grid-template-columns: 1fr; }
-}
-
-.posterior-project .observation-labels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: .45rem .2rem;
-  background: #f1f6fc;
-  font-size: .85rem;
-  font-weight: 650;
-  text-align: center;
-}
-.posterior-project .posterior-equation {
-  margin: 0 0 1rem;
-  padding: .65rem .85rem;
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-  background: white;
-  font-family: Georgia, serif;
-  text-align: center;
-}
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.4rem; }
+.demo-grid .figure { margin: 0; }
+.figure video { display: block; width: 100%; height: auto; background: white; }
+.observation-labels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .6rem .2rem; color: var(--text); font-size: .875rem; font-weight: 600; text-align: center; }
+.posterior-equation { margin: 1.4rem 0; padding: 1rem .5rem; overflow-x: auto; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.15em; text-align: center; white-space: nowrap; }
+section[aria-labelledby="observations"] .figure { max-width: 32rem; margin-inline: auto; }
+@media (max-width: 608px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }

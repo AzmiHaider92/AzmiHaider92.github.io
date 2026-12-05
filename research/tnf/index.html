@@ -3,139 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokenized Neural Fields: Structured Representations of Continuous Signals</title>
   <meta name="description" content="Tokenized Neural Fields represent continuous signals with learnable tokens for sparse reconstruction, posterior sampling, and generation.">
-  <title>Tokenized Neural Fields | Azmi Haider</title>
-  <link rel="stylesheet" href="../../portfolio.css">
-  <link rel="stylesheet" href="./project.css?v=reconstruction-labels">
-  <style>
-    .reconstruction-pair {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      align-items: start;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .project .reconstruction-pair figure { margin: 0; }
-    .reconstruction-pair figcaption:first-child { border-bottom: 1px solid var(--line); }
-    @media (max-width: 42rem) {
-      .reconstruction-pair { grid-template-columns: minmax(0, 1fr); }
-    }
-  </style>
-  <link rel="stylesheet" href="../bibtex.css">
-  <script defer src="../bibtex.js"></script>
-  <link rel="stylesheet" href="/theme.css?v=3">
-  <script src="/theme.js?v=1"></script>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://azmihaider92.github.io/research/tnf/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tokenized Neural Fields: Structured Representations of Continuous Signals">
+  <meta property="og:description" content="Tokenized Neural Fields represent continuous signals with learnable tokens for sparse reconstruction, posterior sampling, and generation.">
+  <meta property="og:image" content="https://azmihaider92.github.io/research/tnf/figures/architecture.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../project-template.css">
+  <link rel="stylesheet" href="./project.css">
+  <script defer src="../project-template.js"></script>
 </head>
-<body>
+<body class="tnf-project">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header"><div class="frame header-inner">
-<a class="site-name" href="/">Azmi Haider</a>
-<nav aria-label="Main navigation"><a href="/research/" aria-current="page">Research</a><a href="/cv/">CV</a><a href="/unplugged/">Unplugged</a></nav>
-</div></header>
-  <main class="frame project" id="main">
-    <header class="project-hero">
-      <a class="back-link" href="../">← Research</a>
-      <h1>Tokenized Neural Fields<span>Structured Representations of Continuous Signals</span></h1>
-      <p class="authors">Azmi Haider · <a href="https://danrsm.github.io/">Dan Rosenbaum</a> <span>Structured Probabilistic Inference &amp; Generative Modeling Workshop at NeurIPS 2025</span></p>
-      <p class="summary">A continuous signal can be represented by a small set of learnable tokens. A shared decoder reads those tokens at any query coordinate, making the same representation useful for reconstructing sparse observations, sampling plausible completions, and generating new signals.</p>
-      <div class="contact-links" role="group" aria-label="Project resources">
-        <a href="https://openreview.net/pdf/83dc2b5e715be7e74bca948f3421c64c59170b4e.pdf">Workshop paper (PDF)</a>
-        <a href="https://github.com/AzmiHaider92/tnf">Code</a>
-        <a href="https://github.com/AzmiHaider92/tnf/blob/main/data/README.md">Data instructions</a>
-        <a href="https://github.com/AzmiHaider92/tnf/blob/main/REPRODUCE.md">Reproduce experiments</a>
+  <div class="container back-link"><a href="/research/">Back to Research</a></div>
+  <header class="hero">
+    <div class="container">
+      <h1 class="title">Tokenized Neural Fields: Structured Representations of Continuous Signals</h1>
+      <p class="venue">NeurIPS 2025 Workshop<span class="venue-detail">Structured Probabilistic Inference &amp; Generative Modeling</span></p>
+      <ul class="authors">
+        <li><a href="/">Azmi Haider</a></li>
+        <li><a href="https://danrsm.github.io/">Dan Rosenbaum</a></li>
+      </ul>
+      <p class="affiliation">University of Haifa</p>
+      <nav class="links" aria-label="Project links">
+        <a class="button" href="https://openreview.net/pdf/83dc2b5e715be7e74bca948f3421c64c59170b4e.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13v1.5h8V13H8zm0 3.5V18h8v-1.5H8z"/></svg><span>Workshop paper (PDF)</span></a>
+        <a class="button" href="https://github.com/AzmiHaider92/tnf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>Code</span></a>
+        <a class="button" href="https://github.com/AzmiHaider92/tnf/blob/main/data/README.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3V4zm1 6h16v10H4V10zm5 2v2h6v-2H9z"/></svg><span>Data instructions</span></a>
+        <a class="button" href="https://github.com/AzmiHaider92/tnf/blob/main/REPRODUCE.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13v1.5h8V13H8zm0 3.5V18h8v-1.5H8z"/></svg><span>Reproduce experiments</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section alt" aria-labelledby="overview">
+      <div class="container">
+        <h2 id="overview">Overview</h2>
+        <p>A continuous signal can be represented by a small set of learnable tokens. A shared decoder reads those tokens at any query coordinate, making the same representation useful for reconstructing sparse observations, sampling plausible completions, and generating new signals.</p>
       </div>
-    </header>
+    </section>
+    <section class="section" aria-labelledby="method">
+      <div class="container">
 
-    <section aria-labelledby="method">
       <h2 id="method">How TNF works</h2>
       <p>Each signal has its own token set. The decoder uses cross-attention to read the tokens at a given coordinate. For a new signal, the decoder stays fixed and gradient descent fits its tokens to the available coordinate–value pairs, including scattered measurements.</p>
-      <figure>
-        <a href="./figures/architecture.webp"><img src="./figures/architecture.webp" width="966" height="363" alt="A coordinate queries instance-specific tokens through a shared cross-attention decoder. During training, the reconstruction loss updates the tokens and decoder."></a>
+      <figure class="figure">
+        <a href="./figures/architecture.webp" class="figure-scroll"><img src="./figures/architecture.webp" width="966" height="363" alt="A coordinate queries instance-specific tokens through a shared cross-attention decoder. During training, the reconstruction loss updates the tokens and decoder."></a>
         <figcaption>During training, the reconstruction loss updates both the token set and the shared decoder.</figcaption>
       </figure>
-    </section>
 
-    <section aria-labelledby="reconstruction">
+      </div>
+    </section>
+    <section class="section alt" aria-labelledby="reconstruction">
+      <div class="container">
+
       <h2 id="reconstruction">Reconstruction from sparse observations</h2>
       <p>TNF fits a token set to the available measurements and uses it to reconstruct the full field. The comparisons below show how TNF and the grid baseline reconstruct the same sparse input.</p>
       <div class="reconstruction-rows">
-        <figure class="paired-reconstructions">
+        <figure class="paired-reconstructions figure">
           <div class="paired-labels">
             <div>
               <h3>Black hole <span>10% observed</span></h3>
-              <div class="comparison-labels"><span>Ground <wbr>truth</span><span>Sparse <wbr>input</span><span>TNF</span><span>Grid <wbr>baseline</span></div>
+              <div class="comparison-labels"><span>Ground <wbr>truth</wbr></span><span>Sparse <wbr>input</wbr></span><span>TNF</span><span>Grid <wbr>baseline</wbr></span></div>
             </div>
             <div>
               <h3>Navier–Stokes <span>1% observed</span></h3>
-              <div class="comparison-labels"><span>Ground <wbr>truth</span><span>Sparse <wbr>input</span><span>TNF</span><span>Grid <wbr>baseline</span></div>
+              <div class="comparison-labels"><span>Ground <wbr>truth</wbr></span><span>Sparse <wbr>input</wbr></span><span>TNF</span><span>Grid <wbr>baseline</wbr></span></div>
             </div>
           </div>
-          <a href="./figures/black-hole-navier-stokes-ground-truth.webp"><img src="./figures/black-hole-navier-stokes-ground-truth.webp" width="1352" height="664" loading="lazy" alt="Four black-hole examples on the left and four Navier–Stokes vorticity examples on the right. Each dataset shows ground truth, sparse input, TNF reconstruction, and the grid baseline in four columns."></a>
+          <a href="./figures/black-hole-navier-stokes-ground-truth.webp" class="figure-scroll"><img src="./figures/black-hole-navier-stokes-ground-truth.webp" width="1352" height="664" loading="lazy" alt="Four black-hole examples on the left and four Navier–Stokes vorticity examples on the right. Each dataset shows ground truth, sparse input, TNF reconstruction, and the grid baseline in four columns."></a>
         </figure>
       </div>
       <div class="reconstruction-pair">
-        <figure class="era5-reconstruction">
+        <figure class="era5-reconstruction figure">
           <figcaption><strong>ERA5 temperature reconstruction</strong> · 2% observed</figcaption>
-          <div class="comparison-labels"><span>Ground <wbr>truth</span><span>Sparse <wbr>input</span><span>TNF</span><span>Grid <wbr>baseline</span></div>
-          <a href="./figures/era5-four-examples.webp"><img src="./figures/era5-four-examples.webp" width="1000" height="1079" loading="lazy" alt="Ground truth, sparse observations, TNF reconstruction, and grid baseline for four ERA5 temperature fields."></a>
+          <div class="comparison-labels"><span>Ground <wbr>truth</wbr></span><span>Sparse <wbr>input</wbr></span><span>TNF</span><span>Grid <wbr>baseline</wbr></span></div>
+          <a href="./figures/era5-four-examples.webp" class="figure-scroll"><img src="./figures/era5-four-examples.webp" width="1000" height="1079" loading="lazy" alt="Ground truth, sparse observations, TNF reconstruction, and grid baseline for four ERA5 temperature fields."></a>
         </figure>
-        <figure>
+        <figure class="figure">
           <figcaption><strong>Reconstruction error by observation density</strong></figcaption>
-          <a href="./figures/sparse-fields.webp"><img src="./figures/sparse-fields.webp" width="1500" height="1463" loading="lazy" alt="Reconstruction error by observation density across four datasets, comparing TNF, three grid interpolants, and SIREN."></a>
+          <a href="./figures/sparse-fields.webp" class="figure-scroll"><img src="./figures/sparse-fields.webp" width="1500" height="1463" loading="lazy" alt="Reconstruction error by observation density across four datasets, comparing TNF, three grid interpolants, and SIREN."></a>
           <figcaption>Test mean squared error for 1D waves, black-hole images, Navier–Stokes vorticity, and ERA5.</figcaption>
         </figure>
       </div>
-    </section>
 
-    <section aria-labelledby="posterior">
+      </div>
+    </section>
+    <section class="section" aria-labelledby="posterior">
+      <div class="container">
+
       <h2 id="posterior">Posterior sampling</h2>
       <p>A learned prior over token sets lets TNF draw multiple reconstructions conditioned on the same observations. The samples show which features vary across plausible reconstructions.</p>
-      <figure>
-        <a href="./figures/posterior-samples.webp"><img src="./figures/posterior-samples.webp" width="1500" height="874" loading="lazy" alt="Rows for black-hole images, Navier–Stokes vorticity, and ERA5 show sparse observations, the posterior mean, predictive standard deviation, two samples, and ground truth."></a>
+      <figure class="figure">
+        <a href="./figures/posterior-samples.webp" class="figure-scroll"><img src="./figures/posterior-samples.webp" width="1500" height="874" loading="lazy" alt="Rows for black-hole images, Navier–Stokes vorticity, and ERA5 show sparse observations, the posterior mean, predictive standard deviation, two samples, and ground truth." class="is-wide"></a>
         <figcaption>Posterior predictions with 1–2% of points observed. The predictive standard deviation shows where reconstructions vary most.</figcaption>
       </figure>
-    </section>
 
-    <section aria-labelledby="generation">
+      </div>
+    </section>
+    <section class="section alt" aria-labelledby="generation">
+      <div class="container">
+
       <h2 id="generation">3D car generation</h2>
       <p>A Diffusion Transformer trained on car-scene token sets generates new token sets. The shared decoder maps them to 3D scenes, which can be rendered from different viewpoints.</p>
-      <figure>
-        <a href="./figures/generated-scenes.webp"><img src="./figures/generated-scenes.webp" width="670" height="380" loading="lazy" alt="Twenty generated 3D cars with varied shapes and colors."></a>
+      <figure class="figure">
+        <a href="./figures/generated-scenes.webp" class="figure-scroll"><img src="./figures/generated-scenes.webp" width="670" height="380" loading="lazy" alt="Twenty generated 3D cars with varied shapes and colors."></a>
         <figcaption>Unconditional samples from a generative model of 3D scene tokens.</figcaption>
       </figure>
-    </section>
 
-    <section aria-labelledby="specialization">
+      </div>
+    </section>
+    <section class="section" aria-labelledby="specialization">
+      <div class="container">
+
       <h2 id="specialization">Token specialization</h2>
       <p>Cross-attention maps show how individual tokens attend to similar regions across different faces and car scenes.</p>
-      <figure>
-        <a href="./figures/face-token-specialization.webp"><img src="./figures/face-token-specialization.webp" width="1200" height="400" loading="lazy" alt="Two rows of CelebA attention maps showing two different tokens across the same six faces."></a>
+      <figure class="figure">
+        <a href="./figures/face-token-specialization.webp" class="figure-scroll"><img src="./figures/face-token-specialization.webp" width="1200" height="400" loading="lazy" alt="Two rows of CelebA attention maps showing two different tokens across the same six faces." class="is-wide"></a>
         <figcaption>CelebA face specialization. Each row follows one token across six held-out faces, highlighting regions such as the area below the eyes and the mouth.</figcaption>
       </figure>
-      <figure>
-        <a href="./figures/token-specialization.webp"><img src="./figures/token-specialization.webp" width="853" height="565" loading="lazy" alt="Attention maps showing how different tokens attend to regions of cars across several scenes."></a>
+      <figure class="figure">
+        <a href="./figures/token-specialization.webp" class="figure-scroll"><img src="./figures/token-specialization.webp" width="853" height="565" loading="lazy" alt="Attention maps showing how different tokens attend to regions of cars across several scenes."></a>
         <figcaption>Each row tracks one token across multiple car scenes.</figcaption>
       </figure>
-    </section>
-    <section aria-labelledby="bibtex">
-      <div class="bibtex-header">
-        <h2 id="bibtex">BibTeX</h2>
-        <div class="contact-links">
-          <button type="button" data-copy-bibtex hidden>Copy BibTeX</button>
-        </div>
+
       </div>
-      <pre class="bibtex-entry" tabindex="0"><code>@inproceedings{haider2025tokenized,
+    </section>
+    <section class="section alt" aria-labelledby="bibtex">
+      <div class="container">
+        <h2 id="bibtex">BibTeX</h2>
+        <div class="bibtex">
+          <button type="button" class="copy-button" data-copy-target="bibtex-entry" data-copy-status="copy-status" hidden>Copy</button>
+          <pre tabindex="0"><code id="bibtex-entry">@inproceedings{haider2025tokenized,
   title     = {Tokenized Neural Fields: Structured Representations of Continuous Signals},
   author    = {Haider, Azmi and Rosenbaum, Dan},
   booktitle = {NeurIPS 2025 Workshop on Structured Probabilistic Inference \&amp; Generative Modeling},
   year      = {2025},
   url       = {https://neurips.cc/virtual/2025/loc/san-diego/125512}
 }</code></pre>
-      <p class="bibtex-status" role="status"></p>
+        </div>
+        <p id="copy-status" class="copy-status" role="status"></p>
+      </div>
     </section>
   </main>
+  <footer class="footer">
+    <div class="container">
+      <p><a href="/research/">Azmi Haider · Research</a></p>
+      <p class="credit">Page layout adapted from <a href="https://daiyral.github.io/Empirical-Bayes-Flow-Matching-for-Continuous-Cryo-EM-Heterogeneity/">EB-FM</a>, following the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> academic project page.</p>
+    </div>
+  </footer>
 </body>
 </html>
