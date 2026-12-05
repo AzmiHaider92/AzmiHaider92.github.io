@@ -327,6 +327,10 @@ sup {
 .comparison-note { margin: .85rem 0 0; }
 .training { max-width: 620px; margin: 1.75rem auto; }
 .scope-note { margin-top: 1.4rem; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); font-size: .9375rem; }
+.loss-explanation { margin-top: 2.25rem; }
+.equation { margin: 1.25rem 0; padding: .85rem .5rem; overflow-x: auto; }
+.equation math { width: max-content; min-width: 100%; margin: 0; font-size: 1.15em; }
+.loss-explanation p math { font-size: 1.05em; }
 .model-labels { display: grid; grid-template-columns: 12% 44% 44%; text-align: center; align-items: center; margin-top: 1.8rem; font-size: .875rem; font-weight: 600; }
 .figure.labelled { margin-top: .6rem; }
 .copy-button { min-height: 2.75rem; min-width: 3.75rem; }
