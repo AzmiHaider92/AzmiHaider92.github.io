@@ -35,7 +35,8 @@ if (viewer && typeof viewer.showModal === 'function') {
   viewer.addEventListener('close', () => opener?.focus());
 }
 
-const grid = document.querySelector('.photo-grid');
+// Row arrangement is exclusive to grids that explicitly opt in.
+const grid = document.querySelector('.photo-grid[data-photo-layout="rows"]');
 if (grid) {
   const figures = Array.from(grid.children);
   let lastColumnCount;
