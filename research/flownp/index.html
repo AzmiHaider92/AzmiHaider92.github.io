@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows">
   <meta property="og:description" content="FlowNP and D-FlowNP: expressive uncertainty over functions, with efficient one-step and few-step posterior sampling. Accepted in MLST, 2026.">
-  <meta property="og:image" content="https://azmihaider92.github.io/research/flownp/figures/gp-samples.webp">
+  <meta property="og:image" content="https://azmihaider92.github.io/research/flownp/figures/thumbnail.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows">
   <meta name="citation_author" content="Haider, Azmi">
@@ -58,6 +58,78 @@
   </header>
 
   <main id="main">
+    <section class="section alt" id="abstract">
+      <div class="container">
+        <h2>Abstract</h2>
+        <p class="abstract">Neural Processes (NPs) provide a flexible framework for learning distributions over functions from sparse observations. Existing approaches often face a tradeoff between expressive uncertainty modeling and efficient inference. We address this challenge with a unified flow-based framework for Neural Processes. First, we introduce Flow Neural Processes (FlowNP), which formulates conditional function generation through flow matching and learns conditional probability flows over arbitrary context and target sets. FlowNP enables coherent posterior sampling and likelihood estimation while achieving state-of-the-art performance across standard NP benchmarks. However, sample generation requires iterative ODE integration, resulting in increased inference costs. To address this limitation, we introduce Direct Flow Neural Processes (D-FlowNP), a step-amortized extension that learns large integration steps through self-consistency objectives, enabling accurate posterior sampling with substantially fewer function evaluations. We evaluate the proposed framework on synthetic Gaussian processes, image completion, weather forecasting, Navier–Stokes simulations, and black hole imaging. Across domains, FlowNP improves predictive performance and uncertainty modeling, while D-FlowNP preserves sample quality under aggressive reductions in inference cost, enabling efficient one-step and few-step generation. Together, these results establish flow matching as an effective foundation for Neural Processes and demonstrate that inference-step amortization substantially improves their practical applicability.</p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container">
+        <h2>FlowNP: learning distributions over functions</h2>
+        <p>Given a set of observed coordinate–value pairs, FlowNP learns a conditional probability flow over the values at any requested target coordinates. A Transformer jointly processes context and target tokens: the observations stay fixed, while target values evolve from Gaussian noise into coherent posterior samples.</p>
+        <figure class="figure">
+          <a class="figure-scroll" href="./figures/flownp-architecture.webp"><img src="./figures/flownp-architecture.webp" width="1800" height="555" loading="lazy" alt="FlowNP embeds context coordinates, observed values and fixed time 1, together with target coordinates, evolving values and time t. A Transformer predicts target velocities."></a>
+          <figcaption><strong>FlowNP architecture.</strong> Each token represents one context or target point. The model learns a conditional velocity field through flow matching and supports posterior sampling and likelihood estimation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section alt" id="flownp-functions">
+      <div class="container">
+        <h2>FlowNP posterior samples</h2>
+        <p>A few observed points can be consistent with many different functions. FlowNP generates joint samples at the target coordinates, capturing both the shape of plausible functions and uncertainty between the observations.</p>
+        <figure class="figure">
+          <a class="figure-scroll" href="./figures/flownp-gp.webp"><img src="./figures/flownp-gp.webp" width="1909" height="687" loading="lazy" alt="Ground-truth Gaussian-process posterior samples above FlowNP samples, for three RBF tasks and three Matérn 5/2 tasks with different context sets."></a>
+          <figcaption><strong>Conditional function generation.</strong> Ground-truth posterior samples (top) and FlowNP samples (bottom), conditioned on the black context points. The left group uses an RBF kernel; the right uses a Matérn-5/2 kernel. These two rows are taken from the paper’s Gaussian-process comparison.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="images">
+      <div class="container">
+        <h2>Image completion from sparse pixels</h2>
+        <p>Images are functions from pixel coordinates to intensity or color. Given only a subset of observed pixels, FlowNP generates multiple plausible completions, capturing uncertainty in the unobserved regions.</p>
+        <figure class="figure">
+          <a class="figure-scroll" href="./figures/emnist.webp"><img src="./figures/emnist.webp" width="1800" height="676" loading="lazy" alt="EMNIST completions from 70 observed pixels, comparing TNP, NDP and FlowNP posterior samples."></a>
+          <figcaption><strong>Conditional EMNIST generation from 70 observed pixels.</strong> Ground truth and context appear on the left, followed by samples from TNP, NDP and FlowNP. Timings are those reported for this experiment in the paper.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section alt" id="weather">
+      <div class="container">
+        <h2>Weather fields from partial observations</h2>
+        <p>FlowNP also models multivariate weather snapshots from ERA5. Coordinates specify locations, and values contain temperature, pressure and two wind components. Conditional samples recover spatial structure while reflecting the information supplied by the context.</p>
+        <figure class="figure">
+          <a class="figure-scroll" href="./figures/era5-20-context.webp"><img src="./figures/era5-20-context.webp" width="1800" height="500" loading="lazy" alt="ERA5 temperature predictions, temperature error and wind predictions from FlowNP with 20 context locations."></a>
+          <figcaption><strong>20 observed locations.</strong> Predicted temperature, temperature error and wind vectors for a held-out weather snapshot.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a class="figure-scroll" href="./figures/era5-200-context.webp"><img src="./figures/era5-200-context.webp" width="1800" height="500" loading="lazy" alt="ERA5 temperature predictions, temperature error and wind predictions from FlowNP with 200 context locations."></a>
+          <figcaption><strong>200 observed locations.</strong> A more densely observed held-out example. The paper evaluates both sparse and dense context settings.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="dflownp">
+      <div class="container">
+        <h2>Fewer steps with Direct Flow Neural Processes</h2>
+        <p>FlowNP captures expressive conditional distributions, but each sample requires integrating the learned probability flow. Direct Flow Neural Processes (D-FlowNP) reduce this cost by learning to take larger steps along the flow.</p>
+        <p>D-FlowNP additionally conditions the network on the desired step size Δt and learns to approximate longer transitions directly. A self-consistency objective trains one coarse student step to agree with two finer steps of an exponential-moving-average teacher.</p>
+        <figure class="figure">
+          <a class="figure-scroll" href="./figures/dflownp-architecture.webp"><img src="./figures/dflownp-architecture.webp" width="1800" height="431" loading="lazy" alt="D-FlowNP adds the requested integration step size to the token embedding, keeping the Transformer backbone unchanged."></a>
+          <figcaption><strong>A step-conditioned extension.</strong> Adding Δt to the embedding lets a single model support different sampling budgets with the same Transformer backbone.</figcaption>
+        </figure>
+        <figure class="figure training">
+          <a class="figure-scroll" href="./figures/step-training.webp"><img src="./figures/step-training.webp" width="1800" height="1053" loading="lazy" alt="Two teacher evaluations at step size delta t define the target for a single student evaluation at step size two delta t."></a>
+          <figcaption><strong>Amortize the integration step.</strong> The step-consistency loss is added to the flow-matching objective, enabling accurate one-step and few-step posterior sampling.</figcaption>
+        </figure>
+        <p class="scope-note">The acceleration targets posterior sampling. FlowNP likelihood estimation uses fine integration of the continuous velocity field and its divergence; the paper does not claim accelerated few-step likelihood evaluation.</p>
+      </div>
+    </section>
+
     <section class="teaser" aria-labelledby="teaser-title">
       <div class="container wide">
         <div class="comparison">
@@ -93,35 +165,6 @@
       </div>
     </section>
 
-    <section class="section alt" id="abstract">
-      <div class="container">
-        <h2>Abstract</h2>
-        <p class="abstract">Neural Processes (NPs) provide a flexible framework for learning distributions over functions from sparse observations. Existing approaches often face a tradeoff between expressive uncertainty modeling and efficient inference. We address this challenge with a unified flow-based framework for Neural Processes. First, we introduce Flow Neural Processes (FlowNP), which formulates conditional function generation through flow matching and learns conditional probability flows over arbitrary context and target sets. FlowNP enables coherent posterior sampling and likelihood estimation while achieving state-of-the-art performance across standard NP benchmarks. However, sample generation requires iterative ODE integration, resulting in increased inference costs. To address this limitation, we introduce Direct Flow Neural Processes (D-FlowNP), a step-amortized extension that learns large integration steps through self-consistency objectives, enabling accurate posterior sampling with substantially fewer function evaluations. We evaluate the proposed framework on synthetic Gaussian processes, image completion, weather forecasting, Navier–Stokes simulations, and black hole imaging. Across domains, FlowNP improves predictive performance and uncertainty modeling, while D-FlowNP preserves sample quality under aggressive reductions in inference cost, enabling efficient one-step and few-step generation. Together, these results establish flow matching as an effective foundation for Neural Processes and demonstrate that inference-step amortization substantially improves their practical applicability.</p>
-      </div>
-    </section>
-
-    <section class="section" id="method">
-      <div class="container">
-        <h2>From observations to a distribution over functions</h2>
-        <p>Given a set of observed coordinate–value pairs, FlowNP learns a conditional probability flow over the values at any requested target coordinates. A Transformer jointly processes context and target tokens: the observations stay fixed, while target values evolve from Gaussian noise into coherent posterior samples.</p>
-        <figure class="figure">
-          <a class="figure-scroll" href="./figures/flownp-architecture.webp"><img src="./figures/flownp-architecture.webp" width="1800" height="555" loading="lazy" alt="FlowNP embeds context coordinates, observed values and fixed time 1, together with target coordinates, evolving values and time t. A Transformer predicts target velocities."></a>
-          <figcaption><strong>FlowNP architecture.</strong> Each token represents one context or target point. The model learns a conditional velocity field through flow matching and supports posterior sampling and likelihood estimation.</figcaption>
-        </figure>
-        <h3>Learn large steps with D-FlowNP</h3>
-        <p>Standard sampling requires repeated ODE evaluations. D-FlowNP additionally conditions the network on the desired step size Δt and learns to approximate longer transitions directly. A self-consistency objective trains one coarse student step to agree with two finer steps of an exponential-moving-average teacher.</p>
-        <figure class="figure">
-          <a class="figure-scroll" href="./figures/dflownp-architecture.webp"><img src="./figures/dflownp-architecture.webp" width="1800" height="431" loading="lazy" alt="D-FlowNP adds the requested integration step size to the token embedding, keeping the Transformer backbone unchanged."></a>
-          <figcaption><strong>A step-conditioned extension.</strong> Adding Δt to the embedding lets a single model support different sampling budgets with the same Transformer backbone.</figcaption>
-        </figure>
-        <figure class="figure training">
-          <a class="figure-scroll" href="./figures/step-training.webp"><img src="./figures/step-training.webp" width="1800" height="1053" loading="lazy" alt="Two teacher evaluations at step size delta t define the target for a single student evaluation at step size two delta t."></a>
-          <figcaption><strong>Amortize the integration step.</strong> The step-consistency loss is added to the flow-matching objective, enabling accurate one-step and few-step posterior sampling.</figcaption>
-        </figure>
-        <p class="scope-note">The acceleration targets posterior sampling. FlowNP likelihood estimation uses fine integration of the continuous velocity field and its divergence; the paper does not claim accelerated few-step likelihood evaluation.</p>
-      </div>
-    </section>
-
     <section class="section alt" id="functions">
       <div class="container">
         <h2>Coherent functions with fewer evaluations</h2>
@@ -133,36 +176,31 @@
       </div>
     </section>
 
-    <section class="section" id="images">
+    <section class="section" id="physical-fields">
       <div class="container">
-        <h2>Image completion from sparse pixels</h2>
-        <p>Images are functions from pixel coordinates to intensity or color. Given only a subset of observed pixels, FlowNP generates multiple plausible completions, capturing uncertainty in the unobserved regions.</p>
-        <figure class="figure">
-          <a class="figure-scroll" href="./figures/emnist.webp"><img src="./figures/emnist.webp" width="1800" height="676" loading="lazy" alt="EMNIST completions from 70 observed pixels, comparing TNP, NDP and FlowNP posterior samples."></a>
-          <figcaption><strong>Conditional EMNIST generation from 70 observed pixels.</strong> Ground truth and context appear on the left, followed by samples from TNP, NDP and FlowNP. Timings are those reported for this experiment in the paper.</figcaption>
+        <h2>Preserving detail under small sampling budgets</h2>
+        <p>The same reduction in inference cost applies to physical fields. Given sparse observations, D-FlowNP preserves coherent structures and sample diversity at low step counts, where coarse FlowNP sampling can become noisy or over-smoothed.</p>
+        <p class="field-key">Each row uses 1, 2, 4, 8, 16 or 32 steps, from top to bottom. Ground truth and context appear at the left of each grid.</p>
+        <div class="field-grid">
+        <figure class="figure field-example">
+          <h3>Black-hole imaging</h3>
+          <div class="model-labels" aria-hidden="true"><span>GT / Context</span><span>FlowNP</span><span>D-FlowNP</span></div>
+          <div class="field-with-steps">
+            <a class="figure-scroll" href="./figures/black-hole.webp"><img src="./figures/black-hole.webp" width="1600" height="1047" loading="lazy" alt="Black-hole imaging: ground truth and sparse context at left, FlowNP samples in the middle and D-FlowNP samples at right. Rows show 1, 2, 4, 8, 16 and 32 sampling steps."></a>
+            <div class="step-labels" aria-hidden="true"><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span></div>
+          </div>
+          <figcaption><strong>Simulated accretion disks.</strong> D-FlowNP retains diverse ring structures even with a single network evaluation.</figcaption>
         </figure>
-        <h3>Preserving detail under small sampling budgets</h3>
-        <p>On CelebA, D-FlowNP maintains sharper, more diverse completions at small step counts. At one step, its reported FID is 64.65, compared with 115.42 for FlowNP; lower is better.</p>
-        <div class="model-labels" aria-hidden="true"><span>Ground truth<br>Context</span><span>FlowNP</span><span>D-FlowNP</span></div>
-        <figure class="figure labelled">
-          <a class="figure-scroll" href="./figures/celeba.webp"><img src="./figures/celeba.webp" width="1800" height="1161" loading="lazy" alt="Full CelebA comparison: ground truth and observed pixels on the left, four FlowNP samples in the center and four D-FlowNP samples on the right. Rows increase from 1 to 32 steps."></a>
-          <figcaption>Rows show 1, 2, 4, 8, 16 and 32 sampling steps, from top to bottom. The interactive comparison above displays individual rows from this figure.</figcaption>
+        <figure class="figure field-example">
+          <h3>Navier–Stokes</h3>
+          <div class="model-labels" aria-hidden="true"><span>GT / Context</span><span>FlowNP</span><span>D-FlowNP</span></div>
+          <div class="field-with-steps">
+            <a class="figure-scroll" href="./figures/navier-stokes.webp"><img src="./figures/navier-stokes.webp" width="1600" height="1025" loading="lazy" alt="Navier–Stokes: ground truth and sparse context at left, FlowNP samples in the middle and D-FlowNP samples at right. Rows show 1, 2, 4, 8, 16 and 32 sampling steps."></a>
+            <div class="step-labels" aria-hidden="true"><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span></div>
+          </div>
+          <figcaption><strong>Fluid-field reconstruction.</strong> D-FlowNP better preserves spatial structure at low sampling budgets.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="section alt" id="weather">
-      <div class="container">
-        <h2>Weather fields from partial observations</h2>
-        <p>FlowNP also models multivariate weather snapshots from ERA5. Coordinates specify locations, and values contain temperature, pressure and two wind components. Conditional samples recover spatial structure while reflecting the information supplied by the context.</p>
-        <figure class="figure">
-          <a class="figure-scroll" href="./figures/era5-20-context.webp"><img src="./figures/era5-20-context.webp" width="1800" height="500" loading="lazy" alt="ERA5 temperature predictions, temperature error and wind predictions from FlowNP with 20 context locations."></a>
-          <figcaption><strong>20 observed locations.</strong> Predicted temperature, temperature error and wind vectors for a held-out weather snapshot.</figcaption>
-        </figure>
-        <figure class="figure">
-          <a class="figure-scroll" href="./figures/era5-200-context.webp"><img src="./figures/era5-200-context.webp" width="1800" height="500" loading="lazy" alt="ERA5 temperature predictions, temperature error and wind predictions from FlowNP with 200 context locations."></a>
-          <figcaption><strong>200 observed locations.</strong> A more densely observed held-out example. The paper evaluates both sparse and dense context settings.</figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 

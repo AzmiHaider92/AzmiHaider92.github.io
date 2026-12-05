@@ -327,6 +327,13 @@ sup {
 .scope-note { margin-top: 1.4rem; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); font-size: .9375rem; }
 .model-labels { display: grid; grid-template-columns: 12% 44% 44%; text-align: center; align-items: center; margin-top: 1.8rem; font-size: .875rem; font-weight: 600; }
 .figure.labelled { margin-top: .6rem; }
+.field-key { color: var(--muted); font-size: .9375rem; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.field-example { min-width: 0; }
+.field-example h3 { margin: 0 0 .6rem; text-align: center; }
+.field-example .model-labels { margin: 0 2rem .4rem 0; font-size: .875rem; }
+.field-with-steps { display: grid; grid-template-columns: minmax(0, 1fr) 1.65rem; gap: .35rem; }
+.step-labels { display: grid; grid-template-rows: repeat(6, 1fr); align-items: center; text-align: center; color: var(--muted); font-size: .875rem; }
 .copy-button { min-height: 2.75rem; min-width: 3.75rem; }
 .bibtex pre { padding-top: 3.8rem; }
 .copy-status { min-height: 1.5rem; margin-top: .5rem; font-size: .875rem; color: var(--muted); }
@@ -334,6 +341,7 @@ sup {
 .credit { font-size: .875rem; }
 
 @media (max-width: 640px) {
+  .field-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .sample-grid { grid-template-columns: 1fr; gap: 1rem; }
   .sample-grid .context-samples { width: 45%; max-width: 190px; margin-inline: auto; }
   .sample-grid figcaption { margin-bottom: .35rem; }
