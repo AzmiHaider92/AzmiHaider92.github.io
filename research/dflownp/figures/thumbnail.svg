@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+<title id="title">Direct Flow Neural Processes</title><desc id="desc">Conceptual illustration of a learned large flow step replacing many small numerical integration steps.</desc>
+<rect width="640" height="420" rx="20" fill="#f2f7fc"/>
+<path d="M66 325C245 345 295 75 566 90" fill="none" stroke="#74a9d8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="111.88" cy="323.70" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="152.95" cy="310.60" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="190.77" cy="288.32" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="226.93" cy="259.43" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="263.00" cy="226.52" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="300.57" cy="192.20" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="341.20" cy="159.05" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="386.49" cy="129.66" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="438.00" cy="106.63" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<circle cx="497.31" cy="92.54" r="7" fill="#1f4d75" stroke="#f2f7fc" stroke-width="3"/>
+<path d="M66 325Q400 380 566 90" fill="none" stroke="#f07c70" stroke-width="7" stroke-linecap="round"/>
+<path d="M542 103L566 90L568 119" fill="none" stroke="#f07c70" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="66" cy="325" r="16" fill="white" stroke="#1f4d75" stroke-width="5"/>
+<circle cx="566" cy="90" r="17" fill="#85c9c8" stroke="white" stroke-width="5"/>
+</svg>
