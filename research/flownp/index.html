@@ -81,8 +81,8 @@
         <h2>FlowNP posterior samples</h2>
         <p>A few observed points can be consistent with many different functions. FlowNP generates joint samples at the target coordinates, capturing both the shape of plausible functions and uncertainty between the observations.</p>
         <figure class="figure">
-          <a class="figure-scroll" href="./figures/flownp-gp.webp"><img src="./figures/flownp-gp.webp" width="1909" height="687" loading="lazy" alt="Ground-truth Gaussian-process posterior samples above FlowNP samples, for three RBF tasks and three Matérn 5/2 tasks with different context sets."></a>
-          <figcaption><strong>Conditional function generation.</strong> Ground-truth posterior samples (top) and FlowNP samples (bottom), conditioned on the black context points. The left group uses an RBF kernel; the right uses a Matérn-5/2 kernel. These two rows are taken from the paper’s Gaussian-process comparison.</figcaption>
+          <a class="figure-scroll" href="./figures/flownp-gp-full.webp"><img class="is-wide" src="./figures/flownp-gp-full.webp" width="1909" height="1597" loading="lazy" alt="Full Gaussian-process comparison: ground truth, ANP, TNP, NDP and FlowNP from top to bottom, with RBF tasks on the left and Matérn 5/2 tasks on the right."></a>
+          <figcaption><strong>Conditional function generation.</strong> Rows show ground truth, ANP, TNP, NDP and FlowNP, from top to bottom, conditioned on the black context points. The left group uses an RBF kernel; the right uses a Matérn-5/2 kernel. ANP represents local predictive variance with shaded regions, while TNP, NDP and FlowNP generate coherent posterior functions. Timings are those reported for this experiment in the paper.</figcaption>
         </figure>
       </div>
     </section>
@@ -94,6 +94,10 @@
         <figure class="figure">
           <a class="figure-scroll" href="./figures/emnist.webp"><img src="./figures/emnist.webp" width="1800" height="676" loading="lazy" alt="EMNIST completions from 70 observed pixels, comparing TNP, NDP and FlowNP posterior samples."></a>
           <figcaption><strong>Conditional EMNIST generation from 70 observed pixels.</strong> Ground truth and context appear on the left, followed by samples from TNP, NDP and FlowNP. Timings are those reported for this experiment in the paper.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a class="figure-scroll" href="./figures/celeba-flownp.webp"><img class="is-wide" src="./figures/celeba-flownp.webp" width="2048" height="2048" loading="lazy" alt="Eight CelebA image-completion tasks: ground-truth faces in the first row, sparse observed pixels in the second row, and six FlowNP posterior completions per image in the remaining rows."></a>
+          <figcaption><strong>CelebA completion from sparse pixels.</strong> Each column shows a different image: ground truth in the top row, observed pixels in the second row, and six FlowNP posterior samples below.</figcaption>
         </figure>
       </div>
     </section>
