@@ -87,6 +87,15 @@
 <link rel="icon" href="/favicon.ico?v=ayn-20261212" sizes="any">
 <link rel="icon" href="/favicon.svg?v=ayn-20261212" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ayn-20261212">
+<style>
+.research-lecture { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid var(--line); border-radius: .65rem; }
+.research-lecture h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.research-lecture p { margin: 0; color: var(--muted); font-size: .95rem; }
+.lecture-link { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: .4rem; color: var(--accent); font-weight: 650; text-decoration: none; }
+.lecture-link:hover { background: var(--surface); }
+.research .posters { width: 85%; max-width: 54rem; margin: 0 auto 1.75rem; }
+@media (max-width: 40rem) { .research-lecture { align-items: flex-start; flex-direction: column; } .research .posters { width: 95%; } }
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -96,6 +105,10 @@
 </div></header>
   <main class="frame research" id="main">
     <h1 id="research">Research</h1>
+<section class="research-lecture" aria-labelledby="lecture-heading">
+  <div><h2 id="lecture-heading">Research lecture</h2><p>Latent posterior sampling, Tokenized Neural Fields, and FlowNP / D-FlowNP.</p></div>
+  <a class="lecture-link" href="/research/lecture/">Open lecture</a>
+</section>
 <figure class="posters">
 <img
     src="/horizontalposters.png"
@@ -180,4 +193,5 @@
   </main>
 </body>
 </html>
+
 
