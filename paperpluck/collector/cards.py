@@ -63,7 +63,7 @@ def ask(i, call=call):
 
 def order(items, hot=()):
     """Papers people are most likely to see come first: trending ones, then the best of each topic in turn."""
-    todo = [i for i in items if i["kind"] == "paper" and len(i.get("text") or "") > 250 and not i.get("card") and not i.get("nocard")]
+    todo = [i for i in items if i["kind"] == "paper" and len(i.get("text") or "") > 250 and len(i["text"]) != 500 and not i.get("card") and not i.get("nocard")]
     strength = lambda i, t: i["rel"].get(t, 0) * (0.35 + 0.65 * i["quality"])
     lists = [sorted((i for i in todo if bool(i.get("venue")) == v), key=lambda i: -strength(i, t)) for t in sorted({t for i in todo for t in i["rel"]}) for v in (True, False)]
     queue = [i for p in hot for i in todo if i["id"] == p] + [l[n] for n in range(10) for l in lists if n < len(l)] + sorted(todo, key=lambda i: -i["quality"])
