@@ -1,0 +1,39 @@
+{
+ "topics": [
+  {"id":"diffusion","name":"Diffusion and flows","about":"Diffusion models, flow matching, rectified flow, score-based generative modelling, fast sampling and guidance.","arxiv":"abs:\"flow matching\" OR abs:\"diffusion model\" OR abs:\"flow map\"",
+   "terms":{"flow matching":1.4,"flow-matching":1.4,"diffusion":1.0,"rectified flow":1.4,"flow map":1.2,"score-based":1.2,"denoising":0.7,"consistency model":1.1,"generative model":0.7,"generative modelling":0.8,"generative modeling":0.8,"linked flows":0.8}},
+  {"id":"fields","name":"Continuous signals","about":"Neural fields, implicit neural representations, coordinate networks and tokenized representations of continuous signals.","arxiv":"abs:\"implicit neural representation\" OR abs:\"neural field\" OR abs:\"neural fields\"",
+   "terms":{"implicit neural":1.6,"neural field":1.6,"continuous signal":1.4,"coordinate-based":1.0,"nerf":1.0,"radiance field":1.1,"continuous function":0.9,"continuous representation":1.2,"signal processing":0.7,"gaussian splatting":0.6,"tokenized neural":1.2}},
+  {"id":"inference","name":"Amortized inference","about":"Amortized and simulation-based inference, neural posterior estimation, neural processes, variational and Bayesian inference.","arxiv":"abs:\"amortized inference\" OR abs:\"simulation-based inference\" OR abs:\"neural posterior\" OR abs:\"neural processes\"",
+   "terms":{"amortized":1.6,"amortised":1.6,"simulation-based inference":1.5,"neural posterior":1.4,"posterior":0.8,"neural process":1.3,"bayesian":0.8,"variational":0.8,"probabilistic inference":1.2,"reward tilting":0.6}},
+  {"id":"vision","name":"3D and reconstruction","about":"Computer vision for 3D reconstruction, view synthesis, matching, depth, meshes and inverse problems.","arxiv":"cat:cs.CV AND (abs:\"3D reconstruction\" OR abs:\"view synthesis\" OR abs:\"inverse problems\")",
+   "terms":{"3d":0.8,"reconstruct":0.9,"view synthesis":1.2,"mesh":0.7,"depth estimation":1.0,"bundle adjustment":1.1,"inverse problem":1.2,"parametric head":0.9,"image":0.35,"visual":0.35,"rendering":0.7,"pixel":0.5,"4d":0.7,"panorama":0.8}},
+  {"id":"representation","name":"Representation learning","about":"Self-supervised learning, joint-embedding predictive architectures, visual encoders and comparing learned representations.","arxiv":"abs:\"self-supervised\" AND (cat:cs.CV OR cat:cs.LG) AND abs:\"representation learning\"",
+   "terms":{"jepa":1.5,"self-supervised":1.3,"representation learning":1.5,"representations":0.8,"latent prediction":1.1,"encoder":0.7,"embedding":0.6,"contrastive":1.0,"latent":0.4}},
+  {"id":"video","name":"Video and world models","about":"Video generation, interactive world models and learned simulators.","arxiv":"abs:\"world model\" OR abs:\"video generation\"",
+   "terms":{"world model":1.5,"world modeling":1.5,"video":0.9,"simulator":0.7,"physical dynamics":0.8,"interactive":0.3}},
+  {"id":"llm","name":"Language models","about":"Large language models, reasoning, reinforcement learning post-training, decoding and diffusion language models.","arxiv":"cat:cs.CL AND (abs:\"reasoning model\" OR abs:\"post-training\")",
+   "terms":{"language model":1.3,"llm":1.2,"reasoning":0.9,"decoding":0.6,"diffusion language":0.7,"tokens":0.4,"post-training":0.9}},
+  {"id":"agents","name":"Agents","about":"LLM agents, harnesses, agent memory, tool use and coding agents.","arxiv":"abs:\"LLM agents\" OR abs:\"agent harness\"",
+   "terms":{"agent":1.2,"harness":1.0,"tool use":0.8,"self-improvement":0.8,"computer use":0.8}},
+  {"id":"robotics","name":"Robotics","about":"Robot learning, manipulation, vision-language-action policies.","arxiv":"cat:cs.RO AND abs:\"policy\" AND abs:\"manipulation\"",
+   "terms":{"robot":1.4,"manipulation":0.9,"embodied":1.0,"vision-language-action":1.3}},
+  {"id":"theory","name":"Learning theory","about":"Generalization, learnability, optimization and mathematical theory of neural networks.","arxiv":"cat:stat.ML AND (abs:\"generalization bound\" OR abs:\"sample complexity\")",
+   "terms":{"learnability":1.6,"theory":1.0,"generalization":0.8,"generalisation":0.8,"bound":0.5,"infinitely wide":1.2,"propagation of chaos":1.3,"minimum description length":1.3,"guarantee":0.5,"conjecture":0.6}}
+ ],
+ "feeds": [
+  {"name":"Sander Dieleman","url":"https://sander.ai/feed.xml"},
+  {"name":"Lil'Log","url":"https://lilianweng.github.io/index.xml"},
+  {"name":"fast.ai","url":"https://www.fast.ai/index.xml"},
+  {"name":"Hugging Face blog","url":"https://huggingface.co/blog/feed.xml"},
+  {"name":"BAIR blog","url":"https://bair.berkeley.edu/blog/feed.xml"},
+  {"name":"Google Research","url":"https://research.google/blog/rss/"},
+  {"name":"Google DeepMind","url":"https://deepmind.google/blog/rss.xml"},
+  {"name":"Ahead of AI","url":"https://magazine.sebastianraschka.com/feed"},
+  {"name":"The Gradient","url":"https://thegradient.pub/rss/"}
+ ],
+ "hn_queries": ["diffusion model","flow matching","neural network","LLM","computer vision","world model","machine learning","Bayesian inference"],
+ "hn_skip_domains": ["twitter.com","x.com","github.com","nytimes.com","washingtonpost.com","reuters.com","bloomberg.com","theguardian.com","youtube.com","techcrunch.com","theverge.com","cnbc.com","wsj.com","ft.com","bbc.com","bbc.co.uk"],
+ "openreview_venues": ["NeurIPS 2026 oral","NeurIPS 2026 spotlight","ICLR 2027 oral","ICML 2026 oral"],
+ "exclude_arxiv": ["2612.12185"]
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperPluck</title>
+<meta name="claude:search" content="A daily reading page for AI research. Interest toggles at the top choose what it looks for; a plot shows every match by age and score, followed by today's five, conference papers, widely read articles, tutorials and workshop deadlines. Each entry cites its sources. A trending papers feed or research radar.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Names and values follow azmihaider92.github.io (portfolio.css, theme.css) */
+:root{color-scheme:light dark;--ink:light-dark(#202733,#e3e9f1);--muted:light-dark(#515b69,#a9b7c9);--accent:light-dark(#174e86,#91c4ff);--line:light-dark(#dce3ea,#354253);--background:light-dark(#fbfcfe,#111820);--hover:light-dark(#edf4fc,#26394e);--field:light-dark(#174e86,#0e3157);--sky:#b9d8f7;--pick:#ff9b8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--background);color:var(--ink);font:1rem/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{width:min(100% - 2.5rem,74rem);margin-inline:auto}
+a{color:var(--accent);text-underline-offset:.17em}
+h1,h2,h3,p{margin:0}h2{font-size:1.65rem;line-height:1.15;letter-spacing:-.02em}
+h3{font-size:1.1rem;line-height:1.3;font-weight:600;letter-spacing:-.005em;overflow-wrap:break-word}h3 a{color:var(--ink);text-decoration:none}h3 a:hover{color:var(--accent);text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--field);color:#fff;padding-block:1.4rem 0}
+.top :focus-visible{outline-color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem}
+h1{font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+.bar p{color:var(--sky);flex:1 1 16rem}
+#savedBtn{border:0;background:none;color:#fff;font-weight:600;min-height:44px;padding:0 .2rem;text-decoration:underline;text-underline-offset:.2em}
+#topics{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;border:0}
+.chip{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem .95rem;border:1.5px solid rgb(255 255 255/.42);border-radius:99px;background:none;color:#fff;font-weight:500}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed=true]{background:#fff;border-color:#fff;color:#123f6d;font-weight:600}
+.chip span{font-size:.875rem;font-weight:400;font-variant-numeric:tabular-nums;opacity:.8}
+#add{display:inline-flex}
+#add input{width:11.5rem;min-height:44px;padding:0 1rem;border:1.5px dashed rgb(255 255 255/.5);border-radius:99px;background:none;color:#fff;font:inherit}
+#add input::placeholder{color:var(--sky);opacity:1}
+#plot{position:relative;margin-top:.8rem}
+#plot svg{display:block;width:100%;height:clamp(200px,29vw,300px);overflow:visible}
+#plot text{fill:var(--sky);font-size:13px}#plot .lab{fill:#fff;font-weight:600;font-size:14px}
+.dot{cursor:pointer;transition:cy .45s,opacity .3s}
+#tip{position:absolute;z-index:2;max-width:270px;padding:.55rem .75rem;border-radius:.4rem;background:#fff;color:#202733;font-size:.875rem;line-height:1.35;pointer-events:none;box-shadow:0 4px 16px rgb(0 20 50/.3)}
+.cap{padding:.35rem 0 1.1rem;color:var(--sky);font-size:.9rem}
+.cap i{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--pick);margin-right:.3em}
+</style>
+<header class="top"><div class="w">
+ <div class="bar"><h1>PaperPluck</h1><p>What’s worth reading in AI, tuned to your interests.</p><button id="savedBtn" aria-pressed="false">Saved (0)</button></div>
+ <div id="topics" role="group" aria-label="Research interests"></div>
+ <div id="plot"><svg role="img" aria-label="Every matching item, placed by age and score. The same items are listed below."></svg><div id="tip" hidden></div></div>
+ <p class="cap"><i></i>Today’s five. Higher means a stronger pick, further right means newer. Click a dot to jump to it.</p>
+</div></header>
+
+<style>
+main{padding-block:2.2rem 3.5rem}
+section{margin-bottom:3rem;scroll-margin-top:1rem}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;padding-bottom:.8rem;border-bottom:2px solid var(--ink)}
+.sh p{color:var(--muted)}
+.it{padding-block:1.1rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.it.flash{animation:f 1.6s}@keyframes f{0%,40%{background:var(--hover)}}
+.sum{margin-top:.35rem;max-width:68ch}
+.by{margin-top:.3rem;color:var(--muted);font-size:.92rem}
+.why{margin-top:.4rem;font-size:.92rem;color:var(--muted)}
+.why b{color:var(--ink);font-weight:600}
+.act{display:flex;gap:1.1rem;margin-top:.1rem}
+.act button,.act a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-size:.92rem;font-weight:600;text-decoration:none}
+.act button:hover,.act a:hover{text-decoration:underline}
+#five .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}
+#five .it:first-child{grid-column:1/-1;padding-block:1.6rem 1rem}
+#five .it:first-child h3{font-size:clamp(1.75rem,4vw,2.9rem);line-height:1.08;max-width:24ch;letter-spacing:-.025em;font-weight:700}
+#five .it:first-child .sum{font-size:1.15rem;margin-top:.8rem}
+#five .it:first-child .why{margin-top:.9rem;font-size:1rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}
+#workshops .it{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem}
+.due strong{display:block;font-size:1.65rem;line-height:1.1;letter-spacing:-.02em}
+.due{color:var(--muted);font-size:.92rem;line-height:1.35}
+.more{margin-top:1rem;min-height:44px;padding:0 1.1rem;border:1.5px solid var(--line);border-radius:.4rem;background:none;color:var(--accent);font-weight:600}
+.more:hover{border-color:var(--accent);background:var(--hover)}
+.none{padding:1.4rem 0;color:var(--muted);max-width:60ch}
+@media(max-width:52rem){#five .g,.two{grid-template-columns:1fr}}
+@media(max-width:34rem){#workshops .it{grid-template-columns:1fr;gap:.6rem}#topics{gap:.4rem}.chip{padding-inline:.75rem;font-size:.9rem}.chip span{display:none}#add input{width:9.5rem;font-size:16px}}
+</style>
+<main class="w" id="list"><p class="none">Loading today’s reading…</p></main>
+<style>
+footer{border-top:1px solid var(--line);padding-block:1.6rem 3rem;color:var(--muted);font-size:.95rem}
+footer p{max-width:75ch;margin-bottom:.7rem}footer summary{cursor:pointer;min-height:44px;color:var(--accent);font-weight:600}
+</style>
+<footer><div class="w">
+ <p id="stamp"></p>
+ <details><summary>How items are chosen</summary>
+ <p>Three things decide the order. Match: how closely the title and abstract fit the interests you switched on. Evidence: conference awards, community votes, reader points, citations and code. Each one adds to the score, and a missing one never counts against an item. Freshness: papers fade within weeks, conference papers and articles within months, tutorials over a year or more.</p>
+ <p>Today’s five also avoids repeating the same subject. Papers too new to have any votes can still appear when they match closely, and they are labelled as such.</p>
+ <p>Your interests, saved and hidden items stay in this browser.</p></details>
+ <button class="more" id="unhide" hidden>Bring back hidden items</button>
+ <p style="margin-top:1rem">Thank you to arXiv for use of its open access interoperability. Citation data from <a href="https://www.semanticscholar.org/?utm_source=api">Semantic Scholar</a>.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), KEY='paper-signal-v1', DAY=864e5;
+const DEFAULT_ON=['diffusion','fields','inference','vision','representation'];
+const HALF={paper:25,conference:90,article:100,tutorial:400};      // days until freshness halves
+let st={on:DEFAULT_ON,own:[],saved:{},hidden:[]}, feed=null, open={}, savedOnly=false, raf=0, lastY=null;
+try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const link=u=>/^https?:\/\//.test(u||'')?esc(u):'#';
+const local=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const age=i=>Math.max(0,(Date.now()-local(i.date))/DAY);
+const fmt=(s,o)=>local(s).toLocaleDateString('en',o);
+const when=i=>i.precision=='month'||age(i)>300?fmt(i.date,{month:'long',year:'numeric'}):fmt(i.date,{month:'long',day:'numeric'});
+
+/* ---- ranking ---- */
+const own=(i,w)=>{const q=w.toLowerCase();return i.title.toLowerCase().includes(q)?.95:(i.summary+' '+(i.text||'')).toLowerCase().includes(q)?.7:0};
+function match(i){                                  // best interest counts fully, a second one adds a little
+  const all=[...st.on.map(t=>[t,i.rel[t]||0]),...st.own.filter(o=>o.on).map(o=>[o.w,own(i,o.w)])].sort((a,b)=>b[1]-a[1]);
+  if(!all.length){const b=Object.entries(i.rel).sort((a,b)=>b[1]-a[1])[0];return{r:.8,main:b?.[0],hits:[]}}
+  return{r:Math.min(1,all[0][1]+.15*(all[1]?.[1]||0)),main:all[0][0],hits:all.filter(a=>a[1]>=.35).slice(0,2).map(a=>a[0])};
+}
+function rank(items){
+  return items.map(i=>{
+    const m=match(i),h=HALF[i.kind=='paper'&&i.venue?'conference':i.kind]||100,fresh=.5**(age(i)/h);
+    return{...i,m,score:m.r*(.3+.7*i.quality)*(.45+.55*fresh)};
+  }).filter(i=>i.m.r>=.35).sort((a,b)=>b.score-a.score);
+}
+function pickFive(list){                            // greedy, with a penalty for repeating a subject, format or author
+  const pool=list.filter(i=>i.kind!='workshop'),out=[],n={};
+  while(out.length<5&&pool.length){
+    const v=i=>i.score*.72**(n[i.m.main]||0)*(i.kind=='tutorial'?.5:.88)**(n[i.kind]||0)*.6**(n['by'+i.by]||0);
+    const b=pool.reduce((a,c)=>v(c)>v(a)?c:a);
+    pool.splice(pool.indexOf(b),1);out.push(b);
+    for(const k of[b.m.main,b.kind,'by'+b.by])n[k]=(n[k]||0)+1;
+  }
+  return out;
+}
+
+/* ---- drawing ---- */
+const name=t=>feed.topics.find(x=>x.id==t)?.name||t;
+function row(i){
+  const ev=i.evidence.map(e=>e.source=='arXiv'&&e.label=='Listed on arXiv'
+    ?`New on <a href="${link(e.url)}">arXiv</a>, no votes yet`:`<b>${esc(e.label)}</b>, <a href="${link(e.url)}">${esc(e.source)}</a>`).join('; ');
+  const meta=[i.kind[0].toUpperCase()+i.kind.slice(1)+(i.by?' by '+esc(i.by):''),when(i)].join(', ');
+  const body=`<h3><a href="${link(i.url)}">${esc(i.title)}</a></h3>${i.summary?`<p class="sum">${esc(i.summary)}</p>`:''}
+   <p class="by">${i.kind=='workshop'?esc(`${i.venue}, ${i.place}, ${i.when}`):meta}</p>
+   <p class="why">${ev}${i.m.hits.length?`. Matches ${i.m.hits.map(h=>esc(name(h))).join(' and ')}`:''}</p>
+   <div class="act"><button data-save="${esc(i.id)}" aria-pressed="${!!st.saved[i.id]}">${st.saved[i.id]?'Saved':'Save'}</button>${i.code?`<a href="${link(i.code)}">Code</a>`:''}<button data-hide="${esc(i.id)}">Hide</button></div>`;
+  if(i.kind!='workshop')return`<article class="it" id="i-${esc(i.id)}">${body}</article>`;
+  const d=Math.ceil((local(i.due)-Date.now())/DAY);
+  return`<article class="it" id="i-${esc(i.id)}"><div class="due">${d>=0?`<strong>${d} days</strong>${esc(i.dueNote)} ${fmt(i.due,{month:'short',day:'numeric'}).replace(' ','&nbsp;')}`:`<strong>Closed</strong>Workshop runs ${esc(i.when)}`}</div><div>${body}</div></article>`;
+}
+function section(id,title,note,list,n,cls=''){
+  if(!list.length)return'';
+  const show=open[id]?list:list.slice(0,n);
+  return`<section id="${id}"><div class="sh"><h2>${title}</h2><p>${note}</p></div><div class="${cls}">${show.map(row).join('')}</div>${list.length>show.length?`<button class="more" data-more="${id}">Show ${list.length-show.length} more</button>`:''}</section>`;
+}
+function chips(items){
+  const n=f=>items.filter(f).length;
+  $('#topics').innerHTML=feed.topics.map(t=>`<button class="chip" data-topic="${esc(t.id)}" title="${esc(t.about)}" aria-pressed="${st.on.includes(t.id)}">${esc(t.name)} <span>${n(i=>(i.rel[t.id]||0)>=.35)}</span></button>`).join('')
+   +st.own.map((o,k)=>`<button class="chip" data-own="${k}" aria-pressed="${o.on}" title="Your own interest. Press Delete to remove it.">${esc(o.w)} <span>${n(i=>own(i,o.w)>0)}</span></button>`).join('')
+   +`<form id="add"><input id="addIn" aria-label="Add your own interest" placeholder="Add an interest" maxlength="40" enterkeyhint="done"></form>`;
+}
+function draw(){
+  const items=feed.items.filter(i=>!st.hidden.includes(i.id)&&(i.kind!='workshop'||local(i.ends)>=Date.now()-DAY));
+  const kept=Object.keys(st.saved).length;
+  $('#savedBtn').textContent=savedOnly?'Back to today':`Saved (${kept})`;$('#savedBtn').setAttribute('aria-pressed',savedOnly);
+  chips(items);
+  const all=rank(items),five=pickFive(all),rest=all.filter(i=>!five.includes(i));
+  plot(all.filter(i=>i.kind!='workshop'),five);
+  $('#unhide').hidden=!st.hidden.length;
+  if(savedOnly){
+    const s=Object.values(st.saved).map(i=>({...i,m:match(i)}));
+    $('#list').innerHTML=section('saved','Saved','Kept in this browser',s,99,'two')||'<p class="none">Nothing saved yet. Press Save on anything you want to come back to.</p>';return;
+  }
+  const by=f=>rest.filter(f);
+  $('#list').innerHTML=(five.length?`<section id="five"><div class="sh"><h2>Today’s five</h2><p>${new Date().toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})}. Read these and you’re done.</p></div><div class="g">${five.map(row).join('')}</div></section>`
+    :'<p class="none">Nothing matches these interests yet. Switch on another one above, or add your own.</p>')
+   +section('conferences','From the conferences','Award winners, orals and accepted papers',by(i=>i.kind=='paper'&&i.venue),6,'two')
+   +section('papers','New papers','What the community is voting for, plus close matches from arXiv',by(i=>i.kind=='paper'&&!i.venue),8,'two')
+   +section('articles','Articles people are reading','Widely shared posts and blogs worth following',by(i=>i.kind=='article'),6,'two')
+   +section('tutorials','Tutorials','For learning something properly',by(i=>i.kind=='tutorial'),6,'two')
+   +section('workshops','Workshops','Next deadline first',by(i=>i.kind=='workshop').sort((a,b)=>(local(a.due)<Date.now())-(local(b.due)<Date.now())||(a.due<b.due?-1:1)),6);
+}
+
+/* ---- the plot: items are samples, the curve is the signal through them ---- */
+const MAX=600,ax=a=>1-Math.log1p(Math.min(a,MAX)/3)/Math.log1p(MAX/3);
+function plot(list,five){
+  const svg=$('#plot svg'),W=svg.clientWidth||900,H=svg.clientHeight||260,T=26,B=H-26,top=Math.max(.5,...list.map(i=>i.score));
+  const X=i=>14+ax(age(i))*(W-36),Y=s=>B-s/top*(B-T)*.94;
+  const pts=list.map(i=>({i,x:X(i),y:Y(i.score)}));
+  const N=140,h=W*.028+8,ys=Array.from({length:N+1},(_,k)=>{const x=k/N*W;let s=0;for(const p of pts)s+=((p.i.score/top)*Math.exp(-((x-p.x)**2)/(2*h*h)))**5;return s**.2});const peak=Math.max(1,...ys);ys.forEach((s,k)=>ys[k]=B-s/peak*(B-T)*.96);
+  const path=v=>'M'+v.map((y,k)=>(k/N*W).toFixed(1)+','+y.toFixed(1)).join('L');
+  const ticks=[[1,'Today'],[7,'1 week'],[30,'1 month'],[120,'4 months'],[400,'1 year']];
+  const used=[];let labs='';
+  for(const f of five){const p=pts.find(p=>p.i.id==f.id);let t=f.title.split(/[:?]/)[0];const cap=W<600?20:34;if(t.length>cap)t=t.slice(0,cap).replace(/\s+\S*$/,'')+'…';
+    const w=t.length*7.4,end=p.x+w>W-8,x=end?Math.min(W-4,p.x+6):p.x,y=p.y-13,b=[end?x-w:x,y-14,end?x:x+w,y+4];
+    if(b[0]<0||used.some(u=>b[0]<u[2]+6&&b[2]>u[0]-6&&b[1]<u[3]&&b[3]>u[1])||pts.some(q=>q!=p&&q.x>b[0]&&q.x<b[2]&&q.y>b[1]-5&&q.y<b[3]+5))continue;
+    used.push(b);labs+=`<text class="lab" x="${x}" y="${y}" text-anchor="${end?'end':'start'}">${esc(t)}</text>`}
+  const hot=new Set(five.map(f=>f.id));
+  svg.innerHTML=`<path class="a" fill="#fff" opacity=".09"/><path class="c" fill="none" stroke="#b9d8f7" stroke-width="2"/>
+   ${ticks.map(([d,l])=>{const x=14+ax(d-1)*(W-36);return`<text x="${x}" y="${H-4}" text-anchor="${d==1?'end':'middle'}">${l}</text>`}).join('')}
+   ${pts.sort((a,b)=>hot.has(a.i.id)-hot.has(b.i.id)).map(p=>`<circle class="dot" data-i="${esc(p.i.id)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(4+5*p.i.quality).toFixed(1)}" fill="${hot.has(p.i.id)?'#ff9b8a':'#fff'}" stroke="#174e86" stroke-width="1.5"/>`).join('')}${labs}`;
+  const c=svg.querySelector('.c'),a=svg.querySelector('.a'),set=v=>{c.setAttribute('d',path(v));a.setAttribute('d',path(v)+`L${W},${B}L0,${B}Z`)};
+  cancelAnimationFrame(raf);const from=lastY;lastY=ys;
+  if(!from||matchMedia('(prefers-reduced-motion:reduce)').matches)return set(ys);
+  set(from);const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-(1-k)**3;set(ys.map((y,n)=>from[n]+(y-from[n])*e));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+}
+function jump(id){
+  let el=document.getElementById('i-'+id);
+  if(!el){savedOnly=false;for(const s of['conferences','papers','articles','tutorials'])open[s]=1;draw();el=document.getElementById('i-'+id)}
+  el?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});el?.classList.add('flash');
+}
+
+/* ---- events ---- */
+$('#plot').addEventListener('click',e=>{const d=e.target.closest('.dot');if(d)jump(d.dataset.i)});
+$('#plot').addEventListener('pointerover',e=>{
+  const d=e.target.closest('.dot'),t=$('#tip');if(!d){t.hidden=true;return}
+  const i=feed.items.find(i=>i.id==d.dataset.i),W=$('#plot').clientWidth,x=+d.getAttribute('cx'),y=+d.getAttribute('cy');
+  t.textContent=`${i.title} (${when(i)})`;t.hidden=false;t.style.left=Math.max(0,Math.min(W-t.offsetWidth,x-t.offsetWidth/2))+'px';t.style.top=(y+16)+'px';
+});
+$('#plot').addEventListener('pointerleave',()=>$('#tip').hidden=true);
+const refocus=s=>document.querySelector(s)?.focus({preventScroll:true});
+$('#topics').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.topic){const t=b.dataset.topic;st.on=st.on.includes(t)?st.on.filter(x=>x!=t):[...st.on,t];keep();draw();refocus(`[data-topic="${t}"]`)}
+  else{const k=+b.dataset.own;st.own[k].on=!st.own[k].on;keep();draw();refocus(`[data-own="${k}"]`)}
+});
+$('#topics').addEventListener('keydown',e=>{const k=e.target.dataset?.own;if(k!=null&&/Delete|Backspace/.test(e.key)){e.preventDefault();st.own.splice(+k,1);keep();draw();refocus('#addIn')}});
+$('#topics').addEventListener('submit',e=>{e.preventDefault();const w=$('#addIn').value.trim();if(w.length<2)return;if(!st.own.some(o=>o.w.toLowerCase()==w.toLowerCase()))st.own.push({w,on:true});keep();draw();refocus('#addIn')});
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{save,hide,more}=b.dataset;
+  if(save){if(st.saved[save])delete st.saved[save];else{const{text,...i}=feed.items.find(i=>i.id==save);st.saved[save]=i}keep();draw();refocus(`[data-save="${CSS.escape(save)}"]`)}
+  if(hide){if(savedOnly)delete st.saved[hide];else st.hidden.push(hide);keep();draw()}
+  if(more){open[more]=1;draw()}
+});
+$('#savedBtn').addEventListener('click',()=>{savedOnly=!savedOnly;draw()});
+$('#unhide').addEventListener('click',()=>{st.hidden=[];keep();draw()});
+let width=0;const ro=new ResizeObserver(()=>{const w=$('#plot').clientWidth;if(feed&&w!=width){width=w;lastY=null;draw()}});
+
+fetch('data/feed.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(f=>{
+  feed=f;const bad=Object.entries(f.status||{}).filter(([,v])=>v==null).map(([k])=>k);
+  $('#stamp').textContent=`Updated ${new Date(f.updated).toLocaleString('en',{dateStyle:'long',timeStyle:'short'})}.`+(bad.length?` These sources didn’t respond last time: ${bad.join(', ')}.`:'');
+  ro.observe($('#plot'));draw();
+}).catch(()=>{$('#list').innerHTML='<p class="none">The reading list didn’t load. Reload the page, and if it happens again check that data/feed.json exists.</p>'});
+}
+</script>
+</body>
+</html>
