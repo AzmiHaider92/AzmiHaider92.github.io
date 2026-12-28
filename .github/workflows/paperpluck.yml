@@ -1,54 +1,66 @@
 name: Update PaperPluck
-on:
-  schedule:
-    - cron: "17 4 * * *"   # every day, 04:17 UTC
-  workflow_dispatch:
-    inputs:
-      minutes: { description: Minutes to spend finding pictures, default: "40" }
-permissions:
-  contents: write
-  pages: write
-concurrency: paperpluck
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
-  update:
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Install the embedding model (the collector still works without it)
-        continue-on-error: true
-        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
-      - name: Install picture tools
-        run: pip install pillow playwright pyyaml && playwright install --with-deps chromium
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers pillow pyyaml
+      - env: { PICTURE_MINUTES: "8", TEXT_LIMIT: "4000" }
+        run: python paperpluck/collector/collect.py
+      - uses: actions/upload-artifact@v4
+        with: { name: feed, path: "paperpluck/data\npaperpluck/img" }
+  cards:
+    needs: collect
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: feed, path: paperpluck }
       - name: Start the free summary model (papers keep a sentence from their abstract without it)
-        continue-on-error: true
         run: |
           B=https://github.com/ggml-org/llama.cpp/releases
           T=$(curl -fsSL $B/latest/download/nightly-tag.txt)
           mkdir -p ~/llama && curl -fsSL $B/download/$T/llama-$T-bin-ubuntu-x64.tar.gz | tar xz -C ~/llama
           S=$(find ~/llama -name llama-server -type f | head -1)
           nohup "$S" -hf unsloth/gemma-4-E4B-it-GGUF:Q4_K_M --no-mmproj -c 4096 -np 1 -t 4 --reasoning-budget 0 --jinja --port 8080 > ~/llama.log 2>&1 &
-      - name: Collect and rank
-        env:
-          CARDS: 1
-          CARD_MINUTES: ${{ inputs.minutes || 40 }}
-          PICTURE_MINUTES: ${{ inputs.minutes || 40 }}
-          S2_API_KEY: ${{ secrets.S2_API_KEY }}   # optional
-        run: python paperpluck/collector/collect.py
-      - name: Draw the share image
-        continue-on-error: true
-        run: python paperpluck/collector/share.py
-      - name: Save the new feed
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - working-directory: paperpluck/collector
         run: |
-          git config user.name "paperpluck"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add paperpluck/data paperpluck/share.png paperpluck/img
-          git diff --cached --quiet && exit 0
-          git commit -m "Update PaperPluck"
-          git pull --rebase && git push
-          # Commits made by a workflow don't rebuild a branch-based Pages site by themselves
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          python3 - <<'E'
+          import json,cards
+          F=json.load(open('../data/feed.json'));hot=[p for n in range(5) for t in F['hot'] for p in t['papers'][n:n+1]]
+          q=cards.order(F['items'],hot)[${{ matrix.k }}::16];print(len(q))
+          cards.write(q,minutes=45)
+          json.dump({i['id']:i.get('card') for i in q if i.get('card') or i.get('nocard')},open('/tmp/cards-${{ matrix.k }}.json','w'))
+          E
+      - uses: actions/upload-artifact@v4
+        with: { name: "cards-${{ matrix.k }}", path: "/tmp/cards-${{ matrix.k }}.json" }
+  save:
+    needs: cards
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: feed, path: paperpluck }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "cards-*", path: /tmp/c, merge-multiple: true }
+      - run: |
+          python3 - <<'E'
+          import json,glob
+          C={};[C.update(json.load(open(f))) for f in glob.glob('/tmp/c/*.json')]
+          p='paperpluck/data/feed.json';F=json.load(open(p))
+          json.dump({i['id']:i.get('text','') for i in F['items']},open('fulltext.json','w'))
+          for i in F['items']:
+              if i['id'] in C:
+                  if C[i['id']]: i['card']=C[i['id']]
+                  else: i['nocard']=1
+              i['text']=i.get('text','')[:500]
+          json.dump(F,open(p,'w'),ensure_ascii=False,indent=1);print(len(C))
+          E
+          git config user.name paperpluck; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Backfill" && git push
