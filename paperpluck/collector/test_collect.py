@@ -49,7 +49,7 @@ p = by["Neural fields via flow matching"]
 assert p["signals"] == {"upvotes": 80, "stars": 10, "venue": "oral", "citations": 30}, p["signals"]
 assert {e["source"] for e in p["evidence"]} == {"Hugging Face", "authors' note on arXiv", "Semantic Scholar"} and len(p["evidence"]) == 3
 assert not p.get("code"), "unsafe link kept"
-assert p["rel"]["fields"] > .6 and p["rel"]["diffusion"] > .6 and p["quality"] > .85
+assert p["rel"]["spatial"] > .6 and p["rel"]["generative"] > .6 and p["quality"] > .85
 assert "Grain yield statistics" not in by and "LLM" not in by
 assert by["A tutorial on diffusion models"]["kind"] == "tutorial" and by["A tutorial on diffusion models"]["summary"] == "Hi"
 assert by["LLM reasoning notes"]["url"] == "https://x.example/a"
@@ -76,4 +76,22 @@ figures._robots.clear()
 LINKS = '<a href="https://arxiv.org/x">arXiv</a>License: arXiv.org perpetual<a href="https://other.github.io/x">[3]</a><a href="http://mine.example/city">our <b>website</b></a>'
 w = {"title": "x"}
 assert figures.paper_figure(lambda u, **k: b"" if "robots" in u else LINKS.encode(), "2612.00001", w) is None and w["project"] == "https://mine.example/city", w
+import cards
+SRC = "It is 3.5x faster on 12 tasks."
+good = {"tldr": "Runs 3.5x faster.", "problem": "", "solution": "Skips steps."}
+assert cards.checked(good, SRC) == good
+assert cards.checked({**good, "tldr": "Runs 4x faster."}, SRC) is None, "made-up number kept"
+assert cards.checked({**good, "tldr": "word " * 60}, SRC) is None and cards.checked({"tldr": "x"}, SRC) is None
+assert cards.checked({**good, "solution": "It increases error."}, SRC) is None, "a result the abstract doesn't state"
+assert cards.checked({**good, "solution": "It lowers error."}, SRC + " It lowers error.")
+paper = lambda n, **k: {"id": n, "kind": "paper", "title": n, "text": SRC * 10, "rel": {"cv": .9}, "quality": .5, **k}
+q = [paper("a"), paper("b"), paper("c", card=good), paper("d", kind="article"), paper("e", text="")]
+assert [i["id"] for i in cards.order(q, ["b"])] == ["b", "a"]
+def model(path, data=None, timeout=0):
+    bad = data and "Title: a" in data["messages"][1]["content"]
+    return {"choices": [{"message": {"content": "not json" if bad else json.dumps(good)}}]}
+cards.write(cards.order(q, ["b"]), model, 1)
+assert q[1]["card"] == good and "card" not in q[0] and q[0]["nocard"]
+long = c.merge([[{"title": "T", "url": "u", "signals": {}, "evidence": [], "text": "short"}], [{"title": "T", "url": "u", "signals": {}, "evidence": [], "text": "the whole abstract"}]])
+assert long[0]["text"] == "the whole abstract"
 print("All checks passed")

@@ -12,7 +12,7 @@ concurrency: paperpluck
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,8 +22,18 @@ jobs:
         run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
       - name: Install picture tools
         run: pip install pillow playwright && playwright install --with-deps chromium
+      - name: Start the free summary model (papers keep a sentence from their abstract without it)
+        continue-on-error: true
+        run: |
+          B=https://github.com/ggml-org/llama.cpp/releases
+          T=$(curl -fsSL $B/latest/download/nightly-tag.txt)
+          mkdir -p ~/llama && curl -fsSL $B/download/$T/llama-$T-bin-ubuntu-x64.tar.gz | tar xz -C ~/llama
+          S=$(find ~/llama -name llama-server -type f | head -1)
+          nohup "$S" -hf unsloth/gemma-4-E4B-it-GGUF:Q4_K_M --no-mmproj -c 4096 -np 1 -t 4 --reasoning-budget 0 --jinja --port 8080 > ~/llama.log 2>&1 &
       - name: Collect and rank
         env:
+          CARDS: 1
+          CARD_MINUTES: ${{ inputs.minutes }}
           PICTURE_MINUTES: ${{ inputs.minutes }}
           S2_API_KEY: ${{ secrets.S2_API_KEY }}   # optional
         run: python paperpluck/collector/collect.py

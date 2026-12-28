@@ -25,6 +25,7 @@ NOT_A_NAME = set("""language model|large language|large language model|foundatio
 open source|open weight|real world|high quality|high fidelity|long horizon|closed loop|large scale|fine grained|end to|frontier model|general purpose|state of|zero shot|few shot|in context|multi turn|multi modal|
 success rate|training free|training data|test time|supervised fine|forward pass|natural language|ground truth|self improvement|recursive self|improvement rsi|percentage point|downstream task|case study|end to end|
 ai agent|llm agent|agent system|ai system|3d scene|vision language|vision language model|multimodal large|multimodal model|multimodal large language|model family|robot task|policy learning|agent on|agent policy|task success|general agent|use agent|action model|proposed method|on task|benchmark for|computational cost|model size|data driven|cost efficient|dataset of|purpose coding|space programming""".replace("\n", "").split("|"))
+PRODUCTS = set("claude opus sonnet haiku fable gpt chatgpt codex gemini gemma qwen llama deepseek mistral grok kimi glm minimax openai anthropic nemotron".split())   # what papers test on, not what they are about
 NOUNS = set("improvement attention distillation play supervision".split())
 LOOSE = set("task based aware level time free wise like driven use purpose scale specific visual modal view term horizon conditioned guided only order step on self general multi generated trained".split())
 UPPER = {w.lower(): w for w in "LLM LLMs AI RL VLA VLM KV GPU 3D 4D 2D RSI JEPA NeRF GUI API MoE DiT RAG SVG CAD EEG MRI PDE SAE LoRA LiDAR GRPO MLLM SLAM ASR TTS OCR".split()}
@@ -79,7 +80,7 @@ def find(week, before, count=9):
         for part, weight in ((p["title"], 3), (". ".join(p.get("kw") or []), 2), (p.get("text") or "", 1)):
             for g in grams(words(part), (2, 3)):
                 key = " ".join(w[0] for w in g)
-                if any(w[0] in STOP or len(w[0]) < 2 for w in g) or key in NOT_A_NAME or g[0][2] or (len(g) == 2 and g[1][2] and g[1][0] not in NOUNS) or g[-1][0] in LOOSE:
+                if any(w[0] in STOP or len(w[0]) < 2 for w in g) or key in NOT_A_NAME or any(w[0] in PRODUCTS for w in g) or g[0][2] or (len(g) == 2 and g[1][2] and g[1][0] not in NOUNS) or g[-1][0] in LOOSE:
                     continue
                 mine.add(key); weight == 3 and head.add(key); form[key][write(g)] += weight
         has.append(mine); in_title.append(head)

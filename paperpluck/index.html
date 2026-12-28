@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PaperPluck</title>
 <meta name="description" content="Five things worth reading in AI today, picked for your interests.">
-<meta name="claude:search" content="A daily reading page for AI research. A map of tiles shows the topics trending among this week's voted papers, and tapping one lists its papers. Buttons below choose the reader's own topics, today's five picks appear with drawn covers, and tabs lead to conference papers, new papers, articles, tutorials and workshop deadlines. Each item cites its source. A trending papers feed or research radar.">
+<meta name="claude:search" content="A daily reading page for AI research. A map of tiles shows the topics trending among this week's voted papers, and tapping one lists its papers. Buttons below choose the reader's own topics, today's five picks appear as cards with a one-line summary, the problem and the solution, and tabs lead to conference papers, new papers, articles, tutorials and workshop deadlines. Each item cites its source. A trending papers feed or research radar.">
 <link rel="canonical" href="https://azmihaider92.github.io/paperpluck/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PaperPluck">
 <meta property="og:title" content="PaperPluck: five things worth reading in AI today">
@@ -61,10 +61,11 @@ h1{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}
 .paused .chip,.paused .mine{opacity:.4}
 #mine{display:contents}
 .chip{min-height:42px;padding:0 1rem;border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--muted);font-weight:600;font-size:.95rem}.chip:hover{border-color:var(--muted);color:var(--ink)}
+#moreT{display:none;min-height:44px;padding:0 .4rem;border:0;background:none;color:var(--accent);font-weight:600}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--t)}
 .mine{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}.mine button{min-height:42px;border:0;background:none;color:var(--ink);font-weight:600;padding:0 .3rem 0 1rem}.mine button+button{padding:0 .9rem 0 .4rem;font-size:1.1rem;font-weight:400}.mine small{font-weight:400;opacity:.7}.mine:has([aria-pressed=true]){background:var(--ink);border-color:var(--ink)}.mine:has([aria-pressed=true]) button{color:var(--background)}
 .own input{width:11rem;min-height:44px;padding:0 1rem;border:1.5px dashed var(--offline);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:16px}
-@media(max-width:44rem){#home span{display:none}.bar{gap:.7rem}.ownh p{order:3;flex-basis:100%}.ownh h2{margin-right:auto}#map{height:440px}.tile:not(.big) .n{padding:1.3rem .5rem .45rem;font-size:.84rem;letter-spacing:-.015em}.tile:not(.big) .n small{font-size:.8rem;letter-spacing:0}.tile .k{top:.35rem;right:.35rem;width:1.25rem;height:1.25rem}.lead{margin-top:.5rem}.chip{min-height:44px;padding:0 .85rem;font-size:.92rem}}
+@media(max-width:44rem){#home span{display:none}.bar{gap:.7rem}.ownh p{order:3;flex-basis:100%}.ownh h2{margin-right:auto}#map{height:440px}.tile:not(.big) .n{padding:1.3rem .5rem .45rem;font-size:.84rem;letter-spacing:-.015em}.tile:not(.big) .n small{font-size:.8rem;letter-spacing:0}.tile .k{top:.35rem;right:.35rem;width:1.25rem;height:1.25rem}.lead{margin-top:.5rem}.chip{min-height:44px;padding:0 .85rem;font-size:.92rem}#mine.few .chip.off{display:none}#mine.few #moreT{display:block}}
 </style>
 <header class="w">
  <div class="bar"><h1>PaperPluck</h1><a id="home" aria-label="Back to Azmi Haider’s site" href="https://azmihaider92.github.io/">← Back<span> to site</span></a><button id="savedBtn" aria-pressed="false">Saved</button></div>
@@ -80,39 +81,39 @@ nav .w{display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none}nav .w::-web
 nav button{flex:none;min-height:52px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1.5px;background:none;color:var(--muted);font-weight:600}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}nav button:hover{color:var(--ink)}nav button:focus-visible{outline-offset:-4px}
 main{padding-block:1.8rem 3.5rem;min-height:60vh}
-.cover{display:block;overflow:hidden;border-radius:.35rem;background:var(--g);color:var(--t)}
-.pic{background:#fff;border:1px solid var(--line)}.pic img{display:block;width:100%;height:100%;object-fit:contain;padding:4%}.pic.full img{object-fit:cover;padding:0}
-.say{display:grid;align-content:center;padding:1.1rem 1.2rem;text-decoration:none}.say span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;font-weight:600;font-size:.98rem;line-height:1.32;letter-spacing:-.01em}.today .it:first-child .say span{font-size:clamp(1.2rem,2.3vw,1.75rem);line-height:1.2}
-.it.bare{grid-template-columns:1fr!important}.list .bare .one{margin-top:.35rem;font-size:.97rem}
-.cover{container-type:inline-size}
-.badge{display:inline-block;margin-top:.45rem;font-size:.92rem;font-weight:600;color:var(--accent);text-decoration:none}.badge:hover{text-decoration:underline}
+.cover{display:block;overflow:hidden;aspect-ratio:16/9;background:var(--g);color:var(--t)}
+.pic{background:#fff;border-bottom:1px solid var(--line)}.pic img{display:block;width:100%;height:100%;object-fit:contain;padding:4%}.pic.full img{object-fit:cover;padding:0}
+.cover:has(.count){aspect-ratio:3/1;text-decoration:none}
+.band{height:.5rem;background:var(--g)}
+.badge{display:inline-block;margin-top:.35rem;font-size:.92rem;font-weight:600;color:var(--accent);text-decoration:none}.badge:hover{text-decoration:underline}
 .badge span{color:var(--muted);font-weight:400}
-.it{position:relative}
-.act{display:flex;gap:1.1rem;align-items:center}
+.it{border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.in{padding:1rem 1.15rem .4rem}.it h3{font-size:1.15rem;line-height:1.24;font-weight:700}
+.one{margin-top:.6rem}
+.ps{margin:.9rem 0 0;padding-top:.8rem;border-top:1px solid var(--line);display:grid;gap:.7rem}.ps dt{font-weight:700;font-size:.92rem}.ps dd{margin:.1rem 0 0}
+.act{display:flex;gap:1.1rem;align-items:center;justify-content:space-between;margin-top:.35rem}
 .act button{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:.92rem;font-weight:500}.act button:hover{color:var(--ink);text-decoration:underline}
+.act .open{color:var(--accent);font-weight:600}
 .act button[aria-pressed=true]{color:var(--accent);font-weight:700}
-.info{padding:.2rem 0 .7rem;font-size:.95rem;color:var(--muted)}.info p+p{margin-top:.5rem}.info .s{color:var(--ink)}
+.info{padding-top:.8rem;font-size:.9rem;color:var(--muted)}.info p+p{margin-top:.45rem}
 .share body>*:not(header){display:none}.share header{width:1120px;padding-block:26px}.share #savedBtn,.share #home,.share .own,.share #key,.share .lead p{display:none}.share #map{height:432px!important}.share .lead{margin:.4rem 0 1rem}.share h1{font-size:1.9rem}.share .lead h2{font-size:3.1rem}.share .tile .k{display:none}
-.today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2rem 1.5rem}
-.today .it:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2.2rem;align-items:center}
-.today .cover{aspect-ratio:16/11;margin-bottom:.8rem}
-.today .it:first-child .cover{aspect-ratio:16/9;margin:0}
-.today .it:first-child h3{font-size:clamp(1.6rem,3.3vw,2.6rem);line-height:1.06;letter-spacing:-.035em;font-weight:750}
-.today .it:first-child .one{margin-top:.8rem;font-size:1.12rem}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.5rem}
-.list .it{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.1rem;align-items:start}
-.list .cover{aspect-ratio:3/2}
+.today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;align-items:start}
+.today .it:first-child{grid-column:1/-1}
+.today .it.shown:first-child{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+.today .it.shown:first-child .cover{position:relative;height:100%;min-height:21rem;aspect-ratio:auto;border:0;border-right:1px solid var(--line)}
+.today .it.shown:first-child .cover img{position:absolute;inset:0}
+.today .it:first-child .in{padding:1.4rem 1.7rem .7rem}
+.today .it:first-child h3{font-size:clamp(1.5rem,2.7vw,2.15rem);line-height:1.08;letter-spacing:-.03em;font-weight:750}
+.today .it:first-child .one{font-size:1.12rem}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;align-items:start}
 .count{display:grid;align-content:center;justify-items:center;height:100%;font-size:2.6rem;line-height:1;font-weight:800;letter-spacing:-.04em}.count small{font-size:.9rem;font-weight:600;letter-spacing:0;margin-top:.2rem}
 #trend{flex-wrap:wrap;align-items:center;gap:.1rem 1rem;padding-block:.35rem}#trend h2{font-size:1.3rem}#trend p{color:var(--muted);margin-right:auto}#trend button{min-height:44px;margin:0;padding:0 1.1rem;border:0;border-radius:99px;background:var(--ink);color:var(--background)}#trend button:hover{color:var(--background);opacity:.88}
 .none .more{display:block;color:var(--ink)}
 .done{margin-top:2.6rem;color:var(--muted)}
 .more{margin-top:1.8rem;min-height:46px;padding:0 1.3rem;border:1.5px solid var(--line);border-radius:99px;background:none;font-weight:600}.more:hover{border-color:var(--ink)}
 .none{color:var(--muted);max-width:55ch;font-size:1.05rem}
-@media(max-width:58rem){.today{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:1fr}}
-@media(max-width:44rem){.today .it.told:not(:first-child){grid-template-columns:1fr}
- .today{grid-template-columns:1fr;gap:1.4rem}.today .it:first-child{grid-template-columns:1fr;gap:1rem}
- .today .it:not(:first-child){display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;align-items:start}.today .it:not(:first-child) .cover{aspect-ratio:5/4;margin:0}.today .it.told:not(:first-child){grid-template-columns:1fr;gap:.7rem}.today .it.told:not(:first-child) .cover{aspect-ratio:auto}
- .list .it{grid-template-columns:8.5rem minmax(0,1fr);gap:1rem}.list .cover{aspect-ratio:5/4}}
+@media(max-width:66rem){.today,.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:44rem){.today,.list,.today .it.shown:first-child{grid-template-columns:1fr}.today .it.shown:first-child .cover{min-height:0;height:auto;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}.today .it:first-child .in{padding:1.1rem 1.15rem .4rem}}
 </style>
 <nav aria-label="Sections"><div class="w" role="tablist" id="tabs"></div><div class="w" id="trend" hidden></div></nav>
 <main class="w" id="list" role="tabpanel" aria-live="off"><p class="none">Loading today’s reading…</p></main>
@@ -125,7 +126,8 @@ footer p{max-width:72ch;margin-bottom:.6rem}footer summary{cursor:pointer;min-he
  <details><summary>How it chooses, and where it looks</summary>
  <p>Items are ranked by how closely they match your topics, how much evidence supports them (conference awards, votes, reader points, citations, code) and how fresh they are. A paper too new to have votes is never marked down for it. The daily five avoids repeating a subject.</p>
  <p>Trending topics are not a fixed list. Each day the papers from Hugging Face’s last two weeks are grouped by what they say, and each group is named after the phrase its papers share. A paper counts once. Groups without a clear name are left out, and the smallest tiles are drawn a little larger so you can read them.</p>
- <p>Pictures are figures from the papers, shown when the authors chose a Creative Commons licence, or the preview image a page offers for links to it. Open About on an item for the credit. Items with neither show what they found instead.</p>
+ <p>Pictures are figures from the papers, shown when the authors chose a Creative Commons licence, or the preview image a page offers for links to it. Open a card for the credit.</p>
+ <p>The TLDR, problem and solution on paper cards are written by a small open AI model that reads only the abstract. An answer with a number the abstract doesn’t contain, or a result word it doesn’t use, is thrown away. It can still be wrong, so check the paper before relying on it.</p>
  <p>Thank you to arXiv for use of its open access interoperability. Citation data from <a href="https://www.semanticscholar.org/?utm_source=api">Semantic Scholar</a>. Your topics and saved items stay in this browser.</p>
  <button class="more" id="unhide" style="margin:.4rem 0 1rem" hidden>Bring back hidden items</button></details>
  <p id="stamp"></p><p>Made by <a href="https://azmihaider92.github.io/">Azmi Haider</a></p>
@@ -135,10 +137,16 @@ footer p{max-width:72ch;margin-bottom:.6rem}footer summary{cursor:pointer;min-he
 {
 const $=s=>document.querySelector(s),KEY='paper-signal-v1',DAY=864e5;
 const HALF={paper:25,conference:90,article:100,tutorial:400};      // days until freshness halves
-let st={on:['diffusion','fields','inference','vision','representation'],own:[],saved:{},hidden:[]},feed=null,tab='today',more={},openId=null;
+let st={on:['generative','spatial','probabilistic','cv','representation'],own:[],saved:{},hidden:[]},feed=null,tab='today',more={},openId=null,few=null;
 try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+if(!st.v){                                          // topics chosen before the list changed move to their closest new one
+  const to={diffusion:'generative',fields:'spatial',inference:'probabilistic',vision:'spatial',video:'multimodal',theory:'math'};
+  if(st.on.includes('driving')){st.on=st.on.filter(t=>t!='driving');st.own.push({w:'Autonomous driving',on:true})}
+  st.on=[...new Set(st.on.map(t=>to[t]||t))];st.v=2;
+}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tex=s=>esc(String(s??'').replace(/\$([^$\s](?:[^$]*[^$\s])?)\$/g,(_,m)=>m.replace(/\\(?:mathbb|mathcal|mathrm|text|mathbf)/g,'').replace(/\^\{?([23])\}?/g,(_,n)=>n=='2'?'²':'³').replace(/\\([a-z]+)/gi,'$1').replace(/[{}_^]/g,'')).replace(/--/g,'–'));
 const link=u=>/^https?:\/\//.test(u||'')?esc(u):'#';
 const local=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const age=i=>Math.max(0,(Date.now()-local(i.date))/DAY);
@@ -163,7 +171,7 @@ function match(i){                                  // best topic counts fully, 
 }
 const rank=items=>items.map(i=>{
   const m=match(i),h=HALF[i.kind=='paper'&&i.venue?'conference':i.kind]||100;
-  return{...i,m,score:m.r*(.3+.7*i.quality)*(.45+.55*.5**(age(i)/h))};
+  return{...i,m,score:m.r*(i.summary||i.card?1:.7)*(.3+.7*i.quality)*(.45+.55*.5**(age(i)/h))};
 }).filter(i=>i.m.r>=.35).sort((a,b)=>b.score-a.score);
 function pickFive(list){                            // greedy, with a penalty for repeating a subject, format or author
   const pool=list.filter(i=>i.kind!='workshop'),out=[],n={};
@@ -179,8 +187,8 @@ function pickFive(list){                            // greedy, with a penalty fo
 
 /* ---- covers: one flat colour and one drawn idea per topic, varied by the item's id ----
    g ground, t text on it, a and b drawing colours */
-const LOOK={diffusion:['#174e86','#fff','#8fc6ff','#ff9b8a'],fields:['#ffc9bd','#3d1420','#c33a4b','#174e86'],inference:['#5a2a6e','#fff','#e3a8f0','#ffcf6b'],vision:['#8fd0f0','#0c2c46','#174e86','#fff'],representation:['#ffd166','#3a2600','#b2432f','#174e86'],
- video:['#c93b52','#fff','#ffb8ad','#ffe3a3'],llm:['#0f2747','#fff','#6fa8e8','#ffd166'],agents:['#ff8a70','#3b0f0a','#8a1f2e','#fff1d6'],robotics:['#cdbdf2','#26154a','#5a2a6e','#174e86'],theory:['#0d5c6b','#fff','#8fe0e6','#ffb8ad'],cv:['#1c6e54','#fff','#9fe0c4','#ffd166'],driving:['#3a3f4b','#fff','#aab4c5','#ffd166'],other:['#d5dde7','#202733','#174e86','#c93b52']};
+const LOOK={generative:['#174e86','#fff','#8fc6ff','#ff9b8a'],architectures:['#ffc9bd','#3d1420','#c33a4b','#174e86'],probabilistic:['#5a2a6e','#fff','#e3a8f0','#ffcf6b'],spatial:['#8fd0f0','#0c2c46','#174e86','#fff'],representation:['#ffd166','#3a2600','#b2432f','#174e86'],
+ multimodal:['#c93b52','#fff','#ffb8ad','#ffe3a3'],llm:['#0f2747','#fff','#6fa8e8','#ffd166'],agents:['#ff8a70','#3b0f0a','#8a1f2e','#fff1d6'],robotics:['#cdbdf2','#26154a','#5a2a6e','#174e86'],math:['#0d5c6b','#fff','#8fe0e6','#ffb8ad'],cv:['#1c6e54','#fff','#9fe0c4','#ffd166'],rl:['#3a3f4b','#fff','#aab4c5','#ffd166'],efficient:['#b9e3a8','#17330f','#2f6b2a','#174e86'],science:['#0f766e','#fff','#9be7dc','#ffd166'],safety:['#8a1f2e','#fff','#ffb3b3','#ffe3a3'],data:['#b8c7dc','#14243a','#174e86','#c93b52'],continual:['#f4b860','#3a2000','#8a4a10','#174e86'],human:['#f3b6d3','#421029','#a02a63','#174e86'],other:['#d5dde7','#202733','#174e86','#c93b52']};
 const paint=t=>{const[g,x,a,b]=LOOK[t]||LOOK.other;return`--g:${g};--t:${x};--a:${a};--b:${b}`};
 function rng(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 const A='fill="var(--a)"',B='fill="var(--b)"',SA='fill="none" stroke="var(--a)"',SB='fill="none" stroke="var(--b)"',f=n=>n.toFixed(1),line=p=>'M'+p.map(q=>f(q[0])+' '+f(q[1])).join('L');
@@ -199,7 +207,8 @@ const DRAW={
  driving(r){let s='';const c=(r()-.5)*150;for(const q of[-230,-78,78,230])s+=`<path d="M${200+q} 260Q${f(200+q*.42)} 140 ${f(200+c+q*.05)} 48" ${SA} stroke-width="${Math.abs(q)>100?6:3}" ${Math.abs(q)<100?'stroke-dasharray="22 16"':''}/>`;for(let k=0;k<4;k++){const t=.16+k*.22,x=200+c*(1-t)*.6+(k%2?1:-1)*(20+t*70),y=58+t*165,w=16+t*56;s+=`<rect x="${f(x-w/2)}" y="${f(y-w*.34)}" width="${f(w)}" height="${f(w*.62)}" rx="${f(w*.12)}" ${B}/>`}return s},
  other(r){let s='';for(let k=0;k<26;k++)s+=`<rect x="${f(r()*380)}" y="${f(r()*240)}" width="${f(12+r()*50)}" height="12" ${r()<.3?B:A} transform="rotate(${r()<.5?0:90} 200 130)"/>`;return s}
 };
-const art=(t,id)=>`<svg class="art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(DRAW[t]||DRAW.other)(rng(id))}</svg>`;
+const SHAPE={generative:'diffusion',spatial:'vision',probabilistic:'inference',architectures:'fields',multimodal:'video',math:'theory',rl:'driving',science:'inference',data:'llm',human:'agents',continual:'representation',safety:'theory',efficient:'other'};
+const art=(t,id)=>`<svg class="art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(DRAW[SHAPE[t]||t]||DRAW.other)(rng(id))}</svg>`;
 
 /* ---- the map: this week's trending topics, found by the collector, sized by votes ---- */
 function squarify(v,x,y,w,h){                       // v: [{id,a}] sorted by area, returns rectangles close to square
@@ -208,10 +217,10 @@ function squarify(v,x,y,w,h){                       // v: [{id,a}] sorted by are
   for(const n of v){const s=Math.min(w,h);if(row.length&&worst([...row,n],s)>worst(row,s))place();row.push(n)}
   if(row.length)place();return out;
 }
-const hot=()=>feed.hot||[],HUES=['agents','llm','robotics','cv','diffusion','video','representation','inference','vision','theory'];
+const hot=()=>feed.hot||[],HUES=['agents','llm','robotics','cv','generative','multimodal','representation','probabilistic','spatial','math'];
 const inHot=h=>{const n=new Map(h.papers.map((p,k)=>[p,k]));return feed.items.filter(i=>n.has(i.id)).sort((a,b)=>n.get(a.id)-n.get(b.id))};
-function drawing(h){                                // the drawing of the followed topic most of its papers sit closest to
-  const c={};for(const i of inHot(h))for(const[t,v]of Object.entries(i.rel))c[t]=(c[t]||0)+v;return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]||'other';
+function drawing(h,used){                                // the drawing of the followed topic most of its papers sit closest to
+  const c={};for(const i of inHot(h))for(const[t,v]of Object.entries(i.rel))c[t]=(c[t]||0)+v;const l=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),k=t=>SHAPE[t]||t,t=l.slice(0,4).find(t=>!used.has(k(t)))||l[0]||'other';used.add(k(t));return t;
 }
 function map(){
   const el=$('#map'),W=el.clientWidth,H=el.clientHeight,all=hot();
@@ -219,10 +228,10 @@ function map(){
   if(all.length){
     const now=tab.startsWith('hot:')&&tab.slice(4),v=all.map(h=>({id:h.id,s:Math.max(all[0].share*(W<600?.42:.2),h.share)})),sum=v.reduce((a,b)=>a+b.s,0);
     v.forEach(t=>t.a=t.s/sum*W*H);v.sort((a,b)=>b.a-a.a);el.classList.toggle('some',!!now);
-    const R=Object.fromEntries(squarify(v,0,0,W,H).map(([id,...r])=>[id,r]));
+    const used=new Set(),R=Object.fromEntries(squarify(v,0,0,W,H).map(([id,...r])=>[id,r]));
     el.innerHTML=all.map((h,n)=>{
       const[x,y,w,t]=R[h.id],c=Math.round(h.change),move=Math.abs(c)<1?'steady':(c>0?'▲ ':'▼ ')+Math.abs(c);
-      return`<button class="tile${w*t>W*H*.16&&w>210?' big':w<112?' slim':''}" data-hot="${esc(h.id)}" aria-pressed="${now==h.id}" style="${paint(HUES[n%HUES.length])};left:${f(x+2)}px;top:${f(y+2)}px;width:${f(w-4)}px;height:${f(t-4)}px">${art(drawing(h),h.id)}<span class="n">${esc(w<112?h.name.replace(/[a-z]{12,}/gi,x=>x.replace(/(tion|sion|ment|ing|ity)$/i,'\u00ad$1')):h.name)}${now==h.id?' ×':''}<small>${h.share<1?'under 1':Math.round(h.share)}%, ${move}</small></span></button>`}).join('');
+      return`<button class="tile${w*t>W*H*.16&&w>210?' big':w<112?' slim':''}" data-hot="${esc(h.id)}" aria-pressed="${now==h.id}" style="${paint(HUES[n%HUES.length])};left:${f(x+2)}px;top:${f(y+2)}px;width:${f(w-4)}px;height:${f(t-4)}px">${art(drawing(h,used),h.id)}<span class="n">${esc(w<112?h.name.replace(/[a-z]{12,}/gi,x=>x.replace(/(tion|sion|ment|ing|ity)$/i,'\u00ad$1')):h.name)}${now==h.id?' ×':''}<small>${h.share<1?'under 1':Math.round(h.share)}%, ${move}</small></span></button>`}).join('');
     for(const n of el.querySelectorAll('.n')){       // shrink a name that doesn't fit its tile
       const q=document.createRange();q.selectNodeContents(n);let z=parseFloat(getComputedStyle(n).fontSize);
       const over=()=>{const a=q.getBoundingClientRect(),t=n.parentNode.getBoundingClientRect();return a.right>t.right-3||a.top<t.top};
@@ -230,8 +239,9 @@ function map(){
     }
     $('#key').textContent=`Found automatically in the papers people voted for on Hugging Face. Size is the share of this week’s votes, arrows compare with the week before. Together these are ${Math.round(all.reduce((a,h)=>a+h.share,0))}% of the votes.`;
   }
-  $('#mine').innerHTML=feed.topics.map(t=>`<button class="chip" data-topic="${esc(t.id)}" aria-pressed="${st.on.includes(t.id)}" title="${esc(t.about)}" style="${paint(t.id)}">${esc(t.name)}</button>`).join('')
-   +st.own.map((o,k)=>`<span class="mine"><button data-own="${k}" aria-pressed="${o.on}">${esc(o.w)} <small>${feed.items.filter(i=>own(i,o.w)).length}</small></button><button data-drop="${k}" aria-label="Remove ${esc(o.w)}">×</button></span>`).join('');
+  few??=new Set(st.on.length?st.on:feed.topics.map(t=>t.id));$('#mine').classList.toggle('few',few.size<feed.topics.length);
+  $('#mine').innerHTML=feed.topics.map(t=>`<button class="chip${few.has(t.id)||st.on.includes(t.id)?'':' off'}" data-topic="${esc(t.id)}" aria-pressed="${st.on.includes(t.id)}" title="${esc(t.about)}" style="${paint(t.id)}">${esc(t.name)}</button>`).join('')
+   +st.own.map((o,k)=>`<span class="mine"><button data-own="${k}" aria-pressed="${o.on}">${esc(o.w)} <small>${feed.items.filter(i=>own(i,o.w)).length}</small></button><button data-drop="${k}" aria-label="Remove ${esc(o.w)}">×</button></span>`).join('')+`<button id="moreT">All ${feed.topics.length} topics</button>`;
 }
 
 /* ---- items ---- */
@@ -244,18 +254,18 @@ function reason(i){
   const src=e.label.includes(e.source)||/note on arXiv/.test(e.source)?'':` <span>${/upvote|point|citation/.test(e.label)?'on ':''}${esc(e.source)}</span>`;
   return`<a class="badge" href="${link(e.url)}">${esc(e.label)}${src}</a>`;
 }
-function item(i,lead,today){
-  const t=best(i)&&(i.m.main in LOOK?i.m.main:best(i))||'other',id=esc(i.id),open=openId==i.id,shut=i.kind=='workshop'&&local(i.due)<Date.now()-DAY;
-  const days=i.kind=='workshop'&&Math.max(0,Math.ceil((local(i.due)-Date.now())/DAY));
-  const cover=i.kind=='workshop'?`<div class="count">${shut?'<small>Submissions closed</small>':`${days}<small>days left</small>`}</div>`:i.img?`<img src="${/^img\/[\w.]+$/.test(i.img.src)?i.img.src:link(i.img.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-of="${id}">`:`<span>${esc(i.summary)}</span>`,said=!i.img&&i.kind!='workshop',panel=today&&said&&i.summary,bare=said&&!panel;
-  return`<article class="it${bare?' bare':panel?' told':''}">${bare?'':`<a class="cover ${i.img?'pic'+(i.img.type=='preview'?' full':''):panel?'say':''}" href="${link(i.url)}" style="${paint(t)}" tabindex="-1" aria-hidden="true">${cover}</a>`}<div>
-   <h3><a href="${link(i.url)}">${esc(i.title)}</a></h3>${i.summary&&(lead&&!panel||bare)?`<p class="one">${esc(i.summary)}</p>`:''}
-   ${i.kind=='workshop'?`<span class="badge">${esc(i.venue)} <span>${esc(i.place)}</span></span>`:reason(i)}
-   <div class="act"><button data-save="${id}" aria-pressed="${!!st.saved[i.id]}">${st.saved[i.id]?'Saved':'Save'}</button><button data-info="${id}" aria-expanded="${open}">${open?'Less':'About'}</button></div>
-   ${open?`<div class="info">${!lead&&i.summary&&!bare&&!panel?`<p class="s">${esc(i.summary)}</p>`:''}
-    <p>${i.kind=='workshop'?`${esc(i.dueNote)} ${fmt(i.due,{month:'long',day:'numeric'})}. Runs ${esc(i.when)}.`:`${i.kind[0].toUpperCase()+i.kind.slice(1)}${i.by?' by '+esc(i.by):''}, ${when(i)}.`}${i.m.hits.length?` Picked for ${i.m.hits.map(h=>esc(name(h))).join(' and ')}.`:''}</p>
-    <p>Sources: ${i.evidence.map(e=>`<a href="${link(e.url)}">${esc(e.label)}${e.label.includes(e.source)?'':', '+esc(e.source)}</a>`).join('; ')}${i.code?`; <a href="${link(i.code)}">code</a>`:''}</p>${i.img?.type=='post'?`<p>Picture: from ${esc(new URL(i.kind=='paper'&&i.project||i.url).host.replace('www.',''))}.</p>`:''}${i.img?.type=='figure'?`<p>Picture: a figure from the paper by ${esc(i.by||'its authors')}, <a href="https://arxiv.org/abs/${esc(i.id.match(/^\d{4}\.\d+$/)?i.id:i.arxiv)}">${esc(i.img.licence)}</a>, resized.</p>`:''}
-    <div class="act"><button data-hide="${id}">Not for me</button></div></div>`:''}</div></article>`;
+function item(i){
+  const t=best(i)&&(i.m.main in LOOK?i.m.main:best(i))||'other',id=esc(i.id),open=openId==i.id,w=i.kind=='workshop',shut=w&&local(i.due)<Date.now()-DAY,c=i.card,one=c?.tldr||i.summary;
+  const days=w&&Math.max(0,Math.ceil((local(i.due)-Date.now())/DAY)),aid=i.id.match(/^\d{4}\.\d+$/)?i.id:i.arxiv,abs=aid?'https://arxiv.org/abs/'+aid:i.url;
+  const top=w?`<div class="count">${shut?'<small>Submissions closed</small>':`${days}<small>days left</small>`}</div>`:i.img?`<img src="${/^img\/[\w.]+$/.test(i.img.src)?i.img.src:link(i.img.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-of="${id}">`:'';
+  return`<article class="it${top?' shown':''}">${top?`<a class="cover${i.img?' pic'+(i.img.type=='preview'?' full':''):''}" href="${link(i.url)}" style="${paint(t)}" tabindex="-1" aria-hidden="true">${top}</a>`:`<div class="band" style="${paint(t)}"></div>`}<div class="in">
+   <h3><a href="${link(i.url)}">${tex(i.title)}</a></h3>
+   ${w?`<span class="badge">${esc(i.venue)} <span>${esc(i.place)}</span></span>`:reason(i)}${one?`<p class="one">${tex(one)}</p>`:''}
+   ${open?`${c?`<dl class="ps">${c.problem?`<div><dt>Problem</dt><dd>${tex(c.problem)}</dd></div>`:''}<div><dt>Solution</dt><dd>${tex(c.solution)}</dd></div></dl>`:''}<div class="info">
+    ${c?`<p>Written by AI from <a href="${link(abs)}">the abstract</a>.</p>`:''}<p>${w?`${esc(i.dueNote)} ${fmt(i.due,{month:'long',day:'numeric'})}. Runs ${esc(i.when)}.`:`${i.kind[0].toUpperCase()+i.kind.slice(1)}${i.by?' by '+esc(i.by):''}, ${when(i)}.`}${i.m.hits.length?` Picked for ${i.m.hits.map(h=>esc(name(h))).join(' and ')}.`:''}</p>
+    <p>Sources: ${i.evidence.map(e=>`<a href="${link(e.url)}">${esc(e.label)}${e.label.includes(e.source)?'':', '+esc(e.source)}</a>`).join('; ')}${i.code?`; <a href="${link(i.code)}">code</a>`:''}</p>${i.img?.type=='post'?`<p>Picture: from ${esc(new URL(i.kind=='paper'&&i.project||i.url).host.replace('www.',''))}.</p>`:''}${i.img?.type=='figure'?`<p>Picture: a figure from the paper by ${esc(i.by||'its authors')}, <a href="https://arxiv.org/abs/${esc(aid)}">${esc(i.img.licence)}</a>, resized.</p>`:''}
+    <div class="act"><button data-hide="${id}">Not for me</button></div></div>`:''}
+   <div class="act"><button class="open" data-info="${id}" aria-expanded="${open}">${open?'Close':c?c.problem?'Problem and solution':'Solution':'Details'}</button><button data-save="${id}" aria-pressed="${!!st.saved[i.id]}">${st.saved[i.id]?'Saved':'Save'}</button></div></div></article>`;
 }
 const TABS=[['today','Today'],['papers','New papers'],['conf','Conferences'],['articles','Articles'],['tutorials','Tutorials'],['workshops','Workshops']];
 const FILTER={papers:i=>i.kind=='paper'&&!i.venue,conf:i=>i.kind=='paper'&&i.venue,articles:i=>i.kind=='article',tutorials:i=>i.kind=='tutorial',workshops:i=>i.kind=='workshop'};
@@ -277,10 +287,10 @@ function list(){
   const all=rank(feed.items.filter(i=>!st.hidden.includes(i.id)&&(i.kind!='workshop'||local(i.ends)>=Date.now()-DAY)));
   if(tab.startsWith('hot:')){const h=hot().find(h=>h.id==tab.slice(4)),l=inHot(h).map(i=>({...i,m:match(i)}));el.innerHTML=`<div class="list">${l.map(i=>item(i)).join('')}</div>`;return}
   if(!anyOn()){el.innerHTML='<div class="none"><p>No topics selected, so there is nothing to show. Pick one or more of your topics above, or see everything.</p><button class="more" data-all>Select all topics</button></div>';return}
-  if(tab=='today'){const five=pickFive(all);el.innerHTML=five.length?`<div class="today">${five.map((i,k)=>item(i,!k,true)).join('')}</div><p class="done">That’s today’s five. Come back tomorrow for more.</p>`:empty('Nothing matches yet. Switch on another of your topics above.');return}
+  if(tab=='today'){const five=pickFive(all);el.innerHTML=five.length?`<div class="today">${five.map(i=>item(i)).join('')}</div><p class="done">That’s today’s five. Come back tomorrow for more.</p>`:empty('Nothing matches yet. Switch on another of your topics above.');return}
   let l=all.filter(FILTER[tab]);
   if(tab=='workshops')l.sort((a,b)=>(local(a.due)<Date.now()-DAY)-(local(b.due)<Date.now()-DAY)||(a.due<b.due?-1:1));
-  const show=l.slice(0,more[tab]||8);
+  const show=l.slice(0,more[tab]||9);
   el.innerHTML=l.length?`<div class="list">${show.map(i=>item(i)).join('')}</div>${l.length>show.length?`<button class="more" data-more>Show more</button>`:''}`:empty('Nothing here for your topics yet. Switch on another one above.');
 }
 // a picture that fails to load is dropped, and the list is drawn again without it
@@ -290,7 +300,7 @@ const draw=()=>{map();list()};
 /* ---- events ---- */
 const refocus=s=>document.querySelector(s)?.focus({preventScroll:true});
 $('#map').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const t='hot:'+b.dataset.hot;go(tab==t?'today':t);refocus(`[data-hot="${CSS.escape(b.dataset.hot)}"]`);if(tab==t&&$('#list').getBoundingClientRect().top>innerHeight*.75)$('nav').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-$('#mine').addEventListener('click',e=>{const c=e.target.closest('[data-topic]');if(c){const t=c.dataset.topic;st.on=st.on.includes(t)?st.on.filter(x=>x!=t):[...st.on,t];keep();if(tab.startsWith('hot:'))tab='today';draw();refocus(`[data-topic="${t}"]`);return}const x=e.target.closest('[data-drop]');if(x){st.own.splice(+x.dataset.drop,1);keep();draw();refocus('#addIn');return}const b=e.target.closest('[data-own]');if(!b)return;const o=st.own[b.dataset.own];o.on=!o.on;keep();if(tab.startsWith('hot:'))tab='today';draw();refocus(`[data-own="${b.dataset.own}"]`)});
+$('#mine').addEventListener('click',e=>{if(e.target.id=='moreT'){few=new Set(feed.topics.map(t=>t.id));map();refocus('.chip');return}const c=e.target.closest('[data-topic]');if(c){const t=c.dataset.topic;st.on=st.on.includes(t)?st.on.filter(x=>x!=t):[...st.on,t];keep();if(tab.startsWith('hot:'))tab='today';draw();refocus(`[data-topic="${t}"]`);return}const x=e.target.closest('[data-drop]');if(x){st.own.splice(+x.dataset.drop,1);keep();draw();refocus('#addIn');return}const b=e.target.closest('[data-own]');if(!b)return;const o=st.own[b.dataset.own];o.on=!o.on;keep();if(tab.startsWith('hot:'))tab='today';draw();refocus(`[data-own="${b.dataset.own}"]`)});
 $('#mine').addEventListener('keydown',e=>{const k=e.target.dataset?.own;if(k!=null&&/Delete|Backspace/.test(e.key)){e.preventDefault();st.own.splice(+k,1);keep();draw();refocus('#addIn')}});
 $('#add').addEventListener('submit',e=>{e.preventDefault();const w=$('#addIn').value.trim();if(w.length<2)return;const had=st.own.find(o=>norm(o.w)==norm(w));if(had)had.on=true;else st.own.push({w,on:true});tidy();$('#addIn').value='';keep();if(tab.startsWith('hot:'))tab='today';draw()});
 if(location.hash=='#share')document.documentElement.classList.add('share');
@@ -308,7 +318,7 @@ $('#list').addEventListener('click',e=>{
   if(info){openId=openId==info?null:info;list();refocus(`[data-info="${CSS.escape(info)}"]`)}
   if(hide){delete st.saved[hide];st.hidden.push(hide);openId=null;keep();list()}
   if('all'in b.dataset)return showAll(true);
-  if('more'in b.dataset){more[tab]=(more[tab]||8)+12;list()}
+  if('more'in b.dataset){more[tab]=(more[tab]||9)+12;list()}
 });
 let width=0;const ro=new ResizeObserver(()=>{const w=$('#map').clientWidth;if(w!=width){width=w;map()}});
 fetch('data/feed.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{

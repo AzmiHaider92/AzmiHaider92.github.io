@@ -22,6 +22,7 @@ HERE = Path(__file__).parent
 OUT = HERE.parent / "data" / "feed.json"
 CFG = json.loads((HERE / "config.json").read_text())
 NOW = dt.datetime.now(dt.timezone.utc)
+TEXT = int(os.getenv("TEXT_LIMIT") or 900)       # how much of each abstract the page gets, for matching typed topics
 KEEP_DAYS = {"paper": 120, "article": 150, "tutorial": 730, "workshop": 9999}
 
 # ---------- helpers ----------
@@ -257,9 +258,11 @@ def merge(groups):
                 if any(x["label"] == e["label"] and x["url"] != e["url"] for x in old["evidence"]):
                     continue                     # the same reason from the same place, worded once
                 old["evidence"] = [x for x in old["evidence"] if (x["source"], x["url"]) != (e["source"], e["url"])] + [e]
-            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "tried3", "asked", "kw"):
+            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "tried3", "asked", "kw", "card", "nocard"):
                 if it.get(f) and not old.get(f):
                     old[f] = it[f]
+            if len(it.get("text") or "") > len(old.get("text") or ""):
+                old["text"] = it["text"]         # the saved feed keeps only the start of an abstract
         for k in keys:
             seen[k] = old
     return out
@@ -344,7 +347,7 @@ def prune(items, wanted=()):
         proven = it["quality"] > 0.2 or it["signals"].get("editor")
         slot = (best, proven, it["kind"])
         quota[slot] = quota.get(slot, 0) + 1
-        if quota[slot] <= (40 if proven else 8) and (proven or it["rel"][best] >= 0.6):
+        if quota[slot] <= (30 if proven else 7) and (proven or it["rel"][best] >= 0.6):
             keep.append(it)
     return keep
 
@@ -400,12 +403,16 @@ def main():
             i["summary"] = gist(i["text"])
     items = prune(items, in_hot)
     for i in items:
-        i["text"] = i.get("text", "")[:900]; i.pop("kw", None)
+        i.pop("kw", None)
         i["id"] = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else key(i["title"])[:40]
     if not offline:
-        import figures
+        import cards, figures
         figures.abstracts(items, get, key, gist)
+        writing = cards.start(items, [p for n in range(5) for t in hot for p in t["papers"][n:n + 1]])
         figures.attach(items, get, key, arxiv_id, NOW.date().isoformat(), CFG["first_topics"], [p for n in range(5) for t in hot for p in t["papers"][n:n + 1]])
+        if writing: writing.join()
+    for i in items:
+        i["text"] = i.get("text", "")[:TEXT]
     feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "hot": hot,
             "topics": [{k: t[k] for k in ("id", "name", "about")} for t in CFG["topics"]], "items": items}
     OUT.parent.mkdir(exist_ok=True)
