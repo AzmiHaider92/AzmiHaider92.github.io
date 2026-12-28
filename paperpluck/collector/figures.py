@@ -87,6 +87,21 @@ def preview(get, url):
                 im = open_image(get(src, tries=1))
                 if im.width >= 400 and 1.1 <= im.width / im.height <= 2.8:
                     return {"src": src, "type": "preview", "w": im.width, "h": im.height}
+    # no preview offered: the first real picture in the post, linked from its own site and credited on the page
+    start = max(0, page.find("<article"), page.find("<main"))
+    for tag in re.findall(r"<img[^>]+>", page[start:])[:8]:
+        m = re.search(r"""\s(?:data-)?src=["']([^"']+)""", tag)
+        if not m or m[1].startswith("data:") or re.search(r"logo|avatar|icon|author|badge|profile|\.svg|\.gif", tag, re.I):
+            continue
+        src = urllib.parse.urljoin(url, html.unescape(m[1]))
+        if not src.startswith("https://"):
+            continue
+        try:
+            im = open_image(get(src, tries=1))
+        except Exception:
+            continue
+        if im.width >= 450 and 1 <= im.width / im.height <= 3.2:
+            return {"src": src, "type": "post", "w": im.width, "h": im.height}
     return None
 
 def find_arxiv(get, title, key):
@@ -113,7 +128,7 @@ def abstracts(items, get, key, gist, limit=200):
         time.sleep(0.5)
     print(f"  abstracts filled in: {sum(bool(i.get('summary')) for i in items if i.get('asked'))} of {done} looked up")
 
-def attach(items, get, key, arxiv_id, today, first=()):
+def attach(items, get, key, arxiv_id, today, first=(), hot=()):
     """Look up pictures for the items people are most likely to see."""
     strength = lambda i, t: i["rel"].get(t, 0) * (0.35 + 0.65 * i["quality"])
     topics, stop = {t for i in items for t in i["rel"]}, time.time() + MINUTES * 60
@@ -121,10 +136,12 @@ def attach(items, get, key, arxiv_id, today, first=()):
     def best(group, per):                        # the strongest papers of each topic in turn
         lists = [sorted((i for i in items if i["kind"] == "paper" and bool(i.get("venue")) == v), key=lambda i: -strength(i, t)) for t in sorted(group) for v in (True, False)]
         return [l[n] for n in range(per) for l in lists if n < len(l)]
+    by_id = {arxiv_id(i["url"]): i for i in items if "arxiv.org" in i["url"]}
+    queue += [by_id[p] for p in hot if p in by_id]
     queue += best(first, 5) + best(topics, 3) + best(topics, 10)
-    count = {"figure": 0, "preview": 0, "none": 0}; errors = {}
+    count = {"figure": 0, "preview": 0, "post": 0, "none": 0}; errors = {}
     for i in queue:
-        if i["id"] in seen or i.get("img") or i.get("tried"):
+        if i["id"] in seen or i.get("img") or (i.get("tried") and (i["kind"] == "paper" or i.get("tried2"))):
             continue
         if time.time() > stop:
             break
@@ -145,7 +162,7 @@ def attach(items, get, key, arxiv_id, today, first=()):
             found = attempt(preview, i["project"])
         if not found and i["kind"] != "paper" and "arxiv.org" not in i["url"]:
             found = attempt(preview, i["url"])
-        i["tried"] = today
+        i["tried"] = today; i["tried2"] = 1
         if found: i["img"] = found
         count[found["type"] if found else "none"] += 1
     used = {}                                    # one picture on several items is a site's logo, not a preview

@@ -62,7 +62,7 @@ def gist(abstract):
     strong = re.compile(r"\b(introduc|propos|present)", re.I)
     def score(n):
         p = parts[n]
-        return 3 * bool(CLAIM.search(p)) + 1.5 * bool(CLAIM.search(p) and strong.search(p)) - 0.15 * n - (len(p) > 260)
+        return 3 * bool(CLAIM.search(p)) + 1.5 * bool(CLAIM.search(p) and strong.search(p)) - 0.15 * n - (len(p) > 260) - 4 * bool(re.search(r"\b(release|publicly available|open-source (?:the|our|all)|code (?:is|and|will))\b", p, re.I) and re.search(r"\b(code|dataset|weights|project page)\b", p, re.I))
     best = parts[max(range(len(parts)), key=score)]
     best = re.sub(r"^(To (?:address|tackle|overcome|bridge|solve|close|fill)[^,]{0,90}|In this (?:paper|work|article|report)|Here|Specifically|Thus|Therefore|However|Motivated by [^,]{0,80}),\s*", "", best)
     best = best[0].upper() + best[1:]
@@ -97,7 +97,7 @@ def hf_daily(days=14):
             up, stars = int(p.get("upvotes") or 0), int(p.get("githubStars") or 0)
             it = item("paper", p["title"], f"https://arxiv.org/abs/{p['id']}", p.get("publishedAt") or d,
                       summary=gist(p.get("ai_summary") or p.get("summary")), seen=d, text=clean(p.get("summary")),
-                      code=web(p.get("githubRepo")), project=web(p.get("projectPage")),
+                      code=web(p.get("githubRepo")), project=web(p.get("projectPage")), kw=(p.get("ai_keywords") or [])[:20],
                       by=", ".join(a.get("name", "") for a in (p.get("authors") or [])[:3]))
             it["signals"] = {"upvotes": up, "stars": stars}
             it["evidence"] = [{"label": f"{up} upvotes", "source": "Hugging Face", "url": f"https://huggingface.co/papers/{p['id']}"}]
@@ -257,7 +257,7 @@ def merge(groups):
                 if any(x["label"] == e["label"] and x["url"] != e["url"] for x in old["evidence"]):
                     continue                     # the same reason from the same place, worded once
                 old["evidence"] = [x for x in old["evidence"] if (x["source"], x["url"]) != (e["source"], e["url"])] + [e]
-            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "asked"):
+            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "tried2", "asked", "kw"):
                 if it.get(f) and not old.get(f):
                     old[f] = it[f]
         for k in keys:
@@ -321,7 +321,7 @@ def quality(it):
     q = 1 - math.prod(1 - p for p in parts)
     return round(max(0.12, q), 3)
 
-def prune(items):
+def prune(items, wanted=()):
     """Drop old and off-topic items; keep unproven arXiv papers only when they match closely."""
     keep, quota, skip = [], {}, set(CFG["exclude_arxiv"])
     for it in sorted(items, key=lambda i: -(max(i["rel"].values(), default=0) * (0.35 + 0.65 * i["quality"]))):
@@ -336,6 +336,9 @@ def prune(items):
             continue
         if (NOW.date() - dt.date.fromisoformat(it["date"])).days > KEEP_DAYS[it["kind"]] and not it["signals"].get("editor"):
             continue
+        if arxiv_id(it["url"]) in wanted:         # part of a trending topic
+            keep.append(it)
+            continue
         if best is None or it["rel"][best] < 0.35:
             continue
         proven = it["quality"] > 0.2 or it["signals"].get("editor")
@@ -346,20 +349,19 @@ def prune(items):
     return keep
 
 def trends(items):
-    """Each topic's share of Hugging Face votes this week, and the change from the week before."""
-    week = [dict.fromkeys((t["id"] for t in CFG["topics"]), 0) for _ in range(2)]
+    """What this week's voted papers are about, found from the papers themselves (see trending.py)."""
+    week = ([], [])
     for i in items:
-        if "upvotes" not in i["signals"] or not i.get("rel"):
-            continue
-        n = (NOW.date() - dt.date.fromisoformat(i.get("seen") or i["date"])).days // 7
-        if n in (0, 1):
-            for t, v in i["rel"].items():
-                if v >= 0.5:
-                    week[n][t] += i["signals"]["upvotes"]
-    total = [sum(w.values()) for w in week]
-    if not all(total):
-        return {}
-    return {t: {"share": round(100 * week[0][t] / total[0], 1), "change": round(100 * (week[0][t] / total[0] - week[1][t] / total[1]), 1)} for t in week[0]}
+        if "upvotes" in i["signals"] and i.get("seen") and arxiv_id(i["url"]):
+            n = (NOW.date() - dt.date.fromisoformat(i["seen"])).days // 7
+            if n in (0, 1):
+                week[n].append({"id": arxiv_id(i["url"]), "title": i["title"], "text": i.get("text"), "kw": i.get("kw"), "votes": i["signals"]["upvotes"]})
+    try:
+        import trending
+        return trending.find(*week)
+    except Exception as e:
+        print(f"  trends skipped: {type(e).__name__}: {e}")
+        return []
 
 def main():
     offline = "--offline" in sys.argv
@@ -389,20 +391,22 @@ def main():
     relevance(items)
     for i in items:
         i["quality"] = quality(i)
-    trend = trends(items) or old.get("trends", {})
+    hot = trends(items) or old.get("hot", [])
+    for t in hot: print(f"  trending: {t['name']} {t['share']}% ({t['change']:+}), {len(t['papers'])} papers")
+    in_hot = {p for t in hot for p in t["papers"]}
     curated_titles = {key(c["title"]) for c in curated}
     for i in items:                              # entries saved by earlier versions opened with background
         if i["kind"] == "paper" and key(i["title"]) not in curated_titles and i.get("text") and i.get("summary", "")[:50] == i["text"][:50]:
             i["summary"] = gist(i["text"])
-    items = prune(items)
+    items = prune(items, in_hot)
     for i in items:
-        i["text"] = i.get("text", "")[:900]
+        i["text"] = i.get("text", "")[:900]; i.pop("kw", None)
         i["id"] = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else key(i["title"])[:40]
     if not offline:
         import figures
         figures.abstracts(items, get, key, gist)
-        figures.attach(items, get, key, arxiv_id, NOW.date().isoformat(), CFG["first_topics"])
-    feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "trends": trend,
+        figures.attach(items, get, key, arxiv_id, NOW.date().isoformat(), CFG["first_topics"], [p for n in range(5) for t in hot for p in t["papers"][n:n + 1]])
+    feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "hot": hot,
             "topics": [{k: t[k] for k in ("id", "name", "about")} for t in CFG["topics"]], "items": items}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(feed, ensure_ascii=False, indent=1))
