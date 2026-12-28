@@ -100,6 +100,11 @@ def flaky(url, *a, **k):                             # arXiv refuses some questi
     asked.append(url)
     if asked.count(url) == 1 and len(set(asked)) % 3: raise TimeoutError()
     return AX.encode()
+c.get = lambda url, *a, **k: AX.replace("<summary>x</summary>", "<summary>" + "whole abstract " * 90 + "</summary>").encode()
+half = [{"kind": "paper", "url": "https://arxiv.org/abs/2612.00001", "text": "y" * c.TEXT}, {"kind": "paper", "url": "https://arxiv.org/abs/2612.00002", "text": "fine"}]
+c.complete(half)
+assert len(half[0]["text"]) > 1000 and half[1]["text"] == "fine"
+assert json.loads(c.OUT.with_name("abstracts.json").read_text())["2612.00001"]
 c.get = flaky
 assert len(c.arxiv()) == 2 * len(c.CFG["topics"]), "papers lost when arXiv refuses some questions"
 assert {t["area"] for t in c.CFG["topics"]} == {a["id"] for a in c.CFG["areas"]} and len({t["id"] for t in c.CFG["topics"]}) == len(c.CFG["topics"])

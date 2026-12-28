@@ -149,6 +149,24 @@ def arxiv(days=14):
             raise last
     return out
 
+def complete(items):
+    """Whole abstracts from arXiv for papers that have none, or only the start of one."""
+    ns, need = {"a": "http://www.w3.org/2005/Atom"}, {}
+    for i in items:
+        aid = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else i.get("arxiv")
+        if i["kind"] == "paper" and aid and (not i.get("text") or len(i["text"]) == TEXT):
+            need[aid] = i
+    ids, n = list(need), 0
+    for k in range(0, len(ids), 80):
+        q = urllib.parse.urlencode({"id_list": ",".join(ids[k:k + 80]), "max_results": 80})
+        for e in ET.fromstring(get("https://export.arxiv.org/api/query?" + q)).findall("a:entry", ns):
+            i, text = need.get(arxiv_id(e.findtext("a:id", "", ns))), clean(e.findtext("a:summary", "", ns))
+            if i and len(text) > len(i.get("text") or ""):
+                i["text"] = text; n += 1
+                if not i.get("summary"): i["summary"] = gist(text)
+        time.sleep(8)
+    print(f"  whole abstracts fetched: {n} of {len(ids)}")
+
 def conferences():
     """Orals and spotlights from the conferences' own public programme files."""
     out, failed = [], []
@@ -389,6 +407,10 @@ def main():
         c.setdefault("signals", {}); c.setdefault("evidence", [])
     groups = [curated]
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
+    whole = OUT.with_name("abstracts.json")      # whole abstracts, which the page loads when someone opens one
+    whole = json.loads(whole.read_text()) if whole.exists() else {}
+    for i in old.get("items", []):
+        if len(whole.get(i.get("id"), "")) > len(i.get("text") or ""): i["text"] = whole[i["id"]]
     if old.get("items") and not offline:
         groups.append(old["items"])
     status = {}
@@ -424,9 +446,13 @@ def main():
     if not offline:
         import cards, figures
         figures.abstracts(items, get, key, gist)
+        try: complete(items)
+        except Exception as e: print(f"  abstracts not completed: {type(e).__name__} {getattr(e, 'code', '')}")
         writing = cards.start(items, [p for n in range(5) for t in hot for p in t["papers"][n:n + 1]])
         figures.attach(items, get, key, arxiv_id, NOW.date().isoformat(), CFG["first_topics"], [p for n in range(5) for t in hot for p in t["papers"][n:n + 1]])
         if writing: writing.join()
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.with_name("abstracts.json").write_text(json.dumps({i["id"]: i["text"] for i in items if i["kind"] == "paper" and i.get("text")}, ensure_ascii=False, indent=0))
     for i in items:
         i["text"] = i.get("text", "")[:TEXT]
     feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "hot": hot,
