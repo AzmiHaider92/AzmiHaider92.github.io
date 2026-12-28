@@ -285,7 +285,7 @@ $('#list').addEventListener('click',e=>{
   if('more'in b.dataset){more[tab]=(more[tab]||8)+12;list()}
 });
 let width=0;const ro=new ResizeObserver(()=>{const w=$('#map').clientWidth;if(w!=width){width=w;map()}});
-fetch('data/feed.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
+fetch('data/feed.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
   feed=d;if(location.hash=='#share')st={...st,on:d.topics.map(t=>t.id),own:[]};const bad=Object.entries(d.status||{}).filter(([,v])=>v==null).map(([k])=>k);
   $('#stamp').textContent=`Updated ${new Date(d.updated).toLocaleString('en',{dateStyle:'long',timeStyle:'short'})}.`+(bad.length?` Didn’t respond last time: ${bad.join(', ')}.`:'');
   tidy();list();ro.observe($('#map'));
