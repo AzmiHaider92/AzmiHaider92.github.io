@@ -41,3 +41,10 @@
     apply(saved === 'dark' || saved === 'light' ? saved : (preference.matches ? 'dark' : 'light'));
   });
 })();
+
+/* PaperPluck moved to its own address: take the reader's topics and saved papers along (the new site uses them once) */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href="https://paperpluck.github.io/"]');
+  if (!a) return;
+  try { var s = localStorage.getItem('paper-signal-v1'); if (s) a.href = 'https://paperpluck.github.io/#from=' + encodeURIComponent(s); } catch (err) {}
+});
