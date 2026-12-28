@@ -17,9 +17,9 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           nproc; free -g | head -2
-          gh release view -R ggml-org/llama.cpp --json tagName,assets --jq '.tagName, (.assets[].name|select(test("ubuntu")))'
-          mkdir /tmp/ll && gh release download -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.tar.gz' -D /tmp/ll && tar xzf /tmp/ll/*.tar.gz -C /tmp/ll
-          find /tmp/ll -name llama-server
+          T=$(curl -fsSL https://github.com/ggml-org/llama.cpp/releases/latest/download/nightly-tag.txt | tr -d '[:space:]'); echo "build $T"
+          mkdir /tmp/ll && curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/$T/llama-$T-bin-ubuntu-x64.tar.gz" | tar xz -C /tmp/ll
+          test -n "$(find /tmp/ll -name llama-server)"
       - name: Run
         run: |
           S=$(find /tmp/ll -name llama-server | head -1); export LD_LIBRARY_PATH=$(dirname $S)

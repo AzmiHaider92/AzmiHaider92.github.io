@@ -2,7 +2,7 @@ import json,sys,time,re,urllib.request as u
 name=sys.argv[1]
 def post(d):
     r=u.Request("http://127.0.0.1:8080/v1/chat/completions",json.dumps(d).encode(),{"Content-Type":"application/json"});return json.loads(u.urlopen(r,timeout=600).read())
-for _ in range(150):
+for _ in range(75):
     try:
         if u.urlopen("http://127.0.0.1:8080/health",timeout=5).status==200:break
     except Exception: time.sleep(4)
