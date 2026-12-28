@@ -6,6 +6,14 @@
 <title>PaperPluck</title>
 <meta name="description" content="Five things worth reading in AI today, picked for your interests.">
 <meta name="claude:search" content="A daily reading page for AI research. A map of tiles shows which topics researchers voted for this week, and tapping a tile switches that interest on or off. Below it, today's five picks appear with drawn covers, and tabs lead to conference papers, new papers, articles, tutorials and workshop deadlines. Each item cites its source. A trending papers feed or research radar.">
+<link rel="canonical" href="https://azmihaider92.github.io/paperpluck/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PaperPluck">
+<meta property="og:title" content="PaperPluck: five things worth reading in AI today">
+<meta property="og:description" content="See what AI researchers are voting for this week, and get five picks for your topics.">
+<meta property="og:url" content="https://azmihaider92.github.io/paperpluck/">
+<meta property="og:image" content="https://azmihaider92.github.io/paperpluck/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A map of AI topics sized by this week’s votes">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{const t=localStorage.getItem('site-theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
@@ -67,6 +75,10 @@ nav button{flex:none;min-height:52px;padding:0;border:0;border-bottom:3px solid 
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}nav button:hover{color:var(--ink)}nav button:focus-visible{outline-offset:-4px}
 main{padding-block:1.8rem 3.5rem;min-height:60vh}
 .cover{display:block;overflow:hidden;border-radius:.35rem;background:var(--g);color:var(--t)}
+.pic{background:#fff;border:1px solid var(--line)}.pic img{display:block;width:100%;height:100%;object-fit:contain;padding:4%}.pic.full img{object-fit:cover;padding:0}
+.word{position:relative}.word svg{position:absolute;inset:0;opacity:.3}
+.word b{position:absolute;inset:0;display:grid;place-items:center;padding:6%;text-align:center;font-weight:800;line-height:1;letter-spacing:-.045em;overflow-wrap:anywhere;font-size:calc(100cqw / max(4.5,var(--c)) * 1.45)}
+.cover{container-type:inline-size}
 .badge{display:inline-block;margin-top:.45rem;font-size:.92rem;font-weight:600;color:var(--accent);text-decoration:none}.badge:hover{text-decoration:underline}
 .badge span{color:var(--muted);font-weight:400}
 .it{position:relative}
@@ -74,6 +86,7 @@ main{padding-block:1.8rem 3.5rem;min-height:60vh}
 .act button{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:.92rem;font-weight:500}.act button:hover{color:var(--ink);text-decoration:underline}
 .act button[aria-pressed=true]{color:var(--accent);font-weight:700}
 .info{padding:.2rem 0 .7rem;font-size:.95rem;color:var(--muted)}.info p+p{margin-top:.5rem}.info .s{color:var(--ink)}
+.share body>*:not(header){display:none}.share header{width:1120px;padding-block:26px}.share #savedBtn,.share .own,.share .lead p{display:none}.share #map{height:432px}.share .lead{margin:.4rem 0 1rem}.share h1{font-size:1.9rem}.share .lead h2{font-size:3.1rem}.share .tile .k{display:none}
 .today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2rem 1.5rem}
 .today .it:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2.2rem;align-items:center}
 .today .cover{aspect-ratio:16/11;margin-bottom:.8rem}
@@ -104,7 +117,7 @@ footer p{max-width:72ch;margin-bottom:.6rem}footer summary{cursor:pointer;min-he
  <details><summary>How it chooses, and where it looks</summary>
  <p>Items are ranked by how closely they match your topics, how much evidence supports them (conference awards, votes, reader points, citations, code) and how fresh they are. A paper too new to have votes is never marked down for it. The daily five avoids repeating a subject.</p>
  <p>Tile sizes use votes on Hugging Face Daily Papers from the last seven days. A paper can count towards more than one topic. Small topics are drawn larger than their share so you can read them, and the number on the tile is the real one.</p>
- <p>Covers are drawn by this page from each item’s topic. They are not figures from the papers.</p>
+ <p>Pictures are figures from the papers, shown when the authors chose a Creative Commons licence, or the preview image a page offers for links to it. Open About on an item for the credit. Items with neither get a cover with a word from their title.</p>
  <p>Thank you to arXiv for use of its open access interoperability. Citation data from <a href="https://www.semanticscholar.org/?utm_source=api">Semantic Scholar</a>. Your topics and saved items stay in this browser.</p>
  <button class="more" id="unhide" style="margin:.4rem 0 1rem" hidden>Bring back hidden items</button></details>
  <p id="stamp"></p><p>Made by <a href="https://azmihaider92.github.io/">Azmi Haider</a></p>
@@ -185,12 +198,26 @@ function map(){
     const t=feed.topics.find(t=>t.id==id),[x,y,w,h]=R[id],c=tr[id]?.change||0,s=tr[id]?.share||0,on=st.on.includes(id);
     const move=Math.abs(c)<1?'steady':(c>0?'▲ ':'▼ ')+Math.abs(Math.round(c));
     return`<button class="tile${w*h>W*H*.16?' big':w<112?' slim':''}" data-topic="${esc(id)}" aria-pressed="${on}" title="${esc(t.about)}" style="${paint(id)};left:${f(x+2)}px;top:${f(y+2)}px;width:${f(w-4)}px;height:${f(h-4)}px">${art(id,'tile'+id)}<span class="k"><svg viewBox="0 0 12 12"><path d="M2 6.5l3 3l5-7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span><span class="n">${esc(t.name.replace('Representation','Represen\u00adtation'))}${has?`<small>${s<1?'under 1%':Math.round(s)+'%, '+move}</small>`:''}</span></button>`}).join('');
+  for(const n of el.querySelectorAll('.n')){           // shrink a name that doesn't fit its tile
+    const q=document.createRange();q.selectNodeContents(n);let z=parseFloat(getComputedStyle(n).fontSize);
+    const over=()=>{const a=q.getBoundingClientRect(),t=n.parentNode.getBoundingClientRect();return a.right>t.right-3||a.top<t.top};
+    while(z>10.5&&over())n.style.fontSize=(z-=.5)+'px';
+  }
   if(has){const up=feed.topics.map(t=>[t.name,tr[t.id]?.change||0,tr[t.id]?.share||0]).sort((a,b)=>b[1]-a[1])[0],top=feed.topics.map(t=>[t.name,tr[t.id]?.share||0]).sort((a,b)=>b[1]-a[1])[0];
     $('#headline').textContent=up[0]==top[0]&&up[1]>=3?`${top[0]} got ${Math.round(top[1])}% of this week’s votes`:up[1]>=3?`${up[0]}: up ${Math.round(up[1])} points this week`:'What AI is reading this week'}
   else $('#key').textContent='Pick the topics you care about. The list below follows.';
   $('#mine').innerHTML=st.own.map((o,k)=>`<button data-own="${k}" aria-pressed="${o.on}" title="Press Delete to remove">${esc(o.w)}</button>`).join('');
 }
 
+/* ---- covers: the paper's figure, a page's preview, or the title's rarest word ---- */
+let freq;
+function rare(i){
+  if(!freq){freq={};for(const x of feed.items)for(const w of new Set(x.title.toLowerCase().match(/[\p{L}\d°^²-]+/gu)))freq[w]=(freq[w]||0)+1}
+  const head=i.title.split(/: /)[0];if(head!=i.title&&head.length<=16&&!/^(the|an?|on|towards?) /i.test(head))return head;
+  const w=(i.title.match(/[\p{L}\d°^²-]+/gu)||[]).filter(w=>w.length>4&&w.length<17);
+  return w.sort((a,b)=>(freq[a.toLowerCase()]||0)-(freq[b.toLowerCase()]||0)||b.length-a.length)[0]||head.slice(0,16);
+}
+const word=(i,t)=>`${art(t,i.id)}<b style="--c:${Math.max(...rare(i).split(/[ -]/).map(w=>w.length))}">${esc(rare(i))}</b>`;
 /* ---- items ---- */
 const name=t=>feed.topics.find(x=>x.id==t)?.name||t;
 const ORDER=/best paper|award|oral|spotlight|runner/i;
@@ -204,14 +231,14 @@ function reason(i){
 function item(i,lead){
   const t=best(i)&&(i.m.main in LOOK?i.m.main:best(i))||'other',id=esc(i.id),open=openId==i.id,shut=i.kind=='workshop'&&local(i.due)<Date.now()-DAY;
   const days=i.kind=='workshop'&&Math.max(0,Math.ceil((local(i.due)-Date.now())/DAY));
-  const cover=i.kind=='workshop'?`<div class="count">${shut?'<small>Submissions closed</small>':`${days}<small>days left</small>`}</div>`:art(t,i.id);
-  return`<article class="it"><a class="cover" href="${link(i.url)}" style="${paint(t)}" tabindex="-1" aria-hidden="true">${cover}</a><div>
+  const cover=i.kind=='workshop'?`<div class="count">${shut?'<small>Submissions closed</small>':`${days}<small>days left</small>`}</div>`:i.img?`<img src="${/^img\/[\w.]+$/.test(i.img.src)?i.img.src:link(i.img.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-of="${id}">`:word(i,t);
+  return`<article class="it"><a class="cover ${i.img?'pic'+(i.img.type=='preview'?' full':''):i.kind=='workshop'?'':'word'}" href="${link(i.url)}" style="${paint(t)}" tabindex="-1" aria-hidden="true">${cover}</a><div>
    <h3><a href="${link(i.url)}">${esc(i.title)}</a></h3>${lead&&i.summary?`<p class="one">${esc(i.summary)}</p>`:''}
    ${i.kind=='workshop'?`<span class="badge">${esc(i.venue)} <span>${esc(i.place)}</span></span>`:reason(i)}
    <div class="act"><button data-save="${id}" aria-pressed="${!!st.saved[i.id]}">${st.saved[i.id]?'Saved':'Save'}</button><button data-info="${id}" aria-expanded="${open}">${open?'Less':'About'}</button></div>
    ${open?`<div class="info">${!lead&&i.summary?`<p class="s">${esc(i.summary)}</p>`:''}
     <p>${i.kind=='workshop'?`${esc(i.dueNote)} ${fmt(i.due,{month:'long',day:'numeric'})}. Runs ${esc(i.when)}.`:`${i.kind[0].toUpperCase()+i.kind.slice(1)}${i.by?' by '+esc(i.by):''}, ${when(i)}.`}${i.m.hits.length?` Picked for ${i.m.hits.map(h=>esc(name(h))).join(' and ')}.`:''}</p>
-    <p>Sources: ${i.evidence.map(e=>`<a href="${link(e.url)}">${esc(e.label)}${e.label.includes(e.source)?'':', '+esc(e.source)}</a>`).join('; ')}${i.code?`; <a href="${link(i.code)}">code</a>`:''}</p>
+    <p>Sources: ${i.evidence.map(e=>`<a href="${link(e.url)}">${esc(e.label)}${e.label.includes(e.source)?'':', '+esc(e.source)}</a>`).join('; ')}${i.code?`; <a href="${link(i.code)}">code</a>`:''}</p>${i.img?.type=='figure'?`<p>Picture: a figure from the paper by ${esc(i.by||'its authors')}, <a href="https://arxiv.org/abs/${esc(i.id.match(/^\d{4}\.\d+$/)?i.id:i.arxiv)}">${esc(i.img.licence)}</a>, resized.</p>`:''}
     <div class="act"><button data-hide="${id}">Not for me</button></div></div>`:''}</div></article>`;
 }
 const TABS=[['today','Today'],['papers','New papers'],['conf','Conferences'],['articles','Articles'],['tutorials','Tutorials'],['workshops','Workshops']];
@@ -229,6 +256,8 @@ function list(){
   const show=l.slice(0,more[tab]||8);
   el.innerHTML=l.length?`<div class="list">${show.map(i=>item(i)).join('')}</div>${l.length>show.length?`<button class="more" data-more>Show more</button>`:''}`:empty('Nothing here for these topics yet. Tap another topic above.');
 }
+// a preview that fails to load falls back to the word cover
+$('#list').addEventListener('error',e=>{const id=e.target.dataset?.of,i=id&&feed.items.find(i=>i.id==id);if(!i)return;const c=e.target.closest('.cover');c.className='cover word';c.innerHTML=word(i,best(i)||'other')},true);
 const draw=()=>{map();list()};
 
 /* ---- events ---- */
@@ -237,6 +266,7 @@ $('#map').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)r
 $('#mine').addEventListener('click',e=>{const b=e.target.closest('[data-own]');if(!b)return;const o=st.own[b.dataset.own];o.on=!o.on;keep();draw();refocus(`[data-own="${b.dataset.own}"]`)});
 $('#mine').addEventListener('keydown',e=>{const k=e.target.dataset?.own;if(k!=null&&/Delete|Backspace/.test(e.key)){e.preventDefault();st.own.splice(+k,1);keep();draw();refocus('#addIn')}});
 $('#add').addEventListener('submit',e=>{e.preventDefault();const w=$('#addIn').value.trim();if(w.length<2)return;if(!st.own.some(o=>o.w.toLowerCase()==w.toLowerCase()))st.own.push({w,on:true});$('#addIn').value='';keep();draw()});
+if(location.hash=='#share')document.documentElement.classList.add('share');
 const go=t=>{tab=t;openId=null;list();const y=$('nav').offsetTop;if(scrollY>y)scrollTo(0,y)};
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){go(b.dataset.tab);refocus(`[data-tab="${tab}"]`)}});
 $('#tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const k=TABS.findIndex(t=>t[0]==tab);go(TABS[(k+d+TABS.length)%TABS.length][0]);document.querySelector(`[data-tab="${tab}"]`).focus()});
@@ -251,7 +281,7 @@ $('#list').addEventListener('click',e=>{
 });
 let width=0;const ro=new ResizeObserver(()=>{const w=$('#map').clientWidth;if(w!=width){width=w;map()}});
 fetch('data/feed.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
-  feed=d;const bad=Object.entries(d.status||{}).filter(([,v])=>v==null).map(([k])=>k);
+  feed=d;if(location.hash=='#share')st={...st,on:d.topics.map(t=>t.id),own:[]};const bad=Object.entries(d.status||{}).filter(([,v])=>v==null).map(([k])=>k);
   $('#stamp').textContent=`Updated ${new Date(d.updated).toLocaleString('en',{dateStyle:'long',timeStyle:'short'})}.`+(bad.length?` Didn’t respond last time: ${bad.join(', ')}.`:'');
   list();ro.observe($('#map'));
 }).catch(()=>{$('#list').innerHTML='<p class="none">The reading list didn’t load. Reload the page to try again.</p>'});

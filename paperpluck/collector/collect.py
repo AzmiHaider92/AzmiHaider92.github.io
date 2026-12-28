@@ -4,7 +4,7 @@
     python collect.py              full run: fetch every source, write ../data/feed.json
     python collect.py --offline    only curated.json + the previous feed (no network)
 
-Standard library only. If sentence-transformers is installed, topic matching also
+Standard library only, plus Pillow for pictures. If sentence-transformers is installed, topic matching also
 uses embeddings; otherwise it uses the weighted terms in config.json.
 
 What is stored per item:
@@ -97,7 +97,7 @@ def hf_daily(days=14):
             up, stars = int(p.get("upvotes") or 0), int(p.get("githubStars") or 0)
             it = item("paper", p["title"], f"https://arxiv.org/abs/{p['id']}", p.get("publishedAt") or d,
                       summary=gist(p.get("ai_summary") or p.get("summary")), seen=d, text=clean(p.get("summary")),
-                      code=web(p.get("githubRepo")),
+                      code=web(p.get("githubRepo")), project=web(p.get("projectPage")),
                       by=", ".join(a.get("name", "") for a in (p.get("authors") or [])[:3]))
             it["signals"] = {"upvotes": up, "stars": stars}
             it["evidence"] = [{"label": f"{up} upvotes", "source": "Hugging Face", "url": f"https://huggingface.co/papers/{p['id']}"}]
@@ -257,7 +257,7 @@ def merge(groups):
                 if any(x["label"] == e["label"] and x["url"] != e["url"] for x in old["evidence"]):
                     continue                     # the same reason from the same place, worded once
                 old["evidence"] = [x for x in old["evidence"] if (x["source"], x["url"]) != (e["source"], e["url"])] + [e]
-            for f in ("summary", "text", "by", "code", "venue", "seen"):
+            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried"):
                 if it.get(f) and not old.get(f):
                     old[f] = it[f]
         for k in keys:
@@ -398,6 +398,9 @@ def main():
     for i in items:
         i["text"] = i.get("text", "")[:900]
         i["id"] = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else key(i["title"])[:40]
+    if not offline:
+        import figures
+        figures.attach(items, get, key, arxiv_id, NOW.date().isoformat())
     feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "trends": trend,
             "topics": [{k: t[k] for k in ("id", "name", "about")} for t in CFG["topics"]], "items": items}
     OUT.parent.mkdir(exist_ok=True)

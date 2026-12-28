@@ -10,7 +10,7 @@ concurrency: paperpluck
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,17 +18,22 @@ jobs:
       - name: Install the embedding model (the collector still works without it)
         continue-on-error: true
         run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
+      - name: Install picture tools
+        run: pip install pillow playwright && playwright install --with-deps chromium
       - name: Collect and rank
         env:
           S2_API_KEY: ${{ secrets.S2_API_KEY }}   # optional
         run: python paperpluck/collector/collect.py
+      - name: Draw the share image
+        continue-on-error: true
+        run: python paperpluck/collector/share.py
       - name: Save the new feed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "paperpluck"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add paperpluck/data/feed.json
+          git add paperpluck/data paperpluck/share.png paperpluck/img
           git diff --cached --quiet && exit 0
           git commit -m "Update PaperPluck"
           git pull --rebase && git push

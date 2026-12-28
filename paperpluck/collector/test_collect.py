@@ -12,6 +12,15 @@ RSS = f"""<rss><channel><item><title>A tutorial on diffusion models</title><link
 ATOM = f"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>LLM reasoning notes</title><link rel="self" href="https://x.example/self"/><link href="https://x.example/a"/><published>{today}</published></entry></feed>"""
 HN = {"hits": [{"title": "Diffusion model intuition", "url": "https://p.example/d", "points": 300, "created_at": today, "objectID": "1"}, {"title": "LLM", "url": "https://www.nytimes.com/a", "points": 900, "created_at": today, "objectID": "2"}, {"title": "Senator sues over LLM pricing", "url": "https://p.example/s", "points": 900, "created_at": today, "objectID": "3"}]}
 
+import io
+from PIL import Image, ImageDraw
+import figures
+def png(w, h):
+    im = Image.new("RGB", (w, h), "white"); ImageDraw.Draw(im).rectangle((20, 20, w - 20, h - 20), fill="red")
+    b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+PAGE = """<a>License: CC BY 4.0</a><img class="ltx_graphics" src="2612.00001v1/x1.png" width="60" height="400"><figcaption class="ltx_caption">A legend</figcaption>
+<img class="ltx_graphics" src="2612.00001v1/x2.png" width="600" height="300"><figcaption class="ltx_caption">Overview of our method</figcaption>"""
+
 def fake(url, data=None, headers=None, tries=4):
     if "daily_papers" in url: return json.dumps(HF).encode()
     if "export.arxiv" in url: return AX.encode()
@@ -20,9 +29,15 @@ def fake(url, data=None, headers=None, tries=4):
     if "semanticscholar" in url: return json.dumps([{"citationCount": 30, "url": "https://s2.example"} for _ in json.loads(data)["ids"]]).encode()
     if "sander" in url: return RSS.encode()
     if "lilian" in url: return ATOM.encode()
+    if url.endswith("robots.txt"): return b"User-agent: *\nDisallow: /private"
+    if url.endswith("/html/2612.00001"): return PAGE.encode()
+    if url.endswith("/html/2612.00001v1/x2.png"): return png(900, 500)
+    if url == "https://p.example/d": return b'<meta property="og:image" content="/card.png">'
+    if url == "https://p.example/card.png": return png(1200, 630)
     raise TimeoutError(url)
 
 c.get, c.time.sleep = fake, lambda s: None
+figures.IMG = Path(tempfile.mkdtemp()) / "img"
 c.OUT = Path(tempfile.mkdtemp()) / "data" / "feed.json"
 import sys; sys.argv = ["collect.py"]
 c.main(); c.main()                                   # twice: the second run merges with the first
@@ -47,6 +62,10 @@ c.get = lambda *a, **k: (_ for _ in ()).throw(TimeoutError())
 try: c.main(); raise AssertionError("should stop")
 except SystemExit: pass
 assert c.OUT.read_text() == before, "a failed run must keep the old feed"
+assert p["img"]["type"] == "figure" and p["img"]["licence"] == "CC BY 4.0" and (figures.IMG / "2612.00001.webp").exists()
+assert by["Diffusion model intuition"]["img"]["src"] == "https://p.example/card.png"
+figures._robots.clear(); PAGE_OK = PAGE; PAGE = PAGE.replace("CC BY 4.0", "arXiv.org perpetual non-exclusive license")
+assert figures.paper_figure(fake, "2612.00001") is None, "figure taken without a licence"
 m = c.merge([[{"title": "T", "url": "u", "signals": {"venue": "award"}, "evidence": []}], [{"title": "T", "url": "u", "signals": {"venue": "oral"}, "evidence": []}]])
 assert len(m) == 1 and m[0]["signals"]["venue"] == "award"
 print("All checks passed")
