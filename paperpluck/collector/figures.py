@@ -9,7 +9,7 @@ import html, io, json, re, time, urllib.parse, urllib.robotparser
 from pathlib import Path
 
 IMG = Path(__file__).parent.parent / "img"
-LIMIT = 130            # pages looked up per run; results are remembered, so later runs need far fewer
+MINUTES = 24           # time per run. arXiv asks for a long gap between requests, so pictures fill in over several runs
 AGENT = "paper-pluck"
 _robots, _last = {}, {}
 
@@ -96,18 +96,20 @@ def find_arxiv(get, title, key):
         if key(p.get("title") or "") == key(title):
             return p["id"]
 
-def attach(items, get, key, arxiv_id, today):
+def attach(items, get, key, arxiv_id, today, first=()):
     """Look up pictures for the items people are most likely to see."""
     strength = lambda i, t: i["rel"].get(t, 0) * (0.35 + 0.65 * i["quality"])
-    topics = {t for i in items for t in i["rel"]}
+    topics, stop = {t for i in items for t in i["rel"]}, time.time() + MINUTES * 60
     queue, seen = [i for i in items if i["kind"] in ("article", "tutorial")], set()
-    lists = [sorted((i for i in items if i["kind"] == "paper" and bool(i.get("venue")) == v), key=lambda i: -strength(i, t)) for t in sorted(topics) for v in (False, True)]
-    queue += [l[n] for n in range(9) for l in lists if n < len(l)]
+    def best(group, per):                        # the strongest papers of each topic in turn
+        lists = [sorted((i for i in items if i["kind"] == "paper" and bool(i.get("venue")) == v), key=lambda i: -strength(i, t)) for t in sorted(group) for v in (True, False)]
+        return [l[n] for n in range(per) for l in lists if n < len(l)]
+    queue += best(first, 5) + best(topics, 3) + best(topics, 10)
     count = {"figure": 0, "preview": 0, "none": 0}; errors = {}
     for i in queue:
         if i["id"] in seen or i.get("img") or i.get("tried"):
             continue
-        if len(seen) >= LIMIT:
+        if time.time() > stop:
             break
         seen.add(i["id"]); found = None
         def attempt(fn, *a):
@@ -138,4 +140,4 @@ def attach(items, get, key, arxiv_id, today):
     wanted = {i["img"]["src"].split("/")[-1] for i in items if i.get("img", {}).get("type") == "figure"}
     for f in IMG.glob("*.webp") if IMG.exists() else ():
         if f.name not in wanted: f.unlink()
-    print(f"  pictures: {count}, problems: {errors}")
+    print(f"  pictures: {sum(bool(i.get('img')) for i in items)} in all; this run {count}, problems: {errors}")

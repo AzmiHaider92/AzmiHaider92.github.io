@@ -400,7 +400,7 @@ def main():
         i["id"] = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else key(i["title"])[:40]
     if not offline:
         import figures
-        figures.attach(items, get, key, arxiv_id, NOW.date().isoformat())
+        figures.attach(items, get, key, arxiv_id, NOW.date().isoformat(), CFG["first_topics"])
     feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "trends": trend,
             "topics": [{k: t[k] for k in ("id", "name", "about")} for t in CFG["topics"]], "items": items}
     OUT.parent.mkdir(exist_ok=True)

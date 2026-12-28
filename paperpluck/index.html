@@ -211,11 +211,14 @@ function map(){
 
 /* ---- covers: the paper's figure, a page's preview, or the title's rarest word ---- */
 let freq;
+const KNOWN=/flow matching|diffusion|latent space|world models?|speculative decoding|positional embeddings|neural representations|agent memory|language models?|JEPA|LLMs?|agents?|robots?|reasoning/i;
+const PLAIN=/(ive|ical|ful|ous|able|ible|ly|ient)$|^(guide|introduction|tutorial|towards?|using|learning|models?|modeling|based|through|without|beyond|their|under|about|between|which|statistical|general|unified|framework|benchmark|understanding|improving|training|evaluating)$/i;
 function rare(i){
   if(!freq){freq={};for(const x of feed.items)for(const w of new Set(x.title.toLowerCase().match(/[\p{L}\d°^²-]+/gu)))freq[w]=(freq[w]||0)+1}
   const head=i.title.split(/: /)[0];if(head!=i.title&&head.length<=16&&!/^(the|an?|on|towards?) /i.test(head))return head;
-  const w=(i.title.match(/[\p{L}\d°^²-]+/gu)||[]).filter(w=>w.length>4&&w.length<17);
-  return w.sort((a,b)=>(freq[a.toLowerCase()]||0)-(freq[b.toLowerCase()]||0)||b.length-a.length)[0]||head.slice(0,16);
+  const k=i.title.match(KNOWN);if(k&&i.kind!='paper')return k[0];
+  const w=(i.title.match(/[\p{L}\d°^²-]+/gu)||[]).filter(w=>w.length>4&&w.length<17&&!PLAIN.test(w));
+  return w.sort((a,b)=>(freq[a.toLowerCase()]||0)-(freq[b.toLowerCase()]||0)||b.length-a.length)[0]||k?.[0]||head.slice(0,16);
 }
 const word=(i,t)=>`${art(t,i.id)}<b style="--c:${Math.max(...rare(i).split(/[ -]/).map(w=>w.length))}">${esc(rare(i))}</b>`;
 /* ---- items ---- */

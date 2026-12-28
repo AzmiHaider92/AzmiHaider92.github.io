@@ -240,5 +240,12 @@
    "date": "2026-12-08",
    "url": "https://neurips.cc/static/virtual/data/neurips-2026-orals-posters.json"
   }
+ ],
+ "first_topics": [
+  "diffusion",
+  "fields",
+  "inference",
+  "vision",
+  "representation"
  ]
 }
