@@ -222,7 +222,7 @@ function map(){
     const R=Object.fromEntries(squarify(v,0,0,W,H).map(([id,...r])=>[id,r]));
     el.innerHTML=all.map((h,n)=>{
       const[x,y,w,t]=R[h.id],c=Math.round(h.change),move=Math.abs(c)<1?'steady':(c>0?'▲ ':'▼ ')+Math.abs(c);
-      return`<button class="tile${w*t>W*H*.16&&w>210?' big':w<112?' slim':''}" data-hot="${esc(h.id)}" aria-pressed="${now==h.id}" style="${paint(HUES[n%HUES.length])};left:${f(x+2)}px;top:${f(y+2)}px;width:${f(w-4)}px;height:${f(t-4)}px">${art(drawing(h),h.id)}<span class="n">${esc(h.name)}${now==h.id?' ×':''}<small>${h.share<1?'under 1':Math.round(h.share)}%, ${move}</small></span></button>`}).join('');
+      return`<button class="tile${w*t>W*H*.16&&w>210?' big':w<112?' slim':''}" data-hot="${esc(h.id)}" aria-pressed="${now==h.id}" style="${paint(HUES[n%HUES.length])};left:${f(x+2)}px;top:${f(y+2)}px;width:${f(w-4)}px;height:${f(t-4)}px">${art(drawing(h),h.id)}<span class="n">${esc(w<112?h.name.replace(/[a-z]{12,}/gi,x=>x.replace(/(tion|sion|ment|ing|ity)$/i,'\u00ad$1')):h.name)}${now==h.id?' ×':''}<small>${h.share<1?'under 1':Math.round(h.share)}%, ${move}</small></span></button>`}).join('');
     for(const n of el.querySelectorAll('.n')){       // shrink a name that doesn't fit its tile
       const q=document.createRange();q.selectNodeContents(n);let z=parseFloat(getComputedStyle(n).fontSize);
       const over=()=>{const a=q.getBoundingClientRect(),t=n.parentNode.getBoundingClientRect();return a.right>t.right-3||a.top<t.top};
