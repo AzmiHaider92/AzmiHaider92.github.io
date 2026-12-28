@@ -168,7 +168,7 @@ def complete(items):
     print(f"  whole abstracts fetched: {n} of {len(ids)}")
 
 def conferences():
-    """Orals, spotlights, highlights and awards of each conference's two newest years (see venues.py)."""
+    """Orals, spotlights, highlights and awards of each conference's newest year (see venues.py)."""
     import venues
     path = OUT.with_name("editions.json")
     state = json.loads(path.read_text()) if path.exists() else {}
@@ -368,7 +368,7 @@ def prune(items, wanted=(), editions=()):
                 quota[("workshop", best)] = quota.get(("workshop", best), 0) + 1
             keep.append(it)
             continue
-        if it.get("edition"):                     # conference papers stay while their edition is one of the two newest
+        if it.get("edition"):                     # conference papers stay while their edition is the newest of its conference
             if it["edition"] not in editions and arxiv_id(it["url"]) not in wanted: continue
         elif (NOW.date() - dt.date.fromisoformat(it["date"])).days > KEEP_DAYS[it["kind"]] and not it["signals"].get("editor"):
             continue

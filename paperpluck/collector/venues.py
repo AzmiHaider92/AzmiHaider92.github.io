@@ -1,9 +1,9 @@
 """Conference papers and deadlines.
 
 Papers come from the public pages of each conference's own site: its lists of orals, spotlights,
-highlights and awards. Pages that robots.txt closes to robots are not read. The two newest editions
-that have papers are used, so a conference that hasn't published this year's still shows last year's,
-and next year's appears by itself. An edition is read again once a week.
+highlights and awards. Pages that robots.txt closes to robots are not read. Only the newest year that
+has papers is used, so a conference with nothing for this year shows last year's, and next year's
+takes over by itself. An edition is read again once a week.
 Deadlines come from the open list at github.com/ccfddl/ccf-deadlines (MIT).
 """
 import datetime as dt, html, json, re, time, urllib.parse, urllib.robotparser
@@ -91,7 +91,7 @@ def papers(get, make, gist, cfg, state, now):
         for year in range(now.year + 1, now.year - 2, -1):
             name = f"{c['name']} {year}"
             old = state.get(name)
-            if len(have) == 2: break
+            if have: break                         # the newest year that has papers is enough
             if old and (now.date() - dt.date.fromisoformat(old["read"])).days < 7:
                 have.append(name); continue
             try:

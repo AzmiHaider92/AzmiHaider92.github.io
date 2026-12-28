@@ -133,7 +133,7 @@ footer p{max-width:72ch;margin-bottom:.6rem}footer summary{cursor:pointer;min-he
 </style>
 <footer><div class="w">
  <details><summary>How it chooses, and where it looks</summary>
- <p>Conference papers come from the conferences’ own public pages: orals, spotlights, highlights and awards from the two newest years of each. Items are ranked by how closely they match your topics, how much evidence supports them (conference awards, votes, reader points, citations, code) and how fresh they are. A paper too new to have votes is never marked down for it. The daily five avoids repeating a subject, and leaves out papers you were shown in the last three weeks.</p>
+ <p>Conference papers come from the conferences’ own public pages: orals, spotlights, highlights and awards from the newest year of each, with a new selection every week. Items are ranked by how closely they match your topics, how much evidence supports them (conference awards, votes, reader points, citations, code) and how fresh they are. A paper too new to have votes is never marked down for it. The daily five avoids repeating a subject, and leaves out papers you were shown in the last three weeks.</p>
  <p>Trending topics are not a fixed list. Each day the papers from Hugging Face’s last two weeks are grouped by what they say, and each group is named after the phrase its papers share. A paper counts once. Groups without a clear name are left out, and the smallest tiles are drawn a little larger so you can read them.</p>
  <p>Pictures are figures from the papers, shown when the authors chose a Creative Commons licence, or the preview image a page offers for links to it. The credit is under Full abstract.</p>
  <p>The TLDR, problem and solution on paper cards are written by a small open AI model that reads only the abstract. An answer with a number the abstract doesn’t contain, or a result word it doesn’t use, is thrown away. It can still be wrong, so check the paper before relying on it.</p>
@@ -187,9 +187,10 @@ const rank=items=>items.map(i=>{
   const m=match(i);if(i.general)m.r=Math.max(m.r,.6);const h=HALF[i.kind=='paper'&&i.venue?'conference':i.kind]||100;
   return{...i,m,score:m.r*(i.summary||i.card?1:.7)*(.3+.7*i.quality)*(.45+.55*.5**(age(i)/h))};
 }).filter(i=>i.m.r>=.35).sort((a,b)=>b.score-a.score);
-/* conferences: a new draw from the pool each day. Everyone gets the same draw for the same topics, and stronger papers come up more often */
+/* conferences: a new draw from the pool each week, starting on Sunday. Everyone gets the same draw for the same topics, and stronger papers come up more often */
 const today=()=>new Date().toLocaleDateString('sv');
-const draw1=l=>l.map(i=>({i,k:(rng(today()+i.id)()||1e-9)**(1/i.score**2.5)})).sort((a,b)=>b.k-a.k).map(x=>x.i);
+const week=()=>{const d=new Date();d.setDate(d.getDate()-d.getDay());return d.toLocaleDateString('sv')};
+const draw1=l=>l.map(i=>({i,k:(rng(week()+i.id)()||1e-9)**(1/i.score**2.5)})).sort((a,b)=>b.k-a.k).map(x=>x.i);
 /* today: leave out what this reader was already shown in the last three weeks */
 function fresh(all){
   const d=today();st.days??={};for(const k of Object.keys(st.days))if((local(d)-local(k))/DAY>21)delete st.days[k];
@@ -317,7 +318,8 @@ async function share(i){
   try{await navigator.clipboard.writeText(i.url);say('Link copied')}catch{prompt('Copy this link',i.url)}
 }
 const TABS=[['today','Today'],['papers','New papers'],['conf','Conferences'],['articles','Articles'],['tutorials','Tutorials'],['workshops','Deadlines']];
-const FILTER={papers:i=>i.kind=='paper'&&!i.venue,conf:i=>i.kind=='paper'&&i.venue,articles:i=>i.kind=='article',tutorials:i=>i.kind=='tutorial',workshops:i=>i.kind=='workshop'};
+const isConf=i=>i.edition||+String(i.venue||'').slice(-4)>=Math.max(...feed.items.map(x=>+String(x.edition||'0').slice(-4)));   // last year's papers count as conference papers only where nothing newer exists
+const FILTER={papers:i=>i.kind=='paper'&&!isConf(i),conf:i=>i.kind=='paper'&&isConf(i),articles:i=>i.kind=='article',tutorials:i=>i.kind=='tutorial',workshops:i=>i.kind=='workshop'};
 const showAll=on=>{st.on=on?feed.topics.map(t=>t.id):[];for(const o of st.own)o.on=on;keep();if(tab.startsWith('hot:'))tab='today';draw()};
 function status(){                                  // either your topics or one trend decides what is below, never both
   const h=tab.startsWith('hot:')&&hot().find(h=>h.id==tab.slice(4)),n=st.on.length+st.own.filter(o=>o.on).length,all=feed.topics.length+st.own.length;
@@ -343,7 +345,7 @@ function list(){
   if(tab=='workshops')l.sort((a,b)=>gone(a)-gone(b)||((a.due||'9999')<(b.due||'9999')?-1:1));
   const show=l.slice(0,more[tab]||9);
   const eds=[...new Set(l.map(i=>i.edition).filter(Boolean))].sort((a,b)=>b.slice(-4)-a.slice(-4)||(a<b?-1:1));
-  const lead=tab=='conf'&&eds.length?`<p class="intro">A new selection every day from ${esc([...new Set(eds.map(e=>e.slice(0,-5)))].sort().join(', '))}, ${esc([...new Set(eds.map(e=>e.slice(-4)))].sort().join(' and '))}.</p>`:tab=='workshops'?'<p class="intro">Submission dates for conferences are checked daily. Workshops with a date were picked by hand, so confirm it on their site.</p>':'';
+  const lead=tab=='conf'&&eds.length?`<p class="intro">A new selection every week from ${(y=>y.map(y=>esc(eds.filter(e=>e.endsWith(y)).map(e=>e.slice(0,-5)).join(', ')+' '+y)).join(' and '))([...new Set(eds.map(e=>e.slice(-4)))])}.</p>`:tab=='workshops'?'<p class="intro">Submission dates for conferences are checked daily. Workshops with a date were picked by hand, so confirm it on their site.</p>':'';
   el.innerHTML=l.length?`${lead}<div class="list">${show.map(i=>item(i)).join('')}</div>${l.length>show.length?`<button class="more" data-more>Show more</button>`:''}`:empty('Nothing here for your topics yet. Switch on another one above.');
 }
 // a picture that fails to load is dropped, and the list is drawn again without it
