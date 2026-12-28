@@ -94,8 +94,8 @@ main{padding-block:1.8rem 3.5rem;min-height:60vh}
 .today .it:first-child h3{font-size:clamp(1.6rem,3.3vw,2.6rem);line-height:1.06;letter-spacing:-.035em;font-weight:750}
 .today .it:first-child .one{margin-top:.8rem;font-size:1.12rem}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.5rem}
-.list .it{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.1rem;align-items:start}
-.list .cover{aspect-ratio:1}
+.list .it{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.1rem;align-items:start}
+.list .cover{aspect-ratio:3/2}
 .count{display:grid;align-content:center;justify-items:center;height:100%;font-size:2.6rem;line-height:1;font-weight:800;letter-spacing:-.04em}.count small{font-size:.9rem;font-weight:600;letter-spacing:0;margin-top:.2rem}
 .done{margin-top:2.6rem;color:var(--muted)}
 .more{margin-top:1.8rem;min-height:46px;padding:0 1.3rem;border:1.5px solid var(--line);border-radius:99px;background:none;font-weight:600}.more:hover{border-color:var(--ink)}
@@ -103,8 +103,8 @@ main{padding-block:1.8rem 3.5rem;min-height:60vh}
 @media(max-width:58rem){.today{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:1fr}}
 @media(max-width:44rem){
  .today{grid-template-columns:1fr;gap:1.4rem}.today .it:first-child{grid-template-columns:1fr;gap:1rem}
- .today .it:not(:first-child){display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;align-items:start}.today .it:not(:first-child) .cover{aspect-ratio:1;margin:0}
- .list .it{grid-template-columns:6.5rem minmax(0,1fr);gap:1rem}}
+ .today .it:not(:first-child){display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;align-items:start}.today .it:not(:first-child) .cover{aspect-ratio:5/4;margin:0}
+ .list .it{grid-template-columns:8.5rem minmax(0,1fr);gap:1rem}.list .cover{aspect-ratio:5/4}}
 </style>
 <nav aria-label="Sections"><div class="w" role="tablist" id="tabs"></div></nav>
 <main class="w" id="list" role="tabpanel" aria-live="off"><p class="none">Loading today’s reading…</p></main>
@@ -157,6 +157,7 @@ function pickFive(list){                            // greedy, with a penalty fo
     pool.splice(pool.indexOf(b),1);out.push(b);
     for(const k of[b.m.main,b.kind,'by'+b.by])n[k]=(n[k]||0)+1;
   }
+  const p=out.findIndex(i=>i.img);if(p>0)out.unshift(...out.splice(p,1));   // lead with something to look at
   return out;
 }
 
@@ -215,7 +216,7 @@ const KNOWN=/flow matching|diffusion|latent space|world models?|speculative deco
 const PLAIN=/(ive|ical|ful|ous|able|ible|ly|ient)$|^(guide|introduction|tutorial|towards?|using|learning|models?|modeling|based|through|without|beyond|their|under|about|between|which|statistical|general|unified|framework|benchmark|understanding|improving|training|evaluating)$/i;
 function rare(i){
   if(!freq){freq={};for(const x of feed.items)for(const w of new Set(x.title.toLowerCase().match(/[\p{L}\d°^²-]+/gu)))freq[w]=(freq[w]||0)+1}
-  const head=i.title.split(/: /)[0];if(head!=i.title&&head.length<=16&&!/^(the|an?|on|towards?) /i.test(head))return head;
+  const head=i.title.replace(/\$/g,'').split(/: /)[0];if(head!=i.title&&head.length<=16&&!/^(the|an?|on|towards?) /i.test(head))return head;
   const k=i.title.match(KNOWN);if(k&&i.kind!='paper')return k[0];
   const w=(i.title.match(/[\p{L}\d°^²-]+/gu)||[]).filter(w=>w.length>4&&w.length<17&&!PLAIN.test(w));
   return w.sort((a,b)=>(freq[a.toLowerCase()]||0)-(freq[b.toLowerCase()]||0)||b.length-a.length)[0]||k?.[0]||head.slice(0,16);
