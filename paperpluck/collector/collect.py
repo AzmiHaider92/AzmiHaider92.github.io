@@ -257,7 +257,7 @@ def merge(groups):
                 if any(x["label"] == e["label"] and x["url"] != e["url"] for x in old["evidence"]):
                     continue                     # the same reason from the same place, worded once
                 old["evidence"] = [x for x in old["evidence"] if (x["source"], x["url"]) != (e["source"], e["url"])] + [e]
-            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried"):
+            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "asked"):
                 if it.get(f) and not old.get(f):
                     old[f] = it[f]
         for k in keys:
@@ -400,6 +400,7 @@ def main():
         i["id"] = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else key(i["title"])[:40]
     if not offline:
         import figures
+        figures.abstracts(items, get, key, gist)
         figures.attach(items, get, key, arxiv_id, NOW.date().isoformat(), CFG["first_topics"])
     feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "trends": trend,
             "topics": [{k: t[k] for k in ("id", "name", "about")} for t in CFG["topics"]], "items": items}

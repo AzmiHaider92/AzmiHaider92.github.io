@@ -29,6 +29,7 @@ def fake(url, data=None, headers=None, tries=4):
     if "semanticscholar" in url: return json.dumps([{"citationCount": 30, "url": "https://s2.example"} for _ in json.loads(data)["ids"]]).encode()
     if "sander" in url: return RSS.encode()
     if "lilian" in url: return ATOM.encode()
+    if "papers/search" in url: return json.dumps([{"paper": {"id": "2612.00009", "title": "No abstract here", "summary": "Background first. We propose a thing that helps with it."}}]).encode()
     if url.endswith("robots.txt"): return b"User-agent: *\nDisallow: /private"
     if url.endswith("/html/2612.00001"): return PAGE.encode()
     if url.endswith("/html/2612.00001v1/x2.png"): return png(900, 500)
@@ -68,4 +69,7 @@ figures._robots.clear(); PAGE_OK = PAGE; PAGE = PAGE.replace("CC BY 4.0", "arXiv
 assert figures.paper_figure(fake, "2612.00001") is None, "figure taken without a licence"
 m = c.merge([[{"title": "T", "url": "u", "signals": {"venue": "award"}, "evidence": []}], [{"title": "T", "url": "u", "signals": {"venue": "oral"}, "evidence": []}]])
 assert len(m) == 1 and m[0]["signals"]["venue"] == "award"
+z = [{"kind": "paper", "title": "No abstract here", "quality": .5}]
+figures.abstracts(z, fake, c.key, c.gist)
+assert z[0]["summary"] == "We propose a thing that helps with it." and z[0]["arxiv"] == "2612.00009"
 print("All checks passed")

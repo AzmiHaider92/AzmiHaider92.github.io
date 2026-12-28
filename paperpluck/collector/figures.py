@@ -94,7 +94,24 @@ def find_arxiv(get, title, key):
     for r in rows:
         p = r.get("paper", r)
         if key(p.get("title") or "") == key(title):
-            return p["id"]
+            return p
+
+def abstracts(items, get, key, gist, limit=200):
+    """Conference lists often leave out abstracts. Hugging Face usually has the paper."""
+    done = 0
+    for i in sorted(items, key=lambda i: -i["quality"]):
+        if i["kind"] != "paper" or i.get("summary") or i.get("asked") or done >= limit:
+            continue
+        done += 1; i["asked"] = 1
+        try:
+            p = find_arxiv(get, i["title"], key)
+        except Exception:
+            continue
+        if p:
+            i["arxiv"], i["text"] = p["id"], p.get("summary") or ""
+            i["summary"] = gist(p.get("ai_summary") or i["text"])
+        time.sleep(0.5)
+    print(f"  abstracts filled in: {sum(bool(i.get('summary')) for i in items if i.get('asked'))} of {done} looked up")
 
 def attach(items, get, key, arxiv_id, today, first=()):
     """Look up pictures for the items people are most likely to see."""
@@ -121,7 +138,7 @@ def attach(items, get, key, arxiv_id, today, first=()):
         aid = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else i.get("arxiv")
         if not aid and i["kind"] == "paper":
             aid = attempt(find_arxiv, i["title"], key)
-            if aid: i["arxiv"] = aid
+            if aid: aid = i["arxiv"] = aid["id"]
         if aid:
             found = attempt(paper_figure, aid)
         if not found and i.get("project"):
