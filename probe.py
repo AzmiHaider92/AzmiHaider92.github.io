@@ -1,19 +1,22 @@
-import json,urllib.request as u,collections,re
-def get(x,n=None):
+import re,time,urllib.request as u,urllib.robotparser as rp
+def get(x):
     try:
-        with u.urlopen(u.Request(x,headers={"User-Agent":"paperpluck/1.0 (personal research feed)"}),timeout=60) as r: return r.read()
-    except Exception as e: return f"{type(e).__name__} {getattr(e,'code','')}"
-H={"neurips":"neurips.cc","iclr":"iclr.cc","icml":"icml.cc","cvpr":"cvpr.thecvf.com","iccv":"iccv.thecvf.com","eccv":"eccv.ecva.net","aistats":"virtual.aistats.org","wacv":"wacv.thecvf.com"}
+        with u.urlopen(u.Request(x,headers={"User-Agent":"paperpluck/1.0 (personal research feed)"}),timeout=90) as r: return r.read().decode("utf8","ignore")
+    except Exception as e: return f"!{type(e).__name__} {getattr(e,'code','')}"
+H={"neurips":"neurips.cc","iclr":"iclr.cc","icml":"icml.cc","cvpr":"cvpr.thecvf.com","iccv":"iccv.thecvf.com","eccv":"eccv.ecva.net"}
+seen=0
+print(get("https://cvpr.thecvf.com/robots.txt"))
 for c,h in H.items():
-    print("robots",h,repr((get(f"https://{h}/robots.txt") if isinstance(get(f"https://{h}/robots.txt"),str) else get(f"https://{h}/robots.txt").decode()[:300])))
-    for y in(2025,2026,2027):
-        b=get(f"https://{h}/static/virtual/data/{c}-{y}-orals-posters.json")
-        if isinstance(b,str): print(c,y,b); continue
-        try:R=json.loads(b)["results"]
-        except Exception as e: print(c,y,"bad",b[:80]); continue
-        L=lambda r:next((w for w in("oral","spotlight","highlight","award") if w in f"{r.get('decision')} {r.get('eventtype')}".lower()),None)
-        S=[r for r in R if L(r)]
-        print("##",c,y,len(R),collections.Counter(str(r.get('decision')) for r in R).most_common(8),collections.Counter(str(r.get('eventtype')) for r in R).most_common(5),"level",collections.Counter(L(r) for r in R),"abs",sum(bool(r.get('abstract')) for r in S),"purl",sum(bool(r.get('paper_url')) for r in S))
-        if S: print({k:str(v)[:110] for k,v in S[0].items()})
-for x in("https://openaccess.thecvf.com/robots.txt","https://openaccess.thecvf.com/CVPR2026","https://openaccess.thecvf.com/CVPR2026?day=all","https://openaccess.thecvf.com/ICCV2025?day=all","https://iclr.cc/Conferences/2027/Workshops","https://iclr.cc/virtual/2027/events/workshop","https://cvpr.thecvf.com/Conferences/2027/Workshops","https://cvpr.thecvf.com/Conferences/2027/workshop-list","https://icml.cc/Conferences/2027/Workshops","https://iclr.cc/Conferences/2026/Awards","https://iclr.cc/virtual/2026/awards_detail","https://cvpr.thecvf.com/virtual/2026/awards_detail","https://icml.cc/virtual/2026/awards_detail","https://neurips.cc/virtual/2026/awards_detail","https://api.github.com/repos/huggingface/ai-deadlines/contents/src/data/conferences","https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/iclr.yml"):
-    b=get(x); print("\n==",x,b if isinstance(b,str) else (len(b),re.sub(r"\s+"," ",re.sub(r"<(script|style).*?</\1>|<[^>]+>"," ",b.decode("utf8","ignore"),flags=re.S))[:900]))
+    R=rp.RobotFileParser();R.parse(get(f"https://{h}/robots.txt").splitlines());print("#",h,"delay",R.crawl_delay("paperpluck"))
+    for y in ((2025,) if c=="iccv" else (2026,) if c=="eccv" else (2026,2025)):
+        for pg in("events/oral","events/spotlight","events/highlight","events/spotlight-posters-2026","awards_detail","papers.html","events/workshop"):
+            x=f"https://{h}/virtual/{y}/{pg}";ok=R.can_fetch("paperpluck",x)
+            if not ok: print(x,"NOT ALLOWED");continue
+            b=get(x);time.sleep(3)
+            print(x,len(b),b[:40] if b[0]=="!" else {k:b.count(k) for k in("abstract","/virtual/%d/oral/"%y,"/virtual/%d/poster/"%y,"/virtual/%d/workshop/"%y,"openreview.net/forum","openaccess.thecvf","displaycards","event-card","track-schedule-card")})
+            if b[0]!="!" and (c,y,pg) in(("cvpr",2026,"awards_detail"),("icml",2026,"events/oral"),("neurips",2026,"awards_detail"),("cvpr",2026,"events/workshop"),("iclr",2026,"papers.html")):
+                m=[m.start() for m in re.finditer(r"/virtual/%d/(?:oral|poster|workshop)/\d+"%y,b)]
+                p=m[len(m)//2] if m else len(b)//2; print("<<<",re.sub(r"\s+"," ",b[max(0,p-1300):p+2600]),">>>")
+        l=sorted(set(re.findall(r'href="(/virtual/%d/[\w./-]*)"'%y,get(f"https://{h}/virtual/{y}/awards_detail"))));print("menu",[z for z in l if not re.search(r"/\d+$",z)])
+for x in("https://api.github.com/repos/huggingface/ai-deadlines/contents/src/data/conferences","https://raw.githubusercontent.com/huggingface/ai-deadlines/main/src/data/conferences/iclr.yml","https://raw.githubusercontent.com/huggingface/ai-deadlines/main/src/data/conferences/cvpr.yml"):
+    b=get(x);print("==",x,re.findall(r'"name": ?"([^"]+)"',b) or b[-1500:])
