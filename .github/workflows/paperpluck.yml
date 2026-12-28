@@ -1,54 +1,8 @@
 name: Update PaperPluck
-on:
-  schedule:
-    - cron: "17 4 * * *"   # every day, 04:17 UTC
-  workflow_dispatch:
-    inputs:
-      minutes: { description: Minutes to spend finding pictures, default: "24" }
-permissions:
-  contents: write
-  pages: write
-concurrency: paperpluck
+on: { workflow_dispatch: {} }
 jobs:
-  update:
+  p:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - name: Install the embedding model (the collector still works without it)
-        continue-on-error: true
-        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
-      - name: Install picture tools
-        run: pip install pillow playwright && playwright install --with-deps chromium
-      - name: Start the free summary model (papers keep a sentence from their abstract without it)
-        continue-on-error: true
-        run: |
-          B=https://github.com/ggml-org/llama.cpp/releases
-          T=$(curl -fsSL $B/latest/download/nightly-tag.txt)
-          mkdir -p ~/llama && curl -fsSL $B/download/$T/llama-$T-bin-ubuntu-x64.tar.gz | tar xz -C ~/llama
-          S=$(find ~/llama -name llama-server -type f | head -1)
-          nohup "$S" -hf unsloth/gemma-4-E4B-it-GGUF:Q4_K_M --no-mmproj -c 4096 -np 1 -t 4 --reasoning-budget 0 --jinja --port 8080 > ~/llama.log 2>&1 &
-      - name: Collect and rank
-        env:
-          CARDS: 1
-          CARD_MINUTES: ${{ inputs.minutes }}
-          PICTURE_MINUTES: ${{ inputs.minutes }}
-          S2_API_KEY: ${{ secrets.S2_API_KEY }}   # optional
-        run: python paperpluck/collector/collect.py
-      - name: Draw the share image
-        continue-on-error: true
-        run: python paperpluck/collector/share.py
-      - name: Save the new feed
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "paperpluck"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add paperpluck/data paperpluck/share.png paperpluck/img
-          git diff --cached --quiet && exit 0
-          git commit -m "Update PaperPluck"
-          git pull --rebase && git push
-          # Commits made by a workflow don't rebuild a branch-based Pages site by themselves
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - run: python3 probe.py
