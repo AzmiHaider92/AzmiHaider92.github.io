@@ -17,28 +17,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Install the embedding model (the collector still works without it)
-        continue-on-error: true
-        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers
-      - name: Install picture tools
-        run: pip install pillow playwright && playwright install --with-deps chromium
-      - name: Collect and rank
-        env:
-          PICTURE_MINUTES: ${{ inputs.minutes }}
-          S2_API_KEY: ${{ secrets.S2_API_KEY }}   # optional
-        run: python paperpluck/collector/collect.py
-      - name: Draw the share image
-        continue-on-error: true
-        run: python paperpluck/collector/share.py
-      - name: Save the new feed
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "paperpluck"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add paperpluck/data paperpluck/share.png paperpluck/img
-          git diff --cached --quiet && exit 0
-          git commit -m "Update PaperPluck"
-          git pull --rebase && git push
-          # Commits made by a workflow don't rebuild a branch-based Pages site by themselves
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - run: |
+          cat > /tmp/d.py <<'P'
+          import json,urllib.request as u,datetime as dt,time
+          out={}
+          for n in range(14):
+              d=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=n)).date().isoformat()
+              try: out[d]=[{k:v for k,v in r["paper"].items() if k in("id","title","summary","upvotes","ai_keywords","ai_summary")} for r in json.loads(u.urlopen(f"https://huggingface.co/api/daily_papers?date={d}&limit=100").read())]
+              except Exception as e: out[d]=[]; print(d,e)
+              time.sleep(.5)
+          json.dump(out,open("raw.json","w"))
+          P
+          python /tmp/d.py; git config user.name x; git config user.email x@users.noreply.github.com; git add raw.json; git commit -qm raw; git push
