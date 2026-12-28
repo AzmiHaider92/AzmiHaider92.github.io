@@ -59,7 +59,7 @@
   },
   {
    "id": "vision",
-   "name": "3D and reconstruction",
+   "name": "3D vision",
    "about": "Computer vision for 3D reconstruction, view synthesis, matching, depth, meshes and inverse problems.",
    "arxiv": "cat:cs.CV AND (abs:\"3D reconstruction\" OR abs:\"view synthesis\" OR abs:\"inverse problems\")",
    "terms": {

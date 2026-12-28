@@ -47,4 +47,6 @@ c.get = lambda *a, **k: (_ for _ in ()).throw(TimeoutError())
 try: c.main(); raise AssertionError("should stop")
 except SystemExit: pass
 assert c.OUT.read_text() == before, "a failed run must keep the old feed"
+m = c.merge([[{"title": "T", "url": "u", "signals": {"venue": "award"}, "evidence": []}], [{"title": "T", "url": "u", "signals": {"venue": "oral"}, "evidence": []}]])
+assert len(m) == 1 and m[0]["signals"]["venue"] == "award"
 print("All checks passed")

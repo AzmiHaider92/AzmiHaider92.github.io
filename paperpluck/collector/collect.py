@@ -249,7 +249,10 @@ def merge(groups):
             old = it
             out.append(it)
         else:
+            top = max((old["signals"].get("venue"), it.get("signals", {}).get("venue")), key=lambda v: VENUE_W.get(v, 0))
             old["signals"].update(it.get("signals", {}))
+            if top:
+                old["signals"]["venue"] = top    # an award outranks the oral or spotlight it was also given
             for e in it.get("evidence", []):
                 if any(x["label"] == e["label"] and x["url"] != e["url"] for x in old["evidence"]):
                     continue                     # the same reason from the same place, worded once
@@ -284,10 +287,11 @@ def relevance(items):
         A = m.encode(["A technical article explaining a machine learning method, experiment, benchmark or piece of engineering.",
                       "News or opinion about AI companies, politics, law, jobs, business or society."], normalize_embeddings=True)
         for i, x in zip(items, X):
-            if i["kind"] == "article" and not i["signals"].get("editor"):
+            # only for Hacker News links: followed blogs and hand-picked items are trusted
+            if i["kind"] == "article" and "points" in i["signals"] and not i["signals"].keys() & {"editor", "followed"} and "tags" not in i:
                 tech, news = (float(v) for v in A @ x)
-                i["offtopic"] = news > tech + 0.02
-                if i["offtopic"]: print(f"  left out as news or opinion: {i['title'][:80]}")
+                i["offtopic"] = news > tech + 0.08
+                if i["offtopic"]: print(f"  left out as news or opinion ({news - tech:.2f}): {i['title'][:80]}")
         for r, row in zip(rels, S):
             for t, c in zip(CFG["topics"], row):
                 r[t["id"]] = 0.55 * r[t["id"]] + 0.45 * min(1, max(0, (float(c) - 0.15) / 0.4))
