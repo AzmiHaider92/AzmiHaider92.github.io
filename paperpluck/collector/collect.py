@@ -52,6 +52,22 @@ def short(s, limit=280):
         out = (out + " " + part).strip()
     return out if len(out) <= limit + 80 else out[:limit].rsplit(" ", 1)[0] + "…"
 
+CLAIM = re.compile(r"\b(we|this (?:paper|work|article|report|survey)|our (?:method|approach|framework|model|key))\b[^.]{0,60}?\b(introduc|propos|present|show|develop|describ|demonstrat|prov|find|deriv|study|investigat|release|design|build|adapt|argu|learn)", re.I)
+
+def gist(abstract):
+    """The one sentence that says what is new, not the background that opens most abstracts."""
+    parts = [p for p in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", clean(abstract)) if len(p) > 30]
+    if not parts:
+        return ""
+    strong = re.compile(r"\b(introduc|propos|present)", re.I)
+    def score(n):
+        p = parts[n]
+        return 3 * bool(CLAIM.search(p)) + 1.5 * bool(CLAIM.search(p) and strong.search(p)) - 0.15 * n - (len(p) > 260)
+    best = parts[max(range(len(parts)), key=score)]
+    best = re.sub(r"^(To (?:address|tackle|overcome|bridge|solve|close|fill)[^,]{0,90}|In this (?:paper|work|article|report)|Here|Specifically|Thus|Therefore|However|Motivated by [^,]{0,80}),\s*", "", best)
+    best = best[0].upper() + best[1:]
+    return best if len(best) <= 240 else best[:230].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
 def key(title):
     return re.sub(r"[^a-z0-9]", "", title.lower())[:90]
 
@@ -80,7 +96,7 @@ def hf_daily(days=14):
                 continue
             up, stars = int(p.get("upvotes") or 0), int(p.get("githubStars") or 0)
             it = item("paper", p["title"], f"https://arxiv.org/abs/{p['id']}", p.get("publishedAt") or d,
-                      summary=short(p.get("ai_summary") or p.get("summary")), text=clean(p.get("summary")),
+                      summary=gist(p.get("ai_summary") or p.get("summary")), seen=d, text=clean(p.get("summary")),
                       code=web(p.get("githubRepo")),
                       by=", ".join(a.get("name", "") for a in (p.get("authors") or [])[:3]))
             it["signals"] = {"upvotes": up, "stars": stars}
@@ -90,6 +106,8 @@ def hf_daily(days=14):
     return out
 
 VENUE = re.compile(r"\b(NeurIPS|ICLR|ICML|CVPR|ICCV|ECCV|AISTATS|UAI|ACL|EMNLP|CoRL|SIGGRAPH(?: Asia)?|TMLR|3DV|WACV)\b[\s'’]*(20\d\d)?", re.I)
+
+PROPER = {v.lower(): v for v in ("NeurIPS", "ICLR", "ICML", "CVPR", "ICCV", "ECCV", "AISTATS", "UAI", "ACL", "EMNLP", "CoRL", "SIGGRAPH", "SIGGRAPH Asia", "TMLR", "3DV", "WACV")}
 
 def arxiv(days=14):
     """Newest arXiv papers per topic. The comment field often names the venue."""
@@ -102,36 +120,42 @@ def arxiv(days=14):
             if not aid or date < since:
                 continue
             text = clean(e.findtext("a:summary", "", ns))
-            it = item("paper", e.findtext("a:title", "", ns), f"https://arxiv.org/abs/{aid}", date, summary=short(text), text=text,
+            it = item("paper", e.findtext("a:title", "", ns), f"https://arxiv.org/abs/{aid}", date, summary=gist(text), text=text,
                       by=", ".join(a.findtext("a:name", "", ns) for a in e.findall("a:author", ns)[:3]))
             note = clean(e.findtext("x:comment", "", ns))
             m = VENUE.search(note)
             if m and re.search(r"accept|appear|publish|oral|spotlight|poster|camera", note, re.I):
                 level = next((w for w in ("oral", "spotlight") if w in note.lower()), "accepted")
-                it["signals"]["venue"], it["venue"] = level, " ".join(x for x in m.groups() if x)
-                it["evidence"].append({"label": f"{it['venue']} {level}", "source": "authors' note on arXiv", "url": it["url"]})
+                it["signals"]["venue"], it["venue"] = level, " ".join(x for x in (PROPER.get(m[1].lower(), m[1]), m[2]) if x)
+                it["evidence"].append({"label": f"{level.capitalize()}, {it['venue']}", "source": "authors' note on arXiv", "url": it["url"]})
             out.append(it)
         time.sleep(4)  # arXiv asks for at least 3 seconds between requests
     return out
 
-def openreview():
-    """Orals and spotlights from the venues in config.json."""
-    out = []
-    for venue in CFG["openreview_venues"]:
-        rows = json.loads(get("https://api2.openreview.net/notes?" + urllib.parse.urlencode({"content.venue": venue, "limit": 1000}))).get("notes", [])
+def conferences():
+    """Orals and spotlights from the conferences' own public programme files."""
+    out, failed = [], []
+    for c in CFG["conferences"]:
+        try:
+            rows = json.loads(get(c["url"], tries=2)).get("results", [])
+        except Exception as e:
+            failed.append(f"{c['name']} ({type(e).__name__} {getattr(e, 'code', '')})")
+            continue
         for n in rows:
-            c = {k: v.get("value") if isinstance(v, dict) else v for k, v in (n.get("content") or {}).items()}
-            if not c.get("title"):
+            level = next((w for w in ("oral", "spotlight") if w in f"{n.get('decision')} {n.get('eventtype')}".lower()), None)
+            if not level or not n.get("name"):
                 continue
-            stamp = n.get("pdate") or n.get("mdate") or n.get("cdate")
-            url = f"https://openreview.net/forum?id={n['id']}"
-            it = item("paper", c["title"], url, dt.datetime.fromtimestamp(stamp / 1000, dt.timezone.utc).isoformat(),
-                      summary=short(c.get("TLDR") or c.get("abstract")), text=clean(c.get("abstract")),
-                      by=", ".join((c.get("authors") or [])[:3]), venue=" ".join(venue.split()[:2]))
-            it["signals"]["venue"] = venue.split()[-1].lower()
-            it["evidence"].append({"label": venue, "source": "OpenReview", "url": url})
+            page = urllib.parse.urljoin(c["url"], n.get("virtualsite_url") or "/")
+            text = clean(n.get("abstract"))
+            it = item("paper", n["name"], web(n.get("paper_url")) or page, c["date"], summary=gist(text), text=text, venue=c["name"],
+                      by=", ".join(a.get("fullname", "") for a in (n.get("authors") or [])[:3]))
+            it["signals"]["venue"] = level
+            it["evidence"].append({"label": f"{level.capitalize()}, {c['name']}", "source": c["name"], "url": page})
             out.append(it)
-        time.sleep(1)
+    if failed:
+        print("  conferences skipped:", ", ".join(failed))
+    if not out:
+        raise RuntimeError("no conference programme could be read")
     return out
 
 TUTORIAL = re.compile(r"\b(tutorials?|guide|introduction to|explained|from scratch|primer|hands-on|course|lecture)\b", re.I)
@@ -171,6 +195,9 @@ def blogs():
         raise RuntimeError("no blog feed could be read")
     return out
 
+# Hacker News also votes for politics, business and product news. This page is for learning.
+OFFTOPIC = re.compile(r"\b(senat\w+|congress|lawsuit|sue[sd]?|suing|court|judge|ban(?:s|ned)?|act\b(?=\W|$)|regulat\w+|govern\w+|president|minister|election|police|military|pentagon|cia|nsa|ipo|valuation|billion|stock|shares|layoffs?|fired|resign\w*|ceo|acqui\w+|settlement|copyright|whistleblow\w*|pricing|subscription|musk|altman|amodei|zuckerberg|trump|ask hn|destroy|wants? to)\b", re.I)
+
 def hacker_news(days=45, min_points=60):
     """Articles that many people read and voted for."""
     out, since = [], int((NOW - dt.timedelta(days=days)).timestamp())
@@ -183,6 +210,8 @@ def hacker_news(days=45, min_points=60):
                 continue
             title, aid = h["title"], arxiv_id(url) if "arxiv.org" in host else None
             kind = "paper" if aid else "tutorial" if TUTORIAL.search(title) else "article"
+            if OFFTOPIC.search(title):
+                continue
             it = item(kind, title, f"https://arxiv.org/abs/{aid}" if aid else url, h["created_at"], summary="", by=host)
             it["signals"]["points"] = h["points"]
             it["evidence"].append({"label": f"{h['points']} points", "source": "Hacker News", "url": f"https://news.ycombinator.com/item?id={h['objectID']}"})
@@ -197,8 +226,8 @@ def citations(items):
     names, head = list(ids), {"Content-Type": "application/json"}
     if os.getenv("S2_API_KEY"):
         head["x-api-key"] = os.environ["S2_API_KEY"]
-    for n in range(0, len(names), 400):
-        batch = names[n:n + 400]
+    for n in range(0, len(names), 100):
+        batch = names[n:n + 100]
         rows = json.loads(get("https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount,url",
                               json.dumps({"ids": ["ARXIV:" + i for i in batch]}).encode(), head))
         for aid, r in zip(batch, rows):
@@ -222,8 +251,10 @@ def merge(groups):
         else:
             old["signals"].update(it.get("signals", {}))
             for e in it.get("evidence", []):
+                if any(x["label"] == e["label"] and x["url"] != e["url"] for x in old["evidence"]):
+                    continue                     # the same reason from the same place, worded once
                 old["evidence"] = [x for x in old["evidence"] if (x["source"], x["url"]) != (e["source"], e["url"])] + [e]
-            for f in ("summary", "text", "by", "code", "venue"):
+            for f in ("summary", "text", "by", "code", "venue", "seen"):
                 if it.get(f) and not old.get(f):
                     old[f] = it[f]
         for k in keys:
@@ -250,6 +281,13 @@ def relevance(items):
         T = m.encode([t["about"] for t in CFG["topics"]], normalize_embeddings=True)
         X = m.encode([f"{i['title']}. {(i.get('text') or i.get('summary') or '')[:1200]}" for i in items], normalize_embeddings=True)
         S = X @ T.T
+        A = m.encode(["A technical article explaining a machine learning method, experiment, benchmark or piece of engineering.",
+                      "News or opinion about AI companies, politics, law, jobs, business or society."], normalize_embeddings=True)
+        for i, x in zip(items, X):
+            if i["kind"] == "article" and not i["signals"].get("editor"):
+                tech, news = (float(v) for v in A @ x)
+                i["offtopic"] = news > tech + 0.02
+                if i["offtopic"]: print(f"  left out as news or opinion: {i['title'][:80]}")
         for r, row in zip(rels, S):
             for t, c in zip(CFG["topics"], row):
                 r[t["id"]] = 0.55 * r[t["id"]] + 0.45 * min(1, max(0, (float(c) - 0.15) / 0.4))
@@ -286,6 +324,8 @@ def prune(items):
         best = max(it["rel"], key=it["rel"].get, default=None)
         if not it["date"] or arxiv_id(it["url"]) in skip:
             continue
+        if it["kind"] != "paper" and (it.pop("offtopic", False) or ("points" in it["signals"] and OFFTOPIC.search(it["title"]))):
+            continue
         if it["kind"] == "workshop":
             if it.get("ends", "9999") >= NOW.date().isoformat():
                 keep.append(it)
@@ -301,6 +341,22 @@ def prune(items):
             keep.append(it)
     return keep
 
+def trends(items):
+    """Each topic's share of Hugging Face votes this week, and the change from the week before."""
+    week = [dict.fromkeys((t["id"] for t in CFG["topics"]), 0) for _ in range(2)]
+    for i in items:
+        if "upvotes" not in i["signals"] or not i.get("rel"):
+            continue
+        n = (NOW.date() - dt.date.fromisoformat(i.get("seen") or i["date"])).days // 7
+        if n in (0, 1):
+            for t, v in i["rel"].items():
+                if v >= 0.5:
+                    week[n][t] += i["signals"]["upvotes"]
+    total = [sum(w.values()) for w in week]
+    if not all(total):
+        return {}
+    return {t: {"share": round(100 * week[0][t] / total[0], 1), "change": round(100 * (week[0][t] / total[0] - week[1][t] / total[1]), 1)} for t in week[0]}
+
 def main():
     offline = "--offline" in sys.argv
     curated = json.loads((HERE / "curated.json").read_text())
@@ -312,7 +368,7 @@ def main():
         groups.append(old["items"])
     status = {}
     if not offline:
-        for name, fn in {"Hugging Face": hf_daily, "arXiv": arxiv, "OpenReview": openreview, "Blogs": blogs, "Hacker News": hacker_news}.items():
+        for name, fn in {"Hugging Face": hf_daily, "arXiv": arxiv, "Conferences": conferences, "Blogs": blogs, "Hacker News": hacker_news}.items():
             try:
                 got = fn()
                 groups.append(got); status[name] = len(got)
@@ -325,15 +381,20 @@ def main():
     items = merge(groups)
     if not offline:
         try: citations(items); status["Semantic Scholar"] = 1
-        except Exception as e: status["Semantic Scholar"] = None; print(f"  citations skipped: {type(e).__name__}")
+        except Exception as e: status["Semantic Scholar"] = None; print(f"  citations skipped: {type(e).__name__} {getattr(e, 'code', '')}")
     relevance(items)
     for i in items:
         i["quality"] = quality(i)
+    trend = trends(items) or old.get("trends", {})
+    curated_titles = {key(c["title"]) for c in curated}
+    for i in items:                              # entries saved by earlier versions opened with background
+        if i["kind"] == "paper" and key(i["title"]) not in curated_titles and i.get("text") and i.get("summary", "")[:50] == i["text"][:50]:
+            i["summary"] = gist(i["text"])
     items = prune(items)
     for i in items:
-        if len(i.get("text", "")) > 1500: i["text"] = i["text"][:1500]
+        i["text"] = i.get("text", "")[:900]
         i["id"] = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else key(i["title"])[:40]
-    feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status,
+    feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "trends": trend,
             "topics": [{k: t[k] for k in ("id", "name", "about")} for t in CFG["topics"]], "items": items}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(feed, ensure_ascii=False, indent=1))

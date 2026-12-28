@@ -7,15 +7,15 @@ today = c.NOW.isoformat()
 HF = [{"paper": {"id": "2612.00001", "title": "Neural fields via flow matching", "summary": "We learn implicit neural representations. It works well.", "upvotes": 80, "publishedAt": today, "githubRepo": "javascript:alert(1)", "githubStars": 10, "authors": [{"name": "A B"}]}}]
 AX = f"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom"><entry><id>http://arxiv.org/abs/2612.00001v2</id><published>{today}</published><title>Neural fields via flow  matching</title><summary>x</summary><author><name>A B</name></author><arxiv:comment>Accepted to CVPR 2027 (oral)</arxiv:comment></entry>
 <entry><id>http://arxiv.org/abs/2612.00002v1</id><published>{today}</published><title>Grain yield statistics</title><summary>Nothing relevant.</summary></entry></feed>"""
-OR = {"notes": [{"id": "abc", "pdate": int(c.NOW.timestamp() * 1000), "content": {"title": {"value": "Amortized Bayesian posterior nets"}, "abstract": {"value": "Fast amortized inference."}, "authors": {"value": ["C D"]}}}]}
+CO = {"results": [{"name": "Amortized Bayesian posterior nets", "abstract": "Inference is slow. In this paper, we introduce fast amortized inference for posteriors.", "decision": "Accept (oral)", "virtualsite_url": "/virtual/2026/poster/1", "authors": [{"fullname": "C D"}]}, {"name": "Amortized poster only", "abstract": "", "decision": "Accept (poster)"}]}
 RSS = f"""<rss><channel><item><title>A tutorial on diffusion models</title><link>https://blog.example/t</link><pubDate>{c.NOW.strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate><description>&lt;b&gt;Hi&lt;/b&gt;</description></item></channel></rss>"""
 ATOM = f"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>LLM reasoning notes</title><link rel="self" href="https://x.example/self"/><link href="https://x.example/a"/><published>{today}</published></entry></feed>"""
-HN = {"hits": [{"title": "Diffusion model intuition", "url": "https://p.example/d", "points": 300, "created_at": today, "objectID": "1"}, {"title": "LLM", "url": "https://www.nytimes.com/a", "points": 900, "created_at": today, "objectID": "2"}]}
+HN = {"hits": [{"title": "Diffusion model intuition", "url": "https://p.example/d", "points": 300, "created_at": today, "objectID": "1"}, {"title": "LLM", "url": "https://www.nytimes.com/a", "points": 900, "created_at": today, "objectID": "2"}, {"title": "Senator sues over LLM pricing", "url": "https://p.example/s", "points": 900, "created_at": today, "objectID": "3"}]}
 
 def fake(url, data=None, headers=None, tries=4):
     if "daily_papers" in url: return json.dumps(HF).encode()
     if "export.arxiv" in url: return AX.encode()
-    if "openreview" in url: return json.dumps(OR if "oral" in url else {"notes": []}).encode()
+    if "static/virtual" in url: return json.dumps(CO).encode()
     if "algolia" in url: return json.dumps(HN).encode()
     if "semanticscholar" in url: return json.dumps([{"citationCount": 30, "url": "https://s2.example"} for _ in json.loads(data)["ids"]]).encode()
     if "sander" in url: return RSS.encode()
@@ -38,7 +38,10 @@ assert "Grain yield statistics" not in by and "LLM" not in by
 assert by["A tutorial on diffusion models"]["kind"] == "tutorial" and by["A tutorial on diffusion models"]["summary"] == "Hi"
 assert by["LLM reasoning notes"]["url"] == "https://x.example/a"
 assert by["Diffusion model intuition"]["signals"]["points"] == 300
-assert "Amortized Bayesian posterior nets" in by
+n = by["Amortized Bayesian posterior nets"]
+assert n["summary"] == "We introduce fast amortized inference for posteriors." and n["url"].endswith("/virtual/2026/poster/1"), n
+assert "Amortized poster only" not in by and "Senator sues over LLM pricing" not in by
+assert {e["label"] for e in p["evidence"]} >= {"Oral, CVPR 2027"}
 before = c.OUT.read_text()
 c.get = lambda *a, **k: (_ for _ in ()).throw(TimeoutError())
 try: c.main(); raise AssertionError("should stop")
