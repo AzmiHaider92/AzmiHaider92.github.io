@@ -5,11 +5,11 @@ Papers    a figure from the arXiv HTML version, only under a Creative Commons li
 Others    the preview image (og:image) that a page offers for links to it. It is linked, not copied.
 Nothing is taken from pages whose robots.txt says no.
 """
-import html, io, json, re, time, urllib.parse, urllib.robotparser
+import html, io, json, os, re, time, urllib.parse, urllib.robotparser
 from pathlib import Path
 
 IMG = Path(__file__).parent.parent / "img"
-MINUTES = 24           # time per run. arXiv asks for a long gap between requests, so pictures fill in over several runs
+MINUTES = float(os.getenv("PICTURE_MINUTES") or 14)           # time per run. arXiv asks for a long gap between requests, so pictures fill in over several runs
 AGENT = "paper-pluck"
 _robots, _last = {}, {}
 

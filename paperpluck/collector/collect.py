@@ -196,7 +196,7 @@ def blogs():
     return out
 
 # Hacker News also votes for politics, business and product news. This page is for learning.
-OFFTOPIC = re.compile(r"\b(senat\w+|congress|lawsuit|sue[sd]?|suing|court|judge|ban(?:s|ned)?|act\b(?=\W|$)|regulat\w+|govern\w+|president|minister|election|police|military|pentagon|cia|nsa|ipo|valuation|billion|stock|shares|layoffs?|fired|resign\w*|ceo|acqui\w+|settlement|copyright|whistleblow\w*|pricing|subscription|musk|altman|amodei|zuckerberg|trump|ask hn|destroy|wants? to)\b", re.I)
+OFFTOPIC = re.compile(r"\b(senat\w+|congress|lawsuit|sue[sd]?|suing|court|judge|ban(?:s|ned)?|act\b(?=\W|$)|regulat\w+|govern\w+|president|minister|election|police|military|pentagon|cia|nsa|ipo|valuation|billion|stock|shares|layoffs?|fired|resign\w*|ceo|acqui\w+|settlement|copyright|whistleblow\w*|pricing|subscription|musk|altman|amodei|zuckerberg|trump|ask hn|show hn|upload your|sign up|join us|destroy|wants? to)\b", re.I)
 
 def hacker_news(days=45, min_points=60):
     """Articles that many people read and voted for."""
