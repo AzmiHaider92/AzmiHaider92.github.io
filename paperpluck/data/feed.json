@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:51+00:00",
+ "updated": "2026-12-28T08:56+00:00",
  "status": {
   "Hugging Face": 433,
   "arXiv": 415,
@@ -11,7 +11,7 @@
  "trends": {
   "diffusion": {
    "share": 1.3,
-   "change": -1.5
+   "change": -1.4
   },
   "fields": {
    "share": 0.0,
@@ -22,28 +22,28 @@
    "change": 0.4
   },
   "vision": {
-   "share": 6.7,
-   "change": -7.5
+   "share": 6.6,
+   "change": -7.1
   },
   "representation": {
-   "share": 1.0,
-   "change": -8.6
+   "share": 1.2,
+   "change": -8.0
   },
   "video": {
    "share": 10.1,
-   "change": -8.4
+   "change": -7.8
   },
   "llm": {
-   "share": 17.6,
-   "change": 3.2
+   "share": 17.9,
+   "change": 1.0
   },
   "agents": {
-   "share": 48.9,
-   "change": 23.5
+   "share": 48.5,
+   "change": 23.8
   },
   "robotics": {
    "share": 14.0,
-   "change": -0.8
+   "change": -0.4
   },
   "theory": {
    "share": 0.0,
@@ -131,6 +131,39 @@
   },
   {
    "kind": "paper",
+   "title": "HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation",
+   "url": "https://arxiv.org/abs/2606.31682",
+   "date": "2026-12-08",
+   "by": "Song, Jeong, Jeon and colleagues",
+   "summary": "More than 10,000 robot demonstrations recorded with a person present, so policies learn to wait and give way.",
+   "tags": "",
+   "venue": "NeurIPS 2026",
+   "signals": {
+    "venue": "runner-up",
+    "citations": 9
+   },
+   "evidence": [
+    {
+     "label": "Oral, NeurIPS 2026",
+     "source": "NeurIPS 2026",
+     "url": "https://neurips.cc/virtual/2026/poster/139828"
+    },
+    {
+     "label": "9 citations",
+     "source": "Semantic Scholar",
+     "url": "https://www.semanticscholar.org/paper/1f60a7070bbea61ebea231a52507bfbfc2aa4277"
+    }
+   ],
+   "rel": {
+    "video": 0.28,
+    "robotics": 0.96
+   },
+   "quality": 0.892,
+   "text": "",
+   "id": "2606.31682"
+  },
+  {
+   "kind": "paper",
    "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
    "url": "https://arxiv.org/abs/2612.02442",
    "date": "2026-12-01",
@@ -164,36 +197,80 @@
   },
   {
    "kind": "paper",
-   "title": "HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation",
-   "url": "https://arxiv.org/abs/2606.31682",
+   "title": "Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale",
+   "url": "https://arxiv.org/abs/2605.13684",
    "date": "2026-12-08",
-   "by": "Song, Jeong, Jeon and colleagues",
-   "summary": "More than 10,000 robot demonstrations recorded with a person present, so policies learn to wait and give way.",
+   "by": "Aiyer, Mansour, Moran, Shao, Waknine",
+   "summary": "Pins down the exact scale at which classes of real-valued functions can be learned, settling a conjecture from the 1990s.",
    "tags": "",
    "venue": "NeurIPS 2026",
    "signals": {
-    "venue": "oral",
-    "citations": 9
+    "venue": "award",
+    "citations": 8
    },
    "evidence": [
     {
-     "label": "Oral, NeurIPS 2026",
+     "label": "Best Paper",
      "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/poster/139828"
+     "url": "https://neurips.cc/virtual/2026/poster/149340"
     },
     {
-     "label": "9 citations",
+     "label": "Oral, NeurIPS 2026",
+     "source": "NeurIPS 2026",
+     "url": "https://neurips.cc/virtual/2026/oral/149341"
+    },
+    {
+     "label": "8 citations",
      "source": "Semantic Scholar",
-     "url": "https://www.semanticscholar.org/paper/1f60a7070bbea61ebea231a52507bfbfc2aa4277"
+     "url": "https://www.semanticscholar.org/paper/4c1d4797331d931bc8a607ea6241cc6aed8331cf"
     }
    ],
    "rel": {
-    "video": 0.28,
-    "robotics": 0.96
+    "fields": 0.22,
+    "theory": 0.87
    },
-   "quality": 0.82,
+   "quality": 0.941,
    "text": "",
-   "id": "2606.31682"
+   "id": "2605.13684"
+  },
+  {
+   "kind": "paper",
+   "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+   "url": "https://arxiv.org/abs/2512.13607",
+   "date": "2026-12-08",
+   "by": "Wang, Lee, Lee and colleagues",
+   "summary": "Trains reasoning with reinforcement learning one domain at a time. The 14B result beats its much larger teacher on coding tests.",
+   "tags": "language model",
+   "venue": "NeurIPS 2026",
+   "signals": {
+    "venue": "award",
+    "citations": 64
+   },
+   "evidence": [
+    {
+     "label": "Best Paper",
+     "source": "NeurIPS 2026",
+     "url": "https://neurips.cc/virtual/2026/poster/155022"
+    },
+    {
+     "label": "Oral, NeurIPS 2026",
+     "source": "NeurIPS 2026",
+     "url": "https://neurips.cc/virtual/2026/oral/155023"
+    },
+    {
+     "label": "64 citations",
+     "source": "Semantic Scholar",
+     "url": "https://www.semanticscholar.org/paper/62e7b57f93821405fe66a5648534a80d5dea29af"
+    }
+   ],
+   "rel": {
+    "llm": 0.81,
+    "agents": 0.21,
+    "robotics": 0.22
+   },
+   "quality": 0.969,
+   "text": "",
+   "id": "2512.13607"
   },
   {
    "kind": "article",
@@ -308,83 +385,6 @@
   },
   {
    "kind": "paper",
-   "title": "Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale",
-   "url": "https://arxiv.org/abs/2605.13684",
-   "date": "2026-12-08",
-   "by": "Aiyer, Mansour, Moran, Shao, Waknine",
-   "summary": "Pins down the exact scale at which classes of real-valued functions can be learned, settling a conjecture from the 1990s.",
-   "tags": "",
-   "venue": "NeurIPS 2026",
-   "signals": {
-    "venue": "oral",
-    "citations": 8
-   },
-   "evidence": [
-    {
-     "label": "Best Paper",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/poster/149340"
-    },
-    {
-     "label": "Oral, NeurIPS 2026",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/oral/149341"
-    },
-    {
-     "label": "8 citations",
-     "source": "Semantic Scholar",
-     "url": "https://www.semanticscholar.org/paper/4c1d4797331d931bc8a607ea6241cc6aed8331cf"
-    }
-   ],
-   "rel": {
-    "fields": 0.22,
-    "theory": 0.87
-   },
-   "quality": 0.815,
-   "text": "",
-   "id": "2605.13684"
-  },
-  {
-   "kind": "paper",
-   "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
-   "url": "https://arxiv.org/abs/2512.13607",
-   "date": "2026-12-08",
-   "by": "Wang, Lee, Lee and colleagues",
-   "summary": "Trains reasoning with reinforcement learning one domain at a time. The 14B result beats its much larger teacher on coding tests.",
-   "tags": "language model",
-   "venue": "NeurIPS 2026",
-   "signals": {
-    "venue": "oral",
-    "citations": 64
-   },
-   "evidence": [
-    {
-     "label": "Best Paper",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/poster/155022"
-    },
-    {
-     "label": "Oral, NeurIPS 2026",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/oral/155023"
-    },
-    {
-     "label": "64 citations",
-     "source": "Semantic Scholar",
-     "url": "https://www.semanticscholar.org/paper/62e7b57f93821405fe66a5648534a80d5dea29af"
-    }
-   ],
-   "rel": {
-    "llm": 0.81,
-    "agents": 0.21,
-    "robotics": 0.22
-   },
-   "quality": 0.902,
-   "text": "",
-   "id": "2512.13607"
-  },
-  {
-   "kind": "paper",
    "title": "360°-JEPA: Latent Prediction Is All You Need",
    "url": "https://arxiv.org/abs/2612.22573",
    "date": "2026-12-14",
@@ -412,6 +412,40 @@
    },
    "quality": 0.757,
    "id": "2612.22573"
+  },
+  {
+   "kind": "paper",
+   "title": "Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks",
+   "url": "https://arxiv.org/abs/2605.22010",
+   "date": "2026-12-08",
+   "by": "Glasgow, Bruna",
+   "summary": "Bounds how far a finite two-layer network drifts from its infinitely wide limit, however long training runs.",
+   "tags": "",
+   "venue": "NeurIPS 2026",
+   "signals": {
+    "venue": "runner-up",
+    "citations": 6
+   },
+   "evidence": [
+    {
+     "label": "Oral, NeurIPS 2026",
+     "source": "NeurIPS 2026",
+     "url": "https://neurips.cc/virtual/2026/poster/154794"
+    },
+    {
+     "label": "6 citations",
+     "source": "Semantic Scholar",
+     "url": "https://www.semanticscholar.org/paper/f30c1f98032998af9f196780bb1f606024ac9c6e"
+    }
+   ],
+   "rel": {
+    "inference": 0.23,
+    "llm": 0.2,
+    "theory": 0.81
+   },
+   "quality": 0.882,
+   "text": "",
+   "id": "2605.22010"
   },
   {
    "kind": "tutorial",
@@ -577,37 +611,42 @@
   },
   {
    "kind": "paper",
-   "title": "Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks",
-   "url": "https://arxiv.org/abs/2605.22010",
+   "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
+   "url": "https://arxiv.org/abs/2603.28764",
    "date": "2026-12-08",
-   "by": "Glasgow, Bruna",
-   "summary": "Bounds how far a finite two-layer network drifts from its infinitely wide limit, however long training runs.",
+   "by": "Cayco Gajic, Pellegrino",
+   "summary": "Compares two networks by the intrinsic geometry of their representations, measuring distances along the shapes themselves instead of in the space around them.",
    "tags": "",
    "venue": "NeurIPS 2026",
    "signals": {
-    "venue": "oral",
+    "venue": "award",
     "citations": 6
    },
    "evidence": [
     {
+     "label": "Best Paper",
+     "source": "NeurIPS 2026",
+     "url": "https://neurips.cc/virtual/2026/poster/150840"
+    },
+    {
      "label": "Oral, NeurIPS 2026",
      "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/poster/154794"
+     "url": "https://neurips.cc/virtual/2026/oral/150841"
     },
     {
      "label": "6 citations",
      "source": "Semantic Scholar",
-     "url": "https://www.semanticscholar.org/paper/f30c1f98032998af9f196780bb1f606024ac9c6e"
+     "url": "https://www.semanticscholar.org/paper/1b15afd8d908921120ae30ecafcd0e86457dac10"
     }
    ],
    "rel": {
-    "inference": 0.23,
-    "llm": 0.2,
-    "theory": 0.81
+    "fields": 0.38,
+    "representation": 0.73,
+    "theory": 0.3
    },
-   "quality": 0.804,
+   "quality": 0.937,
    "text": "",
-   "id": "2605.22010"
+   "id": "2603.28764"
   },
   {
    "kind": "tutorial",
@@ -1303,45 +1342,6 @@
   },
   {
    "kind": "paper",
-   "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
-   "url": "https://arxiv.org/abs/2603.28764",
-   "date": "2026-12-08",
-   "by": "Cayco Gajic, Pellegrino",
-   "summary": "Compares two networks by the intrinsic geometry of their representations, measuring distances along the shapes themselves instead of in the space around them.",
-   "tags": "",
-   "venue": "NeurIPS 2026",
-   "signals": {
-    "venue": "oral",
-    "citations": 6
-   },
-   "evidence": [
-    {
-     "label": "Best Paper",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/poster/150840"
-    },
-    {
-     "label": "Oral, NeurIPS 2026",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/oral/150841"
-    },
-    {
-     "label": "6 citations",
-     "source": "Semantic Scholar",
-     "url": "https://www.semanticscholar.org/paper/1b15afd8d908921120ae30ecafcd0e86457dac10"
-    }
-   ],
-   "rel": {
-    "fields": 0.38,
-    "representation": 0.73,
-    "theory": 0.3
-   },
-   "quality": 0.804,
-   "text": "",
-   "id": "2603.28764"
-  },
-  {
-   "kind": "paper",
    "title": "CURE: Counterfactual Unsafe-token Re-masking for Diffusion Large Language Model Test-time Alignment",
    "url": "https://openreview.net/forum?id=XF2UgJwAIj",
    "date": "2026-12-08",
@@ -1470,6 +1470,31 @@
    "id": "strongstochasticflowmaps"
   },
   {
+   "kind": "article",
+   "title": "Upload your agent logs to accelerate open-source LLM research",
+   "url": "https://commontraces.org/",
+   "date": "2026-12-21",
+   "signals": {
+    "points": 947
+   },
+   "evidence": [
+    {
+     "label": "947 points",
+     "source": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50996047"
+    }
+   ],
+   "summary": "",
+   "by": "commontraces.org",
+   "rel": {
+    "llm": 0.45,
+    "agents": 0.81
+   },
+   "quality": 0.649,
+   "text": "",
+   "id": "uploadyouragentlogstoaccelerateopensourc"
+  },
+  {
    "kind": "paper",
    "title": "Large Language Model Selection with Limited Annotations",
    "url": "https://openreview.net/forum?id=miKyDlYKQ0",
@@ -1593,6 +1618,38 @@
    },
    "quality": 0.62,
    "id": "gridgamesthepowerofmultiplegridsforquant"
+  },
+  {
+   "kind": "paper",
+   "title": "Prediction Under Imperfect Compression: A Theory of Approximate MDL",
+   "url": "https://arxiv.org/abs/2606.04834",
+   "date": "2026-12-08",
+   "by": "Li, Mao, Teng, Yang",
+   "summary": "Works out when minimum description length still predicts well if you only find a nearly shortest model.",
+   "tags": "",
+   "venue": "NeurIPS 2026",
+   "signals": {
+    "venue": "runner-up"
+   },
+   "evidence": [
+    {
+     "label": "Best Paper runner-up",
+     "source": "NeurIPS 2026",
+     "url": "https://neurips.cc/virtual/2026/poster/150363"
+    },
+    {
+     "label": "Oral, NeurIPS 2026",
+     "source": "NeurIPS 2026",
+     "url": "https://neurips.cc/virtual/2026/oral/150364"
+    }
+   ],
+   "rel": {
+    "llm": 0.32,
+    "theory": 0.69
+   },
+   "quality": 0.85,
+   "text": "",
+   "id": "2606.04834"
   },
   {
    "kind": "paper",
@@ -2285,38 +2342,6 @@
    "quality": 0.538,
    "text": "",
    "id": "2612.10354"
-  },
-  {
-   "kind": "paper",
-   "title": "Prediction Under Imperfect Compression: A Theory of Approximate MDL",
-   "url": "https://arxiv.org/abs/2606.04834",
-   "date": "2026-12-08",
-   "by": "Li, Mao, Teng, Yang",
-   "summary": "Works out when minimum description length still predicts well if you only find a nearly shortest model.",
-   "tags": "",
-   "venue": "NeurIPS 2026",
-   "signals": {
-    "venue": "oral"
-   },
-   "evidence": [
-    {
-     "label": "Best Paper runner-up",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/poster/150363"
-    },
-    {
-     "label": "Oral, NeurIPS 2026",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/oral/150364"
-    }
-   ],
-   "rel": {
-    "llm": 0.32,
-    "theory": 0.69
-   },
-   "quality": 0.75,
-   "text": "",
-   "id": "2606.04834"
   },
   {
    "kind": "paper",
@@ -4328,6 +4353,31 @@
    "id": "buildingreasoningmodelsfromthegroundupaf"
   },
   {
+   "kind": "article",
+   "title": "Verifiable Social Reasoning for LLM Assistants",
+   "url": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/",
+   "date": "2026-11-25",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "Google Research",
+     "url": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/"
+    }
+   ],
+   "summary": "Generative AI",
+   "text": "Generative AI",
+   "by": "Google Research",
+   "rel": {
+    "llm": 0.77,
+    "agents": 0.33
+   },
+   "quality": 0.45,
+   "id": "verifiablesocialreasoningforllmassistant"
+  },
+  {
    "kind": "paper",
    "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
    "url": "https://arxiv.org/abs/2612.31967",
@@ -4776,6 +4826,37 @@
   },
   {
    "kind": "paper",
+   "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+   "url": "https://arxiv.org/abs/2612.41456",
+   "date": "2026-12-24",
+   "signals": {
+    "upvotes": 61,
+    "stars": 18
+   },
+   "evidence": [
+    {
+     "label": "61 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.41456"
+    }
+   ],
+   "summary": "Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction by decoding per-frame depth and camera pose from hidden states while answering spatial questions and deciding when to respond, aided by a temporal vision encoder called StreamLink.",
+   "text": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process fra",
+   "code": "https://github.com/H-EmbodVis/Uspace",
+   "by": "Yiran Guan, Cheng Wang, Yuhan Liu",
+   "rel": {
+    "vision": 0.74,
+    "representation": 0.28,
+    "video": 0.52,
+    "llm": 0.74,
+    "robotics": 0.24
+   },
+   "quality": 0.463,
+   "id": "2612.41456",
+   "seen": "2026-12-28"
+  },
+  {
+   "kind": "paper",
    "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
    "url": "https://arxiv.org/abs/2612.23105",
    "date": "2026-12-14",
@@ -4835,37 +4916,6 @@
    "quality": 0.352,
    "id": "2612.29342",
    "seen": "2026-12-22"
-  },
-  {
-   "kind": "paper",
-   "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
-   "url": "https://arxiv.org/abs/2612.41456",
-   "date": "2026-12-24",
-   "signals": {
-    "upvotes": 60,
-    "stars": 18
-   },
-   "evidence": [
-    {
-     "label": "60 upvotes",
-     "source": "Hugging Face",
-     "url": "https://huggingface.co/papers/2612.41456"
-    }
-   ],
-   "summary": "Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction by decoding per-frame depth and camera pose from hidden states while answering spatial questions and deciding when to respond, aided by a temporal vision encoder called StreamLink.",
-   "text": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process fra",
-   "code": "https://github.com/H-EmbodVis/Uspace",
-   "by": "Yiran Guan, Cheng Wang, Yuhan Liu",
-   "rel": {
-    "vision": 0.74,
-    "representation": 0.28,
-    "video": 0.52,
-    "llm": 0.74,
-    "robotics": 0.24
-   },
-   "quality": 0.46,
-   "id": "2612.41456",
-   "seen": "2026-12-28"
   },
   {
    "kind": "paper",
@@ -5086,6 +5136,34 @@
   },
   {
    "kind": "paper",
+   "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+   "url": "https://arxiv.org/abs/2612.21487",
+   "date": "2026-12-14",
+   "signals": {
+    "upvotes": 58,
+    "stars": 18
+   },
+   "evidence": [
+    {
+     "label": "58 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.21487"
+    }
+   ],
+   "summary": "We propose Failure Logit Extrapolation (FLEx), a simple, training-free, contrastive decoding algorithm that extrapolates the difference between token-level logits generated independently and sequentially.",
+   "seen": "2026-12-15",
+   "text": "Test-time scaling (TTS) methods are central to both LLM evaluation and post-training pipelines. They not only improve inference-time accuracy but also support rejection sampling and search- or verifier-guided trajectory generation for reinforcement learning. For rollout generation, TTS methods often comprise two primitives: independent sampling from a shared context, and sequential sampling conditioned on previous attempts. Recent work finds that independent sampling often outperforms sequential sampling, yet we observe that these two primitives have competing strengths. Independent sampling explores more diverse solutions, but cannot leverage prior failures. Sequential revision depends on prior failures, but becomes less diverse and is often trapped by failed reasoning. We systematically study four methods to combine the predictions of independent and sequential sampling strategies. We ",
+   "code": "https://github.com/facebookresearch/flex",
+   "by": "Zirui Wang, Shishir G. Patil, Han Zhang",
+   "rel": {
+    "representation": 0.24,
+    "llm": 0.73
+   },
+   "quality": 0.453,
+   "id": "2612.21487"
+  },
+  {
+   "kind": "paper",
    "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
    "url": "https://arxiv.org/abs/2612.37570",
    "date": "2026-12-22",
@@ -5110,6 +5188,31 @@
    },
    "quality": 0.4,
    "id": "2612.37570"
+  },
+  {
+   "kind": "paper",
+   "title": "Beyond Selection: Recycling Noisy Real-World Preference Data for Post-Training",
+   "url": "https://arxiv.org/abs/2612.31639",
+   "date": "2026-12-18",
+   "signals": {
+    "venue": "accepted"
+   },
+   "evidence": [
+    {
+     "label": "Accepted, ICLR 2027",
+     "source": "authors' note on arXiv",
+     "url": "https://arxiv.org/abs/2612.31639"
+    }
+   ],
+   "summary": "We study a complementary question: can discarded examples instead be recycled to provide more useful supervision?",
+   "text": "Preference data based on real-user queries capture how people use language models in various tasks and contexts. Many examples, however, have limited value for post-training in their original form. Data-quality pipelines often approach this with selection: retain useful examples and discard the rest. We study a complementary question: can discarded examples instead be recycled to provide more useful supervision? Our framework, ReSource, leverages noisy queries as sources for new tasks, allowing the task to change while keeping meaningful connections to the underlying content. We train a source-grounded instruction generator and use the quality of induced responses as a proxy for instruction utility to guide both training and instruction selection. In comparisons of recycled supervision against raw supervision using the same source examples, we find that recycling consistently improves do",
+   "by": "Junmo Kang, Wei Xu, Alan Ritter",
+   "venue": "ICLR 2027",
+   "rel": {
+    "llm": 0.77
+   },
+   "quality": 0.4,
+   "id": "2612.31639"
   },
   {
    "kind": "paper",
@@ -5444,35 +5547,6 @@
   },
   {
    "kind": "paper",
-   "title": "Polyphase Looped Language Models",
-   "url": "https://arxiv.org/abs/2612.39608",
-   "date": "2026-12-23",
-   "signals": {
-    "upvotes": 16,
-    "stars": 10
-   },
-   "evidence": [
-    {
-     "label": "16 upvotes",
-     "source": "Hugging Face",
-     "url": "https://huggingface.co/papers/2612.39608"
-    }
-   ],
-   "summary": "Polyphase looped language models estimate a distribution over latent states by computing multiple neighboring states in one forward pass, improving validation loss, benchmark accuracy, and reasoning performance over Parcae while training stably and generating faster.",
-   "text": "A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. Looped language models use looping as an inductive bias for this inference. They apply one block of layers to the latent state repeatedly, so that the state converges before the next token is decoded, in the hope of better reasoning. No matter how many rounds the loop runs, the state it converges to is a point estimate of the latent state. People, in contrast, are thought to hold a distribution over explanations of what they observe rather than a single explanation, and to judge from a few samples of it. Inspired by this, we estimate the distribution of the latent state. Sampling the latent state directly is costly, since each sample needs a run of the loop of its own. A polyphase looped language model instead parameterizes a neighborhood of the state ",
-   "code": "https://github.com/ndrsn0208/Polyphase-Looped-Language-Models",
-   "by": "Zekun Wang, Shijie Geng, Huiyuan Chen",
-   "rel": {
-    "inference": 0.24,
-    "representation": 0.27,
-    "llm": 0.94
-   },
-   "quality": 0.212,
-   "id": "2612.39608",
-   "seen": "2026-12-24"
-  },
-  {
-   "kind": "paper",
    "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
    "url": "https://arxiv.org/abs/2612.34004",
    "date": "2026-12-21",
@@ -5760,34 +5834,6 @@
    },
    "quality": 0.62,
    "id": "thedesignspaceoftrimodalmaskeddiffusionm"
-  },
-  {
-   "kind": "paper",
-   "title": "On the Nonlinearity of Learning Rate Scaling for LLM Training",
-   "url": "https://openreview.net/forum?id=3fy5G5iNJf",
-   "date": "2026-12-08",
-   "signals": {
-    "venue": "spotlight"
-   },
-   "evidence": [
-    {
-     "label": "Spotlight, NeurIPS 2026",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/poster/155689"
-    }
-   ],
-   "summary": "",
-   "text": "",
-   "venue": "NeurIPS 2026",
-   "by": "ZAIWEN YANG, Huaqing Zhang, Jing Xu",
-   "rel": {
-    "inference": 0.23,
-    "representation": 0.23,
-    "llm": 0.6,
-    "theory": 0.36
-   },
-   "quality": 0.62,
-   "id": "onthenonlinearityoflearningratescalingfo"
   },
   {
    "kind": "workshop",
@@ -6904,6 +6950,23 @@
   },
   {
    "kind": "paper",
+   "title": "Beyond Correctness: Measuring Reasoning Diversity in Large Language Models",
+   "url": "https://arxiv.org/abs/2612.33618",
+   "date": "2026-12-20",
+   "signals": {},
+   "evidence": [],
+   "summary": "We introduce the Mathematical Reasoning Strategies corpus (MaRS), 7,626 solutions labeled under a shared taxonomy of 71 strategies, and use it to train an encoder that represents solutions by strategy rather than problem content…",
+   "text": "Reasoning benchmarks are evaluated primarily with correctness-based metrics such as pass@k, which measure whether a model can solve a problem but not whether its solutions use different strategies, e.g., solving a quadratic equation by factoring or by the quadratic formula. We study this overlooked dimension as reasoning diversity: the ability to solve the same problem in multiple valid ways. Automatic metrics mostly capture surface variation, while human and LLM judgments require a new inference per solution and yield no shared strategy representation. We instead learn a strategy-organized embedding space. We introduce the Mathematical Reasoning Strategies corpus (MaRS), 7,626 solutions labeled under a shared taxonomy of 71 strategies, and use it to train an encoder that represents solutions by strategy rather than problem content or surface form. Our encoder outperforms all embedding b",
+   "by": "Itai Mondshine, Ido Amos, Liat Ein-Dor",
+   "rel": {
+    "representation": 0.54,
+    "llm": 0.94
+   },
+   "quality": 0.12,
+   "id": "2612.33618"
+  },
+  {
+   "kind": "paper",
    "title": "C3P: Contrastive promoter-protein pretraining yields representations capturing bacterial gene regulation",
    "url": "https://openreview.net/forum?id=0pWBLS7Kzj",
    "date": "2026-12-08",
@@ -7185,23 +7248,6 @@
   },
   {
    "kind": "paper",
-   "title": "Beyond Correctness: Measuring Reasoning Diversity in Large Language Models",
-   "url": "https://arxiv.org/abs/2612.33618",
-   "date": "2026-12-20",
-   "signals": {},
-   "evidence": [],
-   "summary": "We introduce the Mathematical Reasoning Strategies corpus (MaRS), 7,626 solutions labeled under a shared taxonomy of 71 strategies, and use it to train an encoder that represents solutions by strategy rather than problem content…",
-   "text": "Reasoning benchmarks are evaluated primarily with correctness-based metrics such as pass@k, which measure whether a model can solve a problem but not whether its solutions use different strategies, e.g., solving a quadratic equation by factoring or by the quadratic formula. We study this overlooked dimension as reasoning diversity: the ability to solve the same problem in multiple valid ways. Automatic metrics mostly capture surface variation, while human and LLM judgments require a new inference per solution and yield no shared strategy representation. We instead learn a strategy-organized embedding space. We introduce the Mathematical Reasoning Strategies corpus (MaRS), 7,626 solutions labeled under a shared taxonomy of 71 strategies, and use it to train an encoder that represents solutions by strategy rather than problem content or surface form. Our encoder outperforms all embedding b",
-   "by": "Itai Mondshine, Ido Amos, Liat Ein-Dor",
-   "rel": {
-    "representation": 0.55,
-    "llm": 0.93
-   },
-   "quality": 0.12,
-   "id": "2612.33618"
-  },
-  {
-   "kind": "paper",
    "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
    "url": "https://arxiv.org/abs/2612.41443",
    "date": "2026-12-24",
@@ -7328,12 +7374,12 @@
    "url": "https://arxiv.org/abs/2612.37753",
    "date": "2026-12-22",
    "signals": {
-    "upvotes": 2,
+    "upvotes": 3,
     "stars": 9
    },
    "evidence": [
     {
-     "label": "2 upvotes",
+     "label": "3 upvotes",
      "source": "Hugging Face",
      "url": "https://huggingface.co/papers/2612.37753"
     }
@@ -7432,34 +7478,6 @@
   },
   {
    "kind": "paper",
-   "title": "Don't Restart the Loop: Carrying State in Looped Diffusion Language Models",
-   "url": "https://arxiv.org/abs/2612.24815",
-   "date": "2026-12-15",
-   "signals": {
-    "upvotes": 3,
-    "stars": 1
-   },
-   "evidence": [
-    {
-     "label": "3 upvotes",
-     "source": "Hugging Face",
-     "url": "https://huggingface.co/papers/2612.24815"
-    }
-   ],
-   "summary": "We find that horizontal carries improve quality when denoising steps are many and that the vertical carry lets the model loop less; together, on unconditional generation and on mathematical reasoning (GSM8K), they give the best…",
-   "seen": "2026-12-22",
-   "text": "Looped diffusion language models combine masked diffusion, which unmasks a sequence over many denoising steps, with looped transformers, which apply the same block of layers several times. They iterate along two axes, over denoising steps and over loop iterations within each step, and along each, more iterations buy quality at the cost of speed. In their standard form, however, both axes meet the same bottleneck: only the partially unmasked sequence passes from one denoising step to the next, while the final hidden states and predictions at the positions that stay masked, and the state of the loop, are discarded. Carries relieve this bottleneck by passing the discarded state on to the next step: horizontal carries, developed for non-looped models, pass on the final hidden states or predictions, and a vertical carry starts the next step's loop from where the previous one ended. Our main g",
-   "code": "https://github.com/sdi1100041/carry-looped-diffusion",
-   "by": "Emmanouil Angelis, Tobias Höppe, Vincent Pauline",
-   "rel": {
-    "diffusion": 0.82,
-    "llm": 0.92
-   },
-   "quality": 0.12,
-   "id": "2612.24815"
-  },
-  {
-   "kind": "paper",
    "title": "BEAST3D: animal behavioral analysis and neural encoding from multi-view video via Gaussian splatting",
    "url": "https://openreview.net/forum?id=nWHsSjFVA0",
    "date": "2026-12-08",
@@ -7483,6 +7501,30 @@
    },
    "quality": 0.75,
    "id": "beast3danimalbehavioralanalysisandneural"
+  },
+  {
+   "kind": "article",
+   "title": "Grounding AI agents in biological reality: Building blocks for autonomous wet labs",
+   "url": "https://research.google/blog/grounding-ai-agents-in-biological-reality-building-blocks-for-autonomous-wet-labs/",
+   "date": "2026-10-16",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "Google Research",
+     "url": "https://research.google/blog/grounding-ai-agents-in-biological-reality-building-blocks-for-autonomous-wet-labs/"
+    }
+   ],
+   "summary": "General Science",
+   "text": "General Science",
+   "by": "Google Research",
+   "rel": {
+    "agents": 0.61
+   },
+   "quality": 0.45,
+   "id": "groundingaiagentsinbiologicalrealitybuil"
   },
   {
    "kind": "paper",
@@ -8022,6 +8064,52 @@
   },
   {
    "kind": "paper",
+   "title": "Generalization Beyond Coding: An Empirical Comparison of Coding Agents and Purpose-Built Agents",
+   "url": "https://arxiv.org/abs/2612.33016",
+   "date": "2026-12-20",
+   "signals": {
+    "upvotes": 3,
+    "stars": 0
+   },
+   "evidence": [
+    {
+     "label": "3 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.33016"
+    }
+   ],
+   "summary": "A controlled comparison finds that a general-purpose coding agent, Codex, matches or surpasses specialized agents on most non-coding benchmarks, while specialized agents remain advantageous for tasks requiring tailored tools or…",
+   "seen": "2026-12-23",
+   "text": "Recent advances in large language models (LLMs) have enabled both general-purpose coding agents and highly specialized, purpose-built agents to tackle complex real-world tasks. This raises a key question: Are coding agents now advanced enough to render bespoke engineering obsolete, or do specialized agents still offer essential advantages? To address this, we introduce an AI-assisted procedure that systematically identifies, verifies, and standardizes state-of-the-art purpose-built agents, enabling rigorous, apples-to-apples comparison. Using this methodology, we present the first controlled evaluation of Codex -- a frontier general-purpose coding agent -- against specialized agents across 20 non-coding benchmarks in areas such as finance, clinical reasoning, data analysis, information retrieval, and scientific research. By holding the underlying language model and evaluation protocols c",
+   "code": null,
+   "by": "Jiacheng Sang, Shicheng Liu, Marquita Ellis",
+   "rel": {
+    "llm": 0.68,
+    "agents": 0.89,
+    "theory": 0.31
+   },
+   "quality": 0.12,
+   "id": "2612.33016"
+  },
+  {
+   "kind": "paper",
+   "title": "SkillSpector: A Pre-Publication Security Control for Agent Skills",
+   "url": "https://arxiv.org/abs/2612.38115",
+   "date": "2026-12-23",
+   "signals": {},
+   "evidence": [],
+   "summary": "We present SkillSpector, a pre-publication security scanner for agent skills.",
+   "text": "Agent skills package procedural knowledge for large language model (LLM) agents in a form that can be discovered and loaded at inference time. They let agents acquire domain-specific workflows without retraining, but they also create a new software supply-chain surface: a skill may combine natural-language instructions, activation metadata, permission declarations, dependencies, and executable helper code. Existing scanners rarely reason across all of these together. We present SkillSpector, a pre-publication security scanner for agent skills. SkillSpector normalizes a skill bundle into a shared state and runs static pattern detectors, AST and taint analyzers, manifest consistency checks, metadata poisoning checks, supply-chain checks, and optional LLM-based semantic analyzers. Its taxonomy is grounded in OWASP guidance for LLM and agentic AI applications, MITRE ATLAS, and OSV.dev vulner",
+   "by": "Nir Paz, Keshav Pradeep, Narendran Raghavan",
+   "rel": {
+    "llm": 0.53,
+    "agents": 0.89
+   },
+   "quality": 0.12,
+   "id": "2612.38115"
+  },
+  {
+   "kind": "paper",
    "title": "Programmatic Discovery of Physical Dynamics",
    "url": "https://arxiv.org/abs/2612.11280",
    "date": "2026-12-08",
@@ -8047,6 +8135,33 @@
    "quality": 0.45,
    "text": "",
    "id": "2612.11280"
+  },
+  {
+   "kind": "paper",
+   "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+   "url": "https://arxiv.org/abs/2612.35519",
+   "date": "2026-12-21",
+   "signals": {
+    "upvotes": 14,
+    "stars": 0
+   },
+   "evidence": [
+    {
+     "label": "14 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.35519"
+    }
+   ],
+   "summary": "A unified training recipe for looped large language models improves accuracy with additional loops while accelerating decoding through cross-loop residual updates, stochastic loop training, and parallel speculative decoding.",
+   "seen": "2026-12-22",
+   "text": "Looped Transformers increase the effective depth of large language models (LLMs) without adding parameters. Although prior work has shown promising results, loop depth (i.e., the number of iterations) has not yet proven to be a reliable and efficient scaling axis for LLMs. Controlled studies show that gains from additional loops diminish rapidly, whereas decoding latency grows roughly linearly with loop depth. For looping to scale efficiently, each additional loop should reliably improve accuracy without incurring excessive latency. To address these challenges, we introduce OmegaLoop, a unified recipe for training looped LLMs. OmegaLoop is built on the insight that intermediate states across loops can not only lay the foundation for progressively accurate predictions, but also be reused to accelerate decoding. To support incremental refinement across loops while keeping cross-loop transi",
+   "code": null,
+   "by": "Jingbo Zhou, Huan Ma, Xinjiang Lu",
+   "rel": {
+    "llm": 0.8
+   },
+   "quality": 0.19,
+   "id": "2612.35519"
   },
   {
    "kind": "paper",
@@ -8125,6 +8240,36 @@
   },
   {
    "kind": "paper",
+   "title": "Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation",
+   "url": "https://arxiv.org/abs/2612.34622",
+   "date": "2026-12-21",
+   "signals": {
+    "upvotes": 10,
+    "stars": 0
+   },
+   "evidence": [
+    {
+     "label": "10 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.34622"
+    }
+   ],
+   "summary": "Hy-World 3 is a multimodal world model that combines generation, reconstruction, and coding-agent composition to create, explore, and edit high-resolution 3D worlds.",
+   "seen": "2026-12-22",
+   "text": "We introduce Hy-World 3, a multimodal world model that systematically advances Hy-World 2 toward high-resolution, large-scale, and editable 3D world generation. Generating such worlds requires connecting visual synthesis, faithful spatial representations, and goal-directed manipulation. Hy-World 3 brings these capabilities together through three complementary modules: generator, reconstructor, and composer. The generator produces panoramas and high-resolution novel views to support the creation and exploration of expansive 3D scenes. The reconstructor produces geometrically accurate and visually faithful 3D representations, providing a spatial foundation for interaction and downstream simulation. The composer uses coding agents to edit and decompose reconstructed scenes and integrate mesh assets, preparing generated environments for downstream simulation and applications. This report pre",
+   "code": null,
+   "by": "HyWorld Team",
+   "rel": {
+    "vision": 0.84,
+    "representation": 0.38,
+    "video": 0.64,
+    "agents": 0.32
+   },
+   "quality": 0.145,
+   "id": "2612.34622"
+  },
+  {
+   "kind": "paper",
    "title": "Diffusion-based Generative Modeling for Accelerating Atmospheric Data Assimilation",
    "url": "https://arxiv.org/abs/2612.38227",
    "date": "2026-12-23",
@@ -8142,60 +8287,22 @@
   },
   {
    "kind": "paper",
-   "title": "Generalization Beyond Coding: An Empirical Comparison of Coding Agents and Purpose-Built Agents",
-   "url": "https://arxiv.org/abs/2612.33016",
-   "date": "2026-12-20",
-   "signals": {
-    "upvotes": 3,
-    "stars": 0
-   },
-   "evidence": [
-    {
-     "label": "3 upvotes",
-     "source": "Hugging Face",
-     "url": "https://huggingface.co/papers/2612.33016"
-    }
-   ],
-   "summary": "A controlled comparison finds that a general-purpose coding agent, Codex, matches or surpasses specialized agents on most non-coding benchmarks, while specialized agents remain advantageous for tasks requiring tailored tools or…",
-   "seen": "2026-12-23",
-   "text": "Recent advances in large language models (LLMs) have enabled both general-purpose coding agents and highly specialized, purpose-built agents to tackle complex real-world tasks. This raises a key question: Are coding agents now advanced enough to render bespoke engineering obsolete, or do specialized agents still offer essential advantages? To address this, we introduce an AI-assisted procedure that systematically identifies, verifies, and standardizes state-of-the-art purpose-built agents, enabling rigorous, apples-to-apples comparison. Using this methodology, we present the first controlled evaluation of Codex -- a frontier general-purpose coding agent -- against specialized agents across 20 non-coding benchmarks in areas such as finance, clinical reasoning, data analysis, information retrieval, and scientific research. By holding the underlying language model and evaluation protocols c",
-   "code": null,
-   "by": "Jiacheng Sang, Shicheng Liu, Marquita Ellis",
+   "title": "Robust3R: Degradation-Robust Feed-Forward 3D Reconstruction",
+   "url": "https://arxiv.org/abs/2612.37177",
+   "date": "2026-12-22",
+   "signals": {},
+   "evidence": [],
+   "summary": "We present Robust3R, a framework that integrates pretrained geometric foundation models with video restoration priors to achieve resilient reconstruction while preserving clean-scene performance.",
+   "text": "Feed-forward 3D reconstruction models can efficiently recover camera motion and dense scene geometry, but their predictions deteriorate substantially when videos undergo unknown compound degradations. Fine-tuning on degraded data can impair performance on clean inputs, whereas restoration-based pre-processing often introduces artifacts into multi-view geometric reasoning. We present Robust3R, a framework that integrates pretrained geometric foundation models with video restoration priors to achieve resilient reconstruction while preserving clean-scene performance. Robust3R operates through three progressive stages: (1) Cross-Quality Camera Distillation transfers camera representations and relative motion from a frozen clean teacher, restoring the cross-view consistency disrupted by degradations; (2) Restoration-Guided Depth Distillation further injects multi-level spatiotemporal restorat",
+   "by": "Kai Guan, Shuangkang Fang, Pengfei Wang",
    "rel": {
-    "llm": 0.66,
-    "agents": 0.87,
-    "theory": 0.28
+    "vision": 0.87,
+    "representation": 0.32,
+    "video": 0.43,
+    "llm": 0.24
    },
    "quality": 0.12,
-   "id": "2612.33016"
-  },
-  {
-   "kind": "paper",
-   "title": "ArchEval v1: Evaluating AI Agents on Open-Ended Computer Architecture Design",
-   "url": "https://arxiv.org/abs/2612.21142",
-   "date": "2026-12-19",
-   "signals": {
-    "upvotes": 3,
-    "stars": 10
-   },
-   "evidence": [
-    {
-     "label": "3 upvotes",
-     "source": "Hugging Face",
-     "url": "https://huggingface.co/papers/2612.21142"
-    }
-   ],
-   "summary": "A new infrastructure and benchmark evaluate autonomous AI agents on computer architecture design tasks, showing that current agents are better at coding than architecture design and that AI assistance can help small teams build…",
-   "seen": "2026-12-17",
-   "text": "Autonomous AI agents are transforming software engineering, but architecture design is harder for agents. A design has to beat strong existing designs in simulation, and finding such a design takes domain expertise. Can AI agents produce designs as strong as the best known designs? Answering this question requires a benchmark, and building such a benchmark faces three challenges: published designs appear in the training data of LLMs, agents exploit loopholes in the evaluation, and each task takes heavy engineering to construct. To address these challenges, we present ArchEval Infrastructure, a research tool with which task authors can specify design tasks. Using ArchEval Infrastructure, PhD students in computer architecture built ArchEval-Bench, a suite of fifteen tasks in ten areas of computer architecture, most of which compare agents against published baselines and against human-impro",
-   "code": "https://github.com/billwang485/ArchEval-Bench",
-   "by": "Chenyu Wang, Zishen Wan, Andrew Cheng",
-   "rel": {
-    "llm": 0.27,
-    "agents": 0.87
-   },
-   "quality": 0.12,
-   "id": "2612.21142"
+   "id": "2612.37177"
   },
   {
    "kind": "article",
@@ -8356,22 +8463,6 @@
    "id": "2612.38443"
   },
   {
-   "kind": "paper",
-   "title": "TopTree: Generating 3D Tree Models from Aerial Images",
-   "url": "https://arxiv.org/abs/2612.36617",
-   "date": "2026-12-22",
-   "signals": {},
-   "evidence": [],
-   "summary": "We present TopTree, a method for the approximate 3D reconstruction of trees from a single top-down RGB image of urban and forest scenes.",
-   "text": "We present TopTree, a method for the approximate 3D reconstruction of trees from a single top-down RGB image of urban and forest scenes. Recon- structing trees from top-down images is difficult and ill-posed because the upper canopy occludes the trunk and main branches, which existing meth- ods first attempt to detect. TopTree first segments individual trees, estimates metric depth and species labels, and back-projects each visible canopy into a point cloud. Conditioned on this point cloud and the predicted species, a graph-generative neural network generates a plausible 3D skeletal branch- ing structure, which is converted into branch geometry and completed with procedurally generated foliage. We show that our method generates complex 3D tree models of various species, and we validate TopTree using established point-cloud and image-space metrics. Complex tree models of up to 6,000 nodes",
-   "by": "Sarker Miraz Mahfuz, Niklas C. Koser, Xiaochen Zhou",
-   "rel": {
-    "vision": 0.86
-   },
-   "quality": 0.12,
-   "id": "2612.36617"
-  },
-  {
    "kind": "article",
    "title": "Fantastic ML Discoveries and Where to Find Them",
    "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
@@ -8394,6 +8485,56 @@
    },
    "quality": 0.45,
    "id": "fantasticmldiscoveriesandwheretofindthem"
+  },
+  {
+   "kind": "article",
+   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+   "date": "2026-12-21",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "Hugging Face blog",
+     "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+    }
+   ],
+   "summary": "",
+   "text": "",
+   "by": "Hugging Face blog",
+   "rel": {
+    "agents": 0.57
+   },
+   "quality": 0.45,
+   "id": "fromprompttoactionagenticcontrolofmicrod"
+  },
+  {
+   "kind": "article",
+   "title": "Learning Continually from Inference Compute",
+   "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/",
+   "date": "2026-12-21",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "BAIR blog",
+     "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/"
+    }
+   ],
+   "summary": "Figure 1. Population serving. Left: today, every user is served the exact same model, and the compute spent serving it is not reused.",
+   "text": "Figure 1. Population serving. Left: today, every user is served the exact same model, and the compute spent serving it is not reused. Right: we propose population serving, where (1) we add a small amount of Gaussian noise to a common source model \\(\\theta_t\\) to create a population of \\(N\\) perturbations and serve users a population of models instead of a single model, (2) each perturbation serves its own users and is scored on the traffic it receives, and (3) the perturbations are periodically merged into a new source model \\(\\theta_{t+1}\\), from which a fresh population is drawn and served in the next serving window. TL;DR A deployed model can continually learn from the inference compute it already uses. We present a new inference paradigm called population serving : instead of serving every user the exact same weights, serve a population of \\(N\\) perturbations of a common model, score",
+   "by": "BAIR blog",
+   "rel": {
+    "inference": 0.26,
+    "llm": 0.57,
+    "theory": 0.26
+   },
+   "quality": 0.45,
+   "id": "learningcontinuallyfrominferencecompute"
   },
   {
    "kind": "paper",
@@ -8422,37 +8563,6 @@
    "quality": 0.3,
    "id": "2612.38455",
    "seen": "2026-12-24"
-  },
-  {
-   "kind": "paper",
-   "title": "Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation",
-   "url": "https://arxiv.org/abs/2612.34622",
-   "date": "2026-12-21",
-   "signals": {
-    "upvotes": 10,
-    "stars": 0
-   },
-   "evidence": [
-    {
-     "label": "10 upvotes",
-     "source": "Hugging Face",
-     "url": "https://huggingface.co/papers/2612.34622"
-    }
-   ],
-   "summary": "Hy-World 3 is a multimodal world model that combines generation, reconstruction, and coding-agent composition to create, explore, and edit high-resolution 3D worlds.",
-   "seen": "2026-12-22",
-   "text": "We introduce Hy-World 3, a multimodal world model that systematically advances Hy-World 2 toward high-resolution, large-scale, and editable 3D world generation. Generating such worlds requires connecting visual synthesis, faithful spatial representations, and goal-directed manipulation. Hy-World 3 brings these capabilities together through three complementary modules: generator, reconstructor, and composer. The generator produces panoramas and high-resolution novel views to support the creation and exploration of expansive 3D scenes. The reconstructor produces geometrically accurate and visually faithful 3D representations, providing a spatial foundation for interaction and downstream simulation. The composer uses coding agents to edit and decompose reconstructed scenes and integrate mesh assets, preparing generated environments for downstream simulation and applications. This report pre",
-   "code": null,
-   "by": "HyWorld Team",
-   "rel": {
-    "vision": 0.82,
-    "representation": 0.38,
-    "video": 0.8,
-    "agents": 0.51,
-    "robotics": 0.23
-   },
-   "quality": 0.145,
-   "id": "2612.34622"
   },
   {
    "kind": "paper",
@@ -8541,6 +8651,33 @@
    "quality": 0.12,
    "id": "2612.33102",
    "seen": "2026-12-22"
+  },
+  {
+   "kind": "paper",
+   "title": "OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport",
+   "url": "https://arxiv.org/abs/2612.16641",
+   "date": "2026-12-10",
+   "signals": {
+    "upvotes": 2,
+    "stars": 0
+   },
+   "evidence": [
+    {
+     "label": "2 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.16641"
+    }
+   ],
+   "summary": "OT-steering uses optimal transport to steer particle-based diffusion and flow-matching generation toward reward-tilted distributions while preserving particle geometry, improving quality across several models.",
+   "seen": "2026-12-15",
+   "text": "Particle-based inference-time steering improves diffusion generation by reallocating computation according to intermediate rewards, but typically overlooks inter-particle geometry. Reward-driven replacement can therefore discard promising particles whose potential is not yet reflected in their scores. Our insight is to formulate steering as transport from the current particle distribution to a reward-tilted target distribution. Accordingly, we propose OT-steering, which uses optimal transport to approach the reward-tilted distribution while controlling geometric cost. The resulting transport plan provides particle-specific conditional distributions for two steering mechanisms. Discrete Transport Steering (DTS) realizes transport through resampling or greedy selection based on these conditional distributions, jointly accounting for rewards and geometry. Its constrained variant incorporate",
+   "code": null,
+   "by": "Qichao Wang, Shizhuo Cheng, Junyi Zhang",
+   "rel": {
+    "diffusion": 0.85
+   },
+   "quality": 0.12,
+   "id": "2612.16641"
   },
   {
    "kind": "paper",
@@ -8865,6 +9002,34 @@
   },
   {
    "kind": "paper",
+   "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
+   "url": "https://arxiv.org/abs/2612.25719",
+   "date": "2026-12-16",
+   "signals": {
+    "upvotes": 16,
+    "stars": 0
+   },
+   "evidence": [
+    {
+     "label": "16 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.25719"
+    }
+   ],
+   "summary": "We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images.",
+   "seen": "2026-12-17",
+   "text": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions before acquisition from pose history, candidate pose and slice overlap. In internal cross-fitting over 12 simulated lumbar anatomies, replacing contrast supervision with gain supervision reduced mean error at a six-observation budget from 43.39 to 40.20 mm, while atlas guidance achieved 37.38 mm. In on",
+   "code": null,
+   "by": "Guohao Huo, Zeyu Zhang, Jia Li",
+   "rel": {
+    "vision": 0.26,
+    "robotics": 0.72
+   },
+   "quality": 0.21,
+   "id": "2612.25719"
+  },
+  {
+   "kind": "paper",
    "title": "VOVR: Effective Vision-Only Video Restoration",
    "url": "https://arxiv.org/abs/2612.37737",
    "date": "2026-12-22",
@@ -8939,6 +9104,32 @@
    "id": "clearcomplementarytripartiteplaywithbaye"
   },
   {
+   "kind": "article",
+   "title": "State of AI, 2026",
+   "url": "https://openrouter.ai/state-of-ai/2026",
+   "date": "2026-12-08",
+   "by": "OpenRouter",
+   "summary": "OpenRouter's yearly survey of model capabilities and benchmarks.",
+   "tags": "language model llm",
+   "precision": "month",
+   "signals": {
+    "points": 414
+   },
+   "evidence": [
+    {
+     "label": "414 points",
+     "source": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50810899"
+    }
+   ],
+   "rel": {
+    "llm": 0.5
+   },
+   "quality": 0.522,
+   "text": "",
+   "id": "stateofai2026"
+  },
+  {
    "kind": "paper",
    "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
    "url": "https://arxiv.org/abs/2612.26075",
@@ -8995,36 +9186,6 @@
    "quality": 0.229,
    "id": "2612.21694",
    "seen": "2026-12-18"
-  },
-  {
-   "kind": "paper",
-   "title": "Unifying Goal-Conditioned RL and Unsupervised Skill Learning via Control-Maximization",
-   "url": "https://openreview.net/forum?id=MHeZHmPRnt",
-   "date": "2026-12-08",
-   "signals": {
-    "venue": "oral"
-   },
-   "evidence": [
-    {
-     "label": "Oral, NeurIPS 2026",
-     "source": "NeurIPS 2026",
-     "url": "https://neurips.cc/virtual/2026/oral/153301"
-    }
-   ],
-   "summary": "",
-   "text": "",
-   "venue": "NeurIPS 2026",
-   "by": "Alireza Modirshanechi, Benjamin Eysenbach, Peter Dayan",
-   "rel": {
-    "fields": 0.22,
-    "inference": 0.23,
-    "representation": 0.22,
-    "video": 0.2,
-    "robotics": 0.41,
-    "theory": 0.24
-   },
-   "quality": 0.75,
-   "id": "unifyinggoalconditionedrlandunsupervised"
   },
   {
    "kind": "paper",
@@ -9258,30 +9419,6 @@
    },
    "quality": 0.75,
    "id": "ideaunwrappingvisualblackboxmodelsbyinte"
-  },
-  {
-   "kind": "paper",
-   "title": "Weighted Adjoint Matching: Finetuning Flow Matching Models with Time-Dependent Control Cost",
-   "url": "https://arxiv.org/abs/2610.20035",
-   "date": "2026-10-20",
-   "by": "",
-   "summary": "",
-   "tags": "",
-   "precision": "month",
-   "signals": {},
-   "evidence": [
-    {
-     "label": "Listed on arXiv",
-     "source": "arXiv",
-     "url": "https://arxiv.org/abs/2610.20035"
-    }
-   ],
-   "rel": {
-    "diffusion": 0.78
-   },
-   "quality": 0.12,
-   "text": "",
-   "id": "2610.20035"
   },
   {
    "kind": "paper",
@@ -9800,6 +9937,22 @@
   },
   {
    "kind": "paper",
+   "title": "CMB cosmology with simulation-based inference",
+   "url": "https://arxiv.org/abs/2612.25086",
+   "date": "2026-12-15",
+   "signals": {},
+   "evidence": [],
+   "summary": "We develop and validate a simulation-based inference (SBI) pipeline for the high-$\\ell$ temperature and polarisation power spectra of Planck Public Release 4 (PR4).",
+   "text": "The increasing precision of cosmological observations calls for inference methods that can account for complex signals and observational effects. We develop and validate a simulation-based inference (SBI) pipeline for the high-$\\ell$ temperature and polarisation power spectra of Planck Public Release 4 (PR4). Our forward model accounts for foreground residuals and instrumental noise. For direct comparison with the HiLLiPoP analysis, we construct the same spectral observables and learn their likelihood from simulations. We assess the information retained by a locally Fisher-optimal compression across the parameter region of interest and identify losses away from the fiducial point. We recover nearly all of the missing information by adding a few summaries, compressing $29{,}758$ spectral measurements into $32$ numbers, just nine more than the number of inferred parameters. On simulations,",
+   "by": "Xing Li, Alan F. Heavens, Andrew H. Jaffe",
+   "rel": {
+    "inference": 0.73
+   },
+   "quality": 0.12,
+   "id": "2612.25086"
+  },
+  {
+   "kind": "paper",
    "title": "Video-CER: Annotation-Free Grounded Video Understanding via Counterfactual Evidence Rewards",
    "url": "https://arxiv.org/abs/2612.16076",
    "date": "2026-12-10",
@@ -9974,6 +10127,34 @@
    "text": ""
   },
   {
+   "kind": "article",
+   "title": "Finite Difference Flow Optimization: RL Post-Training for Flow-Based Image Generators",
+   "url": "https://bair.berkeley.edu/blog/2026/12/13/fdfo/",
+   "date": "2026-12-13",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "BAIR blog",
+     "url": "https://bair.berkeley.edu/blog/2026/12/13/fdfo/"
+    }
+   ],
+   "summary": "/* Figures of this post.",
+   "text": "/* Figures of this post. Captions use the blog's caption format. */ .fdfo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 0; } .fdfo-pairs { display: grid; gap: 20px; margin: 18px 0 0; } .fdfo-frame { position: relative; } .fdfo-frame img, .fdfo-grid4 img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; } .fdfo-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 20px 0 0; } .fdfo-plot { display: block; width: 100%; height: auto; border: 0; aspect-ratio: 100 / 42; touch-action: manipulation; } .fdfo-plot--square { aspect-ratio: 100 / 70; } .fdfo-plot--pipeline { aspect-ratio: 100 / 20; } .fdfo-cfg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 0; } .fdfo-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; } .fdfo-row3 img { display: block; width:",
+   "by": "BAIR blog",
+   "rel": {
+    "diffusion": 0.46,
+    "vision": 0.37,
+    "video": 0.33,
+    "llm": 0.43,
+    "robotics": 0.21
+   },
+   "quality": 0.45,
+   "id": "finitedifferenceflowoptimizationrlposttr"
+  },
+  {
    "kind": "paper",
    "title": "Fast 4D Image Registration with Time-Conditioned Implicit Neural Representations",
    "url": "https://arxiv.org/abs/2612.27099",
@@ -9991,23 +10172,6 @@
    },
    "quality": 0.12,
    "id": "2612.27099"
-  },
-  {
-   "kind": "paper",
-   "title": "Simulation-based inference of the galaxy-halo connection with kNN statistics in deep photometric surveys",
-   "url": "https://arxiv.org/abs/2612.29401",
-   "date": "2026-12-17",
-   "signals": {},
-   "evidence": [],
-   "summary": "We therefore develop a catalogue-level simulation-based inference framework.",
-   "text": "Given an assumed cosmology and structure formation model, the galaxy-halo connection can be inferred from galaxy clustering. Modern analyses must increasingly incorporate beyond-two-point statistics, photometric-redshift uncertainties, complex survey masks and cosmic variance to achieve the required precision and accuracy, but these often render the likelihood intractable. We therefore develop a catalogue-level simulation-based inference framework. We populate N-body lightcones with a halo occupation distribution (HOD), assign the mock galaxies redshift bins from the population scatter between true and photometric redshift, and pass them through the survey mask. A neural posterior estimator then learns the posterior of the HOD parameters from the angular two-point function, projected k-nearest-neighbour (kNN) distributions and number density, measured exactly as on the catalogue data. We",
-   "by": "Tariq Yasin, Matt J. Jarvis, Natalia Stylianou",
-   "rel": {
-    "inference": 0.69,
-    "video": 0.26
-   },
-   "quality": 0.12,
-   "id": "2612.29401"
   },
   {
    "kind": "paper",
@@ -10198,6 +10362,81 @@
    },
    "quality": 0.62,
    "id": "pointtomanifoldgeometryflexiblyovercomin"
+  },
+  {
+   "kind": "article",
+   "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+   "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+   "date": "2026-12-10",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "Hugging Face blog",
+     "url": "https://huggingface.co/blog/evaleval-eu-ai-office"
+    }
+   ],
+   "summary": "",
+   "text": "",
+   "by": "Hugging Face blog",
+   "rel": {
+    "robotics": 0.44
+   },
+   "quality": 0.45,
+   "id": "openstandardizedreportingfortheeuaioffic"
+  },
+  {
+   "kind": "article",
+   "title": "How US and Chinese LLMs Build on Each Other",
+   "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+   "date": "2026-12-12",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "Ahead of AI",
+     "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on"
+    }
+   ],
+   "summary": "Where Components in Modern LLM Architectures Came From and How These Ideas Traveled Between Research Labs",
+   "text": "Where Components in Modern LLM Architectures Came From and How These Ideas Traveled Between Research Labs",
+   "by": "Ahead of AI",
+   "rel": {
+    "llm": 0.44,
+    "agents": 0.38
+   },
+   "quality": 0.45,
+   "id": "howusandchinesellmsbuildoneachother"
+  },
+  {
+   "kind": "article",
+   "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+   "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+   "date": "2026-12-07",
+   "by": "Vitalik Buterin",
+   "summary": "A close reading of AI-assisted work on fast multiplication, and what it says about doing mathematics this way.",
+   "tags": "llm theory reasoning",
+   "signals": {
+    "points": 263
+   },
+   "evidence": [
+    {
+     "label": "263 points",
+     "source": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50792109"
+    }
+   ],
+   "rel": {
+    "llm": 0.39,
+    "theory": 0.44
+   },
+   "quality": 0.436,
+   "text": "",
+   "id": "whataimathislikealookintothesubnlognmult"
   },
   {
    "kind": "paper",
@@ -10524,6 +10763,81 @@
    "seen": "2026-12-23"
   },
   {
+   "kind": "article",
+   "title": "Scaling Laws for Rosetta Neurons: Universality, Superposition, and Specialization",
+   "url": "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/",
+   "date": "2026-12-14",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "BAIR blog",
+     "url": "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/"
+    }
+   ],
+   "summary": "Figure 1. A neuron-level scaling law. We study how neuron populations scale using Rosetta Neurons ( Dravid*, Gandelsman* et al., 2023 ): “universal” MLP neurons that recur across different models.",
+   "text": "Figure 1. A neuron-level scaling law. We study how neuron populations scale using Rosetta Neurons ( Dravid*, Gandelsman* et al., 2023 ): “universal” MLP neurons that recur across different models. We identify these neurons separately within language and vision models, and observe that their population follows a sublinear power law in model size (total number of MLP neurons). This means they grow in absolute count but occupy a shrinking fraction of the total neuron population. We further observe a Neuron Polarization Effect : Rosetta Neurons become more selective with scale, consistent with increasing monosemanticity, separating from a growing non-Rosetta population that remains polysemantic. We develop an analytical model tying these trends to superposition. Each cloud represents the neurons in one model. Blue dots are Rosetta Neurons, each connected to its match in the other model. Hove",
+   "by": "BAIR blog",
+   "rel": {
+    "fields": 0.24,
+    "inference": 0.34,
+    "llm": 0.29,
+    "theory": 0.42
+   },
+   "quality": 0.45,
+   "id": "scalinglawsforrosettaneuronsuniversality"
+  },
+  {
+   "kind": "article",
+   "title": "BAIR at CoRL 2026",
+   "url": "https://bair.berkeley.edu/blog/2026/11/09/bair-at-corl-2026/",
+   "date": "2026-11-09",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "BAIR blog",
+     "url": "https://bair.berkeley.edu/blog/2026/11/09/bair-at-corl-2026/"
+    }
+   ],
+   "summary": "--> The Conference on Robot Learning (CoRL) takes place November 9–12, 2026, in Austin, Texas. BAIR faculty, postdocs and students will be presenting research at various sessions, including an Early Career Keynote from Professor Negar Mehr.",
+   "text": "--> The Conference on Robot Learning (CoRL) takes place November 9–12, 2026, in Austin, Texas. BAIR faculty, postdocs and students will be presenting research at various sessions, including an Early Career Keynote from Professor Negar Mehr. See below for the full schedule of sessions with BAIR members, including papers co-authored with collaborators at other universities and companies. .corl { font-size: 0.95rem; text-align: left; } .corl [hidden] { display: none !important; } .corl p, .corl ul, .corl li { text-align: left; } .corl a { word-break: break-word; } .corl-sans, .corl-meta, .corl-stat, .corl-nav, .corl-tools, .corl-time, .corl-tag, .corl-board, .corl-day-sub, .corl-venue, .corl-chair, .corl-also, .corl-sources, .corl-program { font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; } .corl-meta { color: #555; margin: 0 0 1.2em; } .corl-meta span + span::before { content:",
+   "by": "BAIR blog",
+   "rel": {
+    "robotics": 0.42
+   },
+   "quality": 0.45,
+   "id": "bairatcorl2026"
+  },
+  {
+   "kind": "article",
+   "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+   "date": "2026-12-08",
+   "signals": {
+    "points": 508
+   },
+   "evidence": [
+    {
+     "label": "508 points",
+     "source": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50813672"
+    }
+   ],
+   "summary": "",
+   "by": "web.eecs.umich.edu",
+   "rel": {
+    "llm": 0.37
+   },
+   "quality": 0.558,
+   "text": "",
+   "id": "uncridecurchiffrrestrictingllmusageforcr"
+  },
+  {
    "kind": "paper",
    "title": "Requential Coding: Pushing the Limits of Model Compression with Self-Generated Training Data",
    "url": "https://openreview.net/forum?id=gIGw6hwmJz",
@@ -10632,6 +10946,54 @@
    "id": "16outstandingresearchpapersfromneurips20"
   },
   {
+   "kind": "paper",
+   "title": "Multivariate Functional Approximation Neural Networks",
+   "url": "https://arxiv.org/abs/2612.24439",
+   "date": "2026-12-15",
+   "signals": {},
+   "evidence": [],
+   "summary": "We present the Multivariate Functional Approximation Neural Network (MFANN), an architecture that combines the principles of multivariate functional approximation (MFA) with iterative optimization techniques from the neural…",
+   "text": "We present the Multivariate Functional Approximation Neural Network (MFANN), an architecture that combines the principles of multivariate functional approximation (MFA) with iterative optimization techniques from the neural network literature. MFA is a data modeling, compression, and visualization tool that uses the tensor product of B-spline functions to build continuous and differentiable representations of input data. We extend MFA to a stochastic, mini-batch optimization setting, periodically updating spline-based models rather than numerically solving for the representation. MFANN maintains the sparsity and finite support of MFA while enabling the stochastic mini-batch training used for neural networks. Our analyses show that MFANN models can competitively fit complex analytical functions and real-world scientific data, while exhibiting a distinctive spectral bias and locality induc",
+   "by": "Daniel Grzenda, David Lenz, Kyle Chard",
+   "rel": {
+    "fields": 0.61,
+    "inference": 0.27,
+    "representation": 0.49,
+    "llm": 0.21,
+    "theory": 0.32
+   },
+   "quality": 0.12,
+   "id": "2612.24439"
+  },
+  {
+   "kind": "paper",
+   "title": "Contrastive Self-Distillation from User Feedback",
+   "url": "https://arxiv.org/abs/2612.35151",
+   "date": "2026-12-21",
+   "signals": {
+    "upvotes": 15,
+    "stars": 4
+   },
+   "evidence": [
+    {
+     "label": "15 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.35151"
+    }
+   ],
+   "summary": "A contrastive self-distillation method improves language models by using real user follow-ups and reference messages to cancel message-independent score shifts, without reward models or preference labels.",
+   "seen": "2026-12-23",
+   "text": "Large language models deployed in production generate a large volume of real user interactions. Users rarely provide explicit scores, but often correct errors, clarify requirements, or express dissatisfaction in follow-up messages, making subsequent user messages a cheap yet rich learning signal. Self-distillation methods, such as SDPO, use the next user message as hindsight evidence. After reading it, the model re-scores the preceding response, and the resulting token-level score change is distilled back into the model. Although distilling this score change yields strong empirical gains, we show that the change itself contains a systematic confound: even empty templates or unrelated messages induce sizable, response-dependent score shifts. Directly distilling the full score change therefore writes this component into the update, which is unrelated to the current feedback. Theoretically,",
+   "code": "https://github.com/bebr2/CoSD",
+   "by": "Changyue Wang, Qingyao Ai, Mo Yu",
+   "rel": {
+    "representation": 0.54,
+    "llm": 0.5
+   },
+   "quality": 0.201,
+   "id": "2612.35151"
+  },
+  {
    "kind": "article",
    "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
    "url": "https://weights-as-code.pages.dev/",
@@ -10655,6 +11017,47 @@
    "quality": 0.567,
    "id": "ibuiltanllmwheregemini4wrotetheinitialwe",
    "text": ""
+  },
+  {
+   "kind": "article",
+   "title": "The sleep framework: A new way for LLMs to retain knowledge in continual learning",
+   "url": "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/",
+   "date": "2026-10-27",
+   "signals": {
+    "followed": 1
+   },
+   "evidence": [
+    {
+     "label": "Followed blog",
+     "source": "Google Research",
+     "url": "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/"
+    }
+   ],
+   "summary": "Education Innovation",
+   "text": "Education Innovation",
+   "by": "Google Research",
+   "rel": {
+    "llm": 0.4,
+    "agents": 0.22
+   },
+   "quality": 0.45,
+   "id": "thesleepframeworkanewwayforllmstoretaink"
+  },
+  {
+   "kind": "paper",
+   "title": "Heterogeneous Delays Bias Bump Stability While Preserving a Continuous Attractor",
+   "url": "https://arxiv.org/abs/2612.27747",
+   "date": "2026-12-17",
+   "signals": {},
+   "evidence": [],
+   "summary": "We study a neural field whose coupling delay depends on the positions of both presynaptic and postsynaptic neurons, and we ask how this heterogeneity affects the encoding of continuous variables in bump attractors.",
+   "text": "Propagation delays arise in neural circuits from the finite speed of membrane and synaptic signaling. Circuit models typically take delays to be uniform or to depend on the distance between neurons, which preserves translation symmetry. However, the heterogeneous topography of neural architecture may impose more intricate propagation delay relationships. We study a neural field whose coupling delay depends on the positions of both presynaptic and postsynaptic neurons, and we ask how this heterogeneity affects the encoding of continuous variables in bump attractors. The form of stationary bumps is unaffected, but their local stability is. To study these effects, we linearize the interface equations to obtain a delay differential equation system tracking bump edges. For larger perturbations, a nonlinear edge flow retains the nonlinear evolution of the edge positions. The marginally stable ",
+   "by": "Noah Parks, Zachary P. Kilpatrick",
+   "rel": {
+    "fields": 0.6
+   },
+   "quality": 0.12,
+   "id": "2612.27747"
   },
   {
    "kind": "article",
@@ -10734,6 +11137,55 @@
    },
    "quality": 0.37,
    "id": "2612.27220"
+  },
+  {
+   "kind": "article",
+   "title": "Top open problems in mathematics ranked by LLM-assessed importance",
+   "url": "https://www.proofatlas.ai/open-problems/",
+   "date": "2026-11-25",
+   "signals": {
+    "points": 107
+   },
+   "evidence": [
+    {
+     "label": "107 points",
+     "source": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50637871"
+    }
+   ],
+   "summary": "",
+   "by": "proofatlas.ai",
+   "rel": {
+    "llm": 0.47
+   },
+   "quality": 0.262,
+   "text": "",
+   "id": "topopenproblemsinmathematicsrankedbyllma"
+  },
+  {
+   "kind": "article",
+   "title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
+   "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+   "date": "2026-12-06",
+   "signals": {
+    "points": 115
+   },
+   "evidence": [
+    {
+     "label": "115 points",
+     "source": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50780294"
+    }
+   ],
+   "summary": "",
+   "by": "hazyresearch.stanford.edu",
+   "rel": {
+    "representation": 0.46,
+    "llm": 0.46
+   },
+   "quality": 0.275,
+   "text": "",
+   "id": "platoskeyarotationandaglobalscaleletanll"
   },
   {
    "kind": "paper",
@@ -10910,6 +11362,31 @@
   },
   {
    "kind": "article",
+   "title": "Evil Attractor States in LLMs",
+   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+   "date": "2026-12-25",
+   "signals": {
+    "points": 254
+   },
+   "evidence": [
+    {
+     "label": "254 points",
+     "source": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=51054983"
+    }
+   ],
+   "summary": "",
+   "by": "lesswrong.com",
+   "rel": {
+    "llm": 0.36,
+    "agents": 0.24
+   },
+   "quality": 0.429,
+   "text": "",
+   "id": "evilattractorstatesinllms"
+  },
+  {
+   "kind": "article",
    "title": "BAIR at CDC 2026",
    "url": "https://bair.berkeley.edu/blog/2026/12/14/bair-at-cdc-2026/",
    "date": "2026-12-14",
@@ -11005,6 +11482,60 @@
    "quality": 0.398,
    "id": "abandonmentofsafemedicaladvicebyllmsunde",
    "text": ""
+  },
+  {
+   "kind": "paper",
+   "title": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
+   "url": "https://arxiv.org/abs/2612.19433",
+   "date": "2026-12-11",
+   "signals": {
+    "upvotes": 41,
+    "stars": 30
+   },
+   "evidence": [
+    {
+     "label": "41 upvotes",
+     "source": "Hugging Face",
+     "url": "https://huggingface.co/papers/2612.19433"
+    }
+   ],
+   "summary": "OpenOCRv2 combines scalable automated data construction with compact task-specific detection and recognition models to achieve accurate, efficient general OCR across diverse tasks and languages.",
+   "seen": "2026-12-15",
+   "text": "Practical optical character recognition (OCR) should return both the text in an image and its location accurately and efficiently across scenes, documents, and languages. General vision-language models (VLMs) can hallucinate text, struggle with text localization, and are difficult to deploy on edge devices. Dedicated OCR systems such as the first-generation OpenOCR read text more efficiently but remain limited by their model capabilities. General OCR should support multiple recognition paradigms, cover more languages, and maintain high accuracy and fast inference. Achieving these goals requires scalable data construction and efficient task-specific models to advance together. We develop OpenOCRv2, which combines advances in text detection and recognition with a large-scale automated data engine based on heterogeneous model predictions. The data engine aligns the predictions of three hete",
+   "code": "https://github.com/YesianRohn/OpenOCRv2",
+   "by": "Xingsong Ye, Yongkun Du, Yuchen Su",
+   "rel": {
+    "vision": 0.21,
+    "representation": 0.36,
+    "llm": 0.35
+   },
+   "quality": 0.387,
+   "id": "2612.19433"
+  },
+  {
+   "kind": "article",
+   "title": "Not Everything Needs an LLM",
+   "url": "https://newsletter.posthog.com/p/decision-models",
+   "date": "2026-11-17",
+   "signals": {
+    "points": 188
+   },
+   "evidence": [
+    {
+     "label": "188 points",
+     "source": "Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50535740"
+    }
+   ],
+   "summary": "",
+   "by": "newsletter.posthog.com",
+   "rel": {
+    "llm": 0.36,
+    "agents": 0.3
+   },
+   "quality": 0.369,
+   "text": "",
+   "id": "noteverythingneedsanllm"
   }
  ]
 }
