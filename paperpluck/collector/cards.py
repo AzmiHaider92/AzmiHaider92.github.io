@@ -31,9 +31,15 @@ STEM = {"lowers": "lower", "lowered": "lower", "lowering": "lower", "raise": "ra
 
 FILLER = re.compile(r"\b(the|this) abstract\b|^(none|n/a|not (specified|stated|mentioned))\b", re.I)
 
+# the model writes \times where JSON needs \\times, which would read as a tab and "imes"
+BACKSLASH = re.compile(r'(?<!\\)\\(?!u[0-9a-fA-F]{4})(?=[a-zA-Z]{2})')
+BROKEN = re.compile(r"[\x00-\x08\x0b\x0c]|\bimes\b|(?<![a-zA-Z])(?:rac|ext|extbf|extit|heta|ho|abla|eta)\b[{$ ]")
+
 def checked(card, source):
     """The card if it holds up against its source, otherwise None."""
     if not isinstance(card, dict) or not all(isinstance(card.get(k), str) for k in FIELDS):
+        return None
+    if any(BROKEN.search(card[k]) for k in FIELDS):
         return None
     card = {k: re.sub(r"\s+", " ", card[k]).strip() for k in FIELDS}
     if FILLER.search(card["problem"]):
@@ -55,7 +61,7 @@ def ask(i, call=call):
                  "temperature": heat, "max_tokens": 400, "chat_template_kwargs": {"enable_thinking": False},
                  "response_format": {"type": "json_schema", "json_schema": {"name": "card", "schema": SCHEMA}}})
         try:
-            card = checked(json.loads(r["choices"][0]["message"]["content"]), source)
+            card = checked(json.loads(BACKSLASH.sub(r"\\\\", r["choices"][0]["message"]["content"])), source)
         except (ValueError, KeyError, IndexError):
             card = None
         if card:
@@ -63,7 +69,7 @@ def ask(i, call=call):
 
 def order(items, hot=()):
     """Papers people are most likely to see come first: trending ones, then the best of each topic in turn."""
-    todo = [i for i in items if i["kind"] == "paper" and len(i.get("text") or "") > 250 and not i.get("card") and not i.get("nocard")]
+    todo = [i for i in items if i["kind"] == "paper" and len(i.get("text") or "") > 250 and len(i["text"]) != 500 and not i.get("card") and not i.get("nocard")]
     strength = lambda i, t: i["rel"].get(t, 0) * (0.35 + 0.65 * i["quality"])
     lists = [sorted((i for i in todo if bool(i.get("venue")) == v), key=lambda i: -strength(i, t)) for t in sorted({t for i in todo for t in i["rel"]}) for v in (True, False)]
     queue = [i for p in hot for i in todo if i["id"] == p] + [l[n] for n in range(10) for l in lists if n < len(l)] + sorted(todo, key=lambda i: -i["quality"])

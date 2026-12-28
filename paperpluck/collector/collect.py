@@ -22,7 +22,7 @@ HERE = Path(__file__).parent
 OUT = HERE.parent / "data" / "feed.json"
 CFG = json.loads((HERE / "config.json").read_text())
 NOW = dt.datetime.now(dt.timezone.utc)
-TEXT = int(os.getenv("TEXT_LIMIT") or 900)       # how much of each abstract the page gets, for matching typed topics
+TEXT = int(os.getenv("TEXT_LIMIT") or 500)       # how much of each abstract the page gets, for matching typed topics
 KEEP_DAYS = {"paper": 120, "article": 150, "tutorial": 730, "workshop": 9999}
 
 # ---------- helpers ----------
@@ -154,7 +154,7 @@ def complete(items):
     ns, need = {"a": "http://www.w3.org/2005/Atom"}, {}
     for i in items:
         aid = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else i.get("arxiv")
-        if i["kind"] == "paper" and aid and (not i.get("text") or len(i["text"]) == TEXT):
+        if i["kind"] == "paper" and aid and (not i.get("text") or len(i["text"]) in (TEXT, 900) or i["text"].endswith("…")):
             need[aid] = i
     ids, n = list(need), 0
     for k in range(0, len(ids), 80):
@@ -168,30 +168,20 @@ def complete(items):
     print(f"  whole abstracts fetched: {n} of {len(ids)}")
 
 def conferences():
-    """Orals and spotlights from the conferences' own public programme files."""
-    out, failed = [], []
-    for c in CFG["conferences"]:
-        try:
-            rows = json.loads(get(c["url"], tries=2)).get("results", [])
-        except Exception as e:
-            failed.append(f"{c['name']} ({type(e).__name__} {getattr(e, 'code', '')})")
-            continue
-        for n in rows:
-            level = next((w for w in ("oral", "spotlight") if w in f"{n.get('decision')} {n.get('eventtype')}".lower()), None)
-            if not level or not n.get("name"):
-                continue
-            page = urllib.parse.urljoin(c["url"], n.get("virtualsite_url") or "/")
-            text = clean(n.get("abstract"))
-            it = item("paper", n["name"], web(n.get("paper_url")) or page, c["date"], summary=gist(text), text=text, venue=c["name"],
-                      by=", ".join(a.get("fullname", "") for a in (n.get("authors") or [])[:3]))
-            it["signals"]["venue"] = level
-            it["evidence"].append({"label": f"{level.capitalize()}, {c['name']}", "source": c["name"], "url": page})
-            out.append(it)
-    if failed:
-        print("  conferences skipped:", ", ".join(failed))
-    if not out:
+    """Orals, spotlights, highlights and awards of each conference's two newest years (see venues.py)."""
+    import venues
+    path = OUT.with_name("editions.json")
+    state = json.loads(path.read_text()) if path.exists() else {}
+    out = venues.papers(get, item, gist, CFG["conferences"], state, NOW) + venues.workshops(get, item, short, CFG["conferences"], NOW)
+    if not state:
         raise RuntimeError("no conference programme could be read")
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(state, indent=1))
     return out
+
+def deadlines():
+    import venues
+    return venues.deadlines(get, item, CFG["deadlines"], NOW)
 
 TUTORIAL = re.compile(r"\b(tutorials?|guide|introduction to|explained|from scratch|primer|hands-on|course|lecture)\b", re.I)
 
@@ -292,9 +282,11 @@ def merge(groups):
                 if any(x["label"] == e["label"] and x["url"] != e["url"] for x in old["evidence"]):
                     continue                     # the same reason from the same place, worded once
                 old["evidence"] = [x for x in old["evidence"] if (x["source"], x["url"]) != (e["source"], e["url"])] + [e]
-            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "tried3", "asked", "kw", "card", "nocard"):
+            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "tried3", "asked", "kw", "card", "nocard", "edition"):
                 if it.get(f) and not old.get(f):
                     old[f] = it[f]
+            if it.get("edition"):
+                old["edition"], old["venue"] = it["edition"], it["venue"]
             if len(it.get("text") or "") > len(old.get("text") or ""):
                 old["text"] = it["text"]         # the saved feed keeps only the start of an abstract
         for k in keys:
@@ -338,7 +330,7 @@ def relevance(items):
     for i, r in zip(items, rels):
         i["rel"] = {k: round(v, 2) for k, v in r.items() if v >= 0.2}
 
-VENUE_W = {"award": 0.92, "runner-up": 0.85, "oral": 0.75, "spotlight": 0.62, "selected": 0.45, "accepted": 0.4}
+VENUE_W = {"award": 0.92, "runner-up": 0.85, "oral": 0.72, "candidate": 0.8, "highlight": 0.6, "spotlight": 0.6, "selected": 0.45, "accepted": 0.4}
 
 def quality(it):
     """Noisy-OR over independent evidence: signals add up, a missing one never hurts."""
@@ -358,7 +350,7 @@ def quality(it):
     q = 1 - math.prod(1 - p for p in parts)
     return round(max(0.12, q), 3)
 
-def prune(items, wanted=()):
+def prune(items, wanted=(), editions=()):
     """Drop old and off-topic items; keep unproven arXiv papers only when they match closely."""
     keep, quota, skip = [], {}, set(CFG["exclude_arxiv"])
     for it in sorted(items, key=lambda i: -(max(i["rel"].values(), default=0) * (0.35 + 0.65 * i["quality"]))):
@@ -368,10 +360,17 @@ def prune(items, wanted=()):
         if it["kind"] != "paper" and (it.pop("offtopic", False) or ("points" in it["signals"] and OFFTOPIC.search(it["title"]))):
             continue
         if it["kind"] == "workshop":
-            if it.get("ends", "9999") >= NOW.date().isoformat():
-                keep.append(it)
+            today = NOW.date().isoformat()
+            if it.get("ends", "9999") < today or (it.get("general") and it["due"] < today):
+                continue
+            if it.get("auto"):                    # listed by a conference: only the ones that match a topic well
+                if best is None or it["rel"][best] < 0.5 or quota.get(("workshop", best), 0) >= 4: continue
+                quota[("workshop", best)] = quota.get(("workshop", best), 0) + 1
+            keep.append(it)
             continue
-        if (NOW.date() - dt.date.fromisoformat(it["date"])).days > KEEP_DAYS[it["kind"]] and not it["signals"].get("editor"):
+        if it.get("edition"):                     # conference papers stay while their edition is one of the two newest
+            if it["edition"] not in editions and arxiv_id(it["url"]) not in wanted: continue
+        elif (NOW.date() - dt.date.fromisoformat(it["date"])).days > KEEP_DAYS[it["kind"]] and not it["signals"].get("editor"):
             continue
         if arxiv_id(it["url"]) in wanted:         # part of a trending topic
             keep.append(it)
@@ -379,9 +378,9 @@ def prune(items, wanted=()):
         if best is None or it["rel"][best] < 0.35:
             continue
         proven = it["quality"] > 0.2 or it["signals"].get("editor")
-        slot = (best, proven, it["kind"])
+        slot = (best, proven, it["kind"], it.get("edition"))
         quota[slot] = quota.get(slot, 0) + 1
-        if quota[slot] <= (24 if proven else 6) and (proven or it["rel"][best] >= 0.6):
+        if quota[slot] <= (6 if it.get("edition") else 24 if proven else 6) and (proven or it["rel"][best] >= 0.6):
             keep.append(it)
     return keep
 
@@ -400,6 +399,21 @@ def trends(items):
         print(f"  trends skipped: {type(e).__name__}: {e}")
         return []
 
+INTERNAL = ("signals", "tried", "tried3", "asked", "nocard", "seen", "tags", "auto", "project")
+
+def lean(feed):
+    """page.json: the same feed without what only the collector needs, so it loads quickly on a phone."""
+    items = []
+    for i in feed["items"]:
+        n = {k: v for k, v in i.items() if k not in INTERNAL and v not in ("", None)}
+        if i.get("img", {}).get("type") == "post" and i.get("project"): n["project"] = i["project"]
+        n["rel"] = {k: v for k, v in i["rel"].items() if v >= 0.3} or i["rel"]
+        n["text"] = i.get("text", "")[:260]
+        if n.get("card"): n.pop("summary", None)
+        n["evidence"] = i["evidence"][:1] if len(i["evidence"]) < 2 else i["evidence"]
+        items.append(n)
+    OUT.with_name("page.json").write_text(json.dumps({**feed, "items": items}, ensure_ascii=False, separators=(",", ":")))
+
 def main():
     offline = "--offline" in sys.argv
     curated = json.loads((HERE / "curated.json").read_text())
@@ -415,10 +429,10 @@ def main():
         groups.append(old["items"])
     status = {}
     if not offline:
-        for name, fn in {"Hugging Face": hf_daily, "arXiv": arxiv, "Conferences": conferences, "Blogs": blogs, "Hacker News": hacker_news}.items():
+        for name, fn in {"Hugging Face": hf_daily, "arXiv": arxiv, "Conferences": conferences, "Deadlines": deadlines, "Blogs": blogs, "Hacker News": hacker_news}.items():
             try:
                 got = fn()
-                groups.append(got); status[name] = len(got)
+                groups.insert(1, got) if name == "Deadlines" else groups.append(got); status[name] = len(got)
             except Exception as e:
                 status[name] = None
                 print(f"  {name} failed: {type(e).__name__}: {e}")
@@ -439,7 +453,8 @@ def main():
     for i in items:                              # entries saved by earlier versions opened with background
         if i["kind"] == "paper" and key(i["title"]) not in curated_titles and i.get("text") and i.get("summary", "")[:50] == i["text"][:50]:
             i["summary"] = gist(i["text"])
-    items = prune(items, in_hot)
+    editions = OUT.with_name("editions.json")
+    items = prune(items, in_hot, json.loads(editions.read_text()) if editions.exists() else ())
     for i in items:
         i.pop("kw", None)
         i["id"] = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else key(i["title"])[:40]
@@ -459,6 +474,7 @@ def main():
             "areas": CFG["areas"], "topics": [{k: t[k] for k in ("id", "name", "area", "about")} for t in CFG["topics"]], "items": items}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(feed, ensure_ascii=False, indent=1))
+    lean(feed)
     print(f"Wrote {len(items)} items to {OUT.name}")
 
 if __name__ == "__main__":

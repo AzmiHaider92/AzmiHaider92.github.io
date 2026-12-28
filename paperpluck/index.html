@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PaperPluck</title>
 <meta name="description" content="Five things worth reading in AI today, picked for your interests.">
-<meta name="claude:search" content="A daily reading page for AI research. A map of tiles shows the topics trending among this week's voted papers, and tapping one lists its papers. Five collapsible areas below choose the reader's own topics, today's five picks appear as cards with a one-line summary, the problem and the solution, and tabs lead to conference papers, new papers, articles, tutorials and workshop deadlines. Each item cites its source. A trending papers feed or research radar.">
+<meta name="claude:search" content="A daily reading page for AI research. A map of tiles shows the topics trending among this week's voted papers, and tapping one lists its papers. Five collapsible areas below choose the reader's own topics, today's five picks appear as cards with a one-line summary, the problem and the solution, and tabs lead to conference papers, new papers, articles, tutorials and deadlines. Each item cites its source. A trending papers feed or research radar.">
 <link rel="canonical" href="https://azmihaider92.github.io/paperpluck/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PaperPluck">
 <meta property="og:title" content="PaperPluck: five things worth reading in AI today">
@@ -98,6 +98,8 @@ main{padding-block:1.8rem 3.5rem;min-height:60vh}
 .act .open{color:var(--accent);font-weight:600}
 .act button[aria-pressed=true]{color:var(--accent);font-weight:700}
 .when{color:var(--muted);font-size:.88rem;margin-top:.1rem}
+
+.intro{color:var(--muted);margin-bottom:1.2rem;max-width:75ch}
 #pop{width:min(100% - 2rem,42rem);max-height:min(85vh,46rem);padding:0;border:1px solid var(--line);border-radius:.8rem;background:var(--background);color:var(--ink);box-shadow:0 1.2rem 3.5rem rgb(9 20 35/.35)}#pop::backdrop{background:rgb(12 20 30/.5)}
 #pop .x{position:sticky;top:0;display:block;width:100%;padding:.5rem;background:var(--background);line-height:0}#pop .x button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none}#pop .x button:hover{background:var(--off)}#pop .x svg{width:1.2rem;height:1.2rem;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 #popin{padding:0 1.6rem 1.5rem}#popin h2{font-size:1.35rem;line-height:1.2;letter-spacing:-.02em}#popin h3{margin-top:1.1rem;font-size:1rem}#popin h3+p{margin-top:.2rem}#popin .abs{margin-top:.9rem;line-height:1.6}#popin .fine{margin-top:1.1rem;padding-top:.8rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
@@ -131,7 +133,7 @@ footer p{max-width:72ch;margin-bottom:.6rem}footer summary{cursor:pointer;min-he
 </style>
 <footer><div class="w">
  <details><summary>How it chooses, and where it looks</summary>
- <p>Items are ranked by how closely they match your topics, how much evidence supports them (conference awards, votes, reader points, citations, code) and how fresh they are. A paper too new to have votes is never marked down for it. The daily five avoids repeating a subject.</p>
+ <p>Conference papers come from the conferences’ own public pages: orals, spotlights, highlights and awards from the two newest years of each. Items are ranked by how closely they match your topics, how much evidence supports them (conference awards, votes, reader points, citations, code) and how fresh they are. A paper too new to have votes is never marked down for it. The daily five avoids repeating a subject, and leaves out papers you were shown in the last three weeks.</p>
  <p>Trending topics are not a fixed list. Each day the papers from Hugging Face’s last two weeks are grouped by what they say, and each group is named after the phrase its papers share. A paper counts once. Groups without a clear name are left out, and the smallest tiles are drawn a little larger so you can read them.</p>
  <p>Pictures are figures from the papers, shown when the authors chose a Creative Commons licence, or the preview image a page offers for links to it. The credit is under Full abstract.</p>
  <p>The TLDR, problem and solution on paper cards are written by a small open AI model that reads only the abstract. An answer with a number the abstract doesn’t contain, or a result word it doesn’t use, is thrown away. It can still be wrong, so check the paper before relying on it.</p>
@@ -145,7 +147,7 @@ footer p{max-width:72ch;margin-bottom:.6rem}footer summary{cursor:pointer;min-he
 <script>
 {
 const $=s=>document.querySelector(s),KEY='paper-signal-v1',DAY=864e5;
-const HALF={paper:25,conference:90,article:100,tutorial:400};      // days until freshness halves
+const HALF={paper:25,conference:500,article:100,tutorial:400};      // days until freshness halves
 let st={on:['genmodels','rendering','threed','inverse','probabilistic','representation'],own:[],saved:{},hidden:[]},feed=null,tab='today',more={},area=null;
 let stored=false;try{const o=JSON.parse(localStorage.getItem(KEY));if(o){st={...st,v:0,...o};stored=true}}catch{}
 if((st.v||1)<3&&stored){                            // topics chosen before the list changed move to their closest new ones
@@ -157,7 +159,8 @@ if((st.v||1)<3&&stored){                            // topics chosen before the 
 st.v=3;
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const tex=s=>esc(String(s??'').replace(/\\(?:emph|textbf|textit|texttt|textsc|text)\{([^{}]*)\}/g,'$1').replace(/\\([%&#_])/g,'$1').replace(/``|''/g,'"').replace(/~/g,' ').replace(/\$([^$\s](?:[^$]*[^$\s])?)\$/g,(_,m)=>m.replace(/\\(?:mathbb|mathcal|mathrm|text|mathbf)/g,'').replace(/\^\{?([23])\}?/g,(_,n)=>n=='2'?'²':'³').replace(/\\([a-z]+)/gi,'$1').replace(/[{}_^]/g,'')).replace(/--/g,'–'));
+const SIGN={times:'×',sim:'~',approx:'≈',infty:'∞',leq:'≤',le:'≤',geq:'≥',ge:'≥',pm:'±',cdot:'·',to:'→',rightarrow:'→',in:'∈',alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',lambda:'λ',mu:'μ',pi:'π',sigma:'σ',tau:'τ',theta:'θ',phi:'φ',omega:'ω',ell:'ℓ',partial:'∂',nabla:'∇'};
+const tex=s=>esc(String(s??'').replace(/\\(?:emph|textbf|textit|texttt|textsc|text)\{([^{}]*)\}/g,'$1').replace(/\\([%&#_])/g,'$1').replace(/``|''/g,'"').replace(/~/g,' ').replace(/\$([^$\s](?:[^$]*[^$\s])?)\$/g,(_,m)=>m.replace(/\\([a-z]+)/gi,(x,w)=>SIGN[w]||x).replace(/\\(?:mathbb|mathcal|mathrm|text|mathbf)/g,'').replace(/\^\{?([23])\}?/g,(_,n)=>n=='2'?'²':'³').replace(/\\([a-z]+)/gi,'$1').replace(/[{}_^]/g,'')).replace(/--/g,'–'));
 const link=u=>/^https?:\/\//.test(u||'')?esc(u):'#';
 const local=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const age=i=>Math.max(0,(Date.now()-local(i.date))/DAY);
@@ -168,7 +171,7 @@ const when=i=>i.precision=='month'||age(i)>300?fmt(i.date,{month:'long',year:'nu
 const norm=w=>w.trim().toLowerCase().replace(/\s+/g,' ');
 const anyOn=()=>st.on.length+st.own.filter(o=>o.on).length>0;
 function own(i,w){                                  // every word of the topic, in any order, endings ignored
-  const ws=norm(w).split(' ').map(x=>x.length>5?x.replace(/(ing|ed|es|s)$/,''):x),T=i.title.toLowerCase(),B=T+' '+(i.summary+' '+(i.text||'')).toLowerCase();
+  const ws=norm(w).split(' ').map(x=>x.length>5?x.replace(/(ing|ed|es|s)$/,''):x),T=i.title.toLowerCase(),B=T+' '+((i.card?Object.values(i.card).join(' '):i.summary||'')+' '+(i.text||'')).toLowerCase();
   return ws.every(x=>T.includes(x))?.95:ws.every(x=>B.includes(x))?.65:0;
 }
 function tidy(){                                    // no doubles, and a typed topic that has a tile switches the tile on
@@ -181,18 +184,29 @@ function match(i){                                  // best topic counts fully, 
   return{r:Math.min(1,all[0][1]+.15*(all[1]?.[1]||0)),main:all[0][0],hits:all.filter(a=>a[1]>=.35).slice(0,2).map(a=>a[0])};
 }
 const rank=items=>items.map(i=>{
-  const m=match(i),h=HALF[i.kind=='paper'&&i.venue?'conference':i.kind]||100;
+  const m=match(i);if(i.general)m.r=Math.max(m.r,.6);const h=HALF[i.kind=='paper'&&i.venue?'conference':i.kind]||100;
   return{...i,m,score:m.r*(i.summary||i.card?1:.7)*(.3+.7*i.quality)*(.45+.55*.5**(age(i)/h))};
 }).filter(i=>i.m.r>=.35).sort((a,b)=>b.score-a.score);
+/* conferences: a new draw from the pool each day. Everyone gets the same draw for the same topics, and stronger papers come up more often */
+const today=()=>new Date().toLocaleDateString('sv');
+const draw1=l=>l.map(i=>({i,k:(rng(today()+i.id)()||1e-9)**(1/i.score**2.5)})).sort((a,b)=>b.k-a.k).map(x=>x.i);
+/* today: leave out what this reader was already shown in the last three weeks */
+function fresh(all){
+  const d=today();st.days??={};for(const k of Object.keys(st.days))if((local(d)-local(k))/DAY>21)delete st.days[k];
+  const now=[...st.on].sort()+'|'+st.own.filter(o=>o.on).map(o=>norm(o.w)).sort()+'|'+st.hidden.length;
+  if(st.dayFor==now&&st.days[d]){const same=st.days[d].map(id=>all.find(i=>i.id==id)).filter(Boolean);if(same.length==st.days[d].length)return same}   // the five stay put for the day
+  const old=new Set(Object.entries(st.days).filter(([k])=>k!=d).flatMap(([,v])=>v)),left=all.filter(i=>!old.has(i.id));
+  const five=pickFive(left.length>=5?left:all);if(five.length){st.days[d]=five.map(i=>i.id);st.dayFor=now;keep()}return five;
+}
 function pickFive(list){                            // greedy, with a penalty for repeating a subject, format or author
   const pool=list.filter(i=>i.kind!='workshop'),out=[],n={};
   while(out.length<5&&pool.length){
-    const v=i=>i.score*(i.img?1.35:1)*(i.summary?1:i.img?.8:.4)*.72**(n[i.m.main]||0)*(i.kind=='tutorial'?.5:.88)**(n[i.kind]||0)*.6**(n['by'+i.by]||0);
+    const v=i=>i.score*(i.img?1.35:1)*(i.summary||i.card?1:i.img?.8:.4)*.72**(n[i.m.main]||0)*(i.kind=='tutorial'?.5:.88)**(n[i.kind]||0)*.6**(n['by'+i.by]||0);
     const b=pool.reduce((a,c)=>v(c)>v(a)?c:a);
     pool.splice(pool.indexOf(b),1);out.push(b);
     for(const k of[b.m.main,b.kind,'by'+b.by])n[k]=(n[k]||0)+1;
   }
-  const p=out.findIndex(i=>i.img&&i.summary)+1?out.findIndex(i=>i.img&&i.summary):out.findIndex(i=>i.img);if(p>0)out.unshift(...out.splice(p,1));   // lead with something to look at
+  const p=out.findIndex(i=>i.img&&(i.summary||i.card))+1?out.findIndex(i=>i.img&&(i.summary||i.card)):out.findIndex(i=>i.img);if(p>0)out.unshift(...out.splice(p,1));   // lead with something to look at
   return out;
 }
 
@@ -260,7 +274,7 @@ function map(){
 
 /* ---- items ---- */
 const name=t=>feed.topics.find(x=>x.id==t)?.name||t;
-const ORDER=[/listed on arxiv/i,/accepted/i,/point|citation|followed|recommended|pick/i,/upvote/i,/spotlight/i,/oral/i,/best paper|award/i],worth=l=>ORDER.findLastIndex(r=>r.test(l));
+const ORDER=[/listed on arxiv/i,/accepted/i,/point|citation|followed|recommended|pick/i,/upvote/i,/spotlight|highlight/i,/oral/i,/candidate|honou?rable|runner/i,/best|outstanding|award(?! cand)/i],worth=l=>ORDER.findLastIndex(r=>r.test(l));
 function reason(i){
   const e=[...i.evidence].sort((a,b)=>worth(b.label)-worth(a.label))[0];
   if(!e)return'';
@@ -269,13 +283,13 @@ function reason(i){
   return`<a class="badge" href="${link(e.url)}">${esc(e.label)}${src}</a>`;
 }
 function item(i){
-  const t=i.m.r>=.35&&i.m.main||best(i),id=esc(i.id),w=i.kind=='workshop',shut=w&&local(i.due)<Date.now()-DAY,c=i.card,one=c?.tldr||i.summary,abs=i.kind=='paper'&&!!(i.text||i.abs||i.arxiv);
-  const days=w&&Math.max(0,Math.ceil((local(i.due)-Date.now())/DAY));
-  const top=w?`<div class="count">${shut?'<small>Submissions closed</small>':`${days}<small>days left</small>`}</div>`:i.img?`<img src="${/^img\/[\w.]+$/.test(i.img.src)?i.img.src:link(i.img.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-of="${id}">`:'';
+  const t=i.m.r>=.35&&i.m.main||best(i),id=esc(i.id),w=i.kind=='workshop',shut=w&&i.due&&local(i.due)<Date.now()-DAY,c=i.card,one=c?.tldr||i.summary,abs=i.kind=='paper'&&!!(i.text||i.abs||i.arxiv);
+  const days=w&&i.due&&Math.max(0,Math.ceil((local(i.due)-Date.now())/DAY));
+  const top=w&&i.due?`<div class="count">${shut?'<small>Submissions closed</small>':`${days}<small>days left</small>`}</div>`:i.img?`<img src="${/^img\/[\w.]+$/.test(i.img.src)?i.img.src:link(i.img.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-of="${id}">`:'';
   return`<article class="it${top?' shown':''}">${top?`<a class="cover${i.img?' pic'+(i.img.type=='preview'?' full':''):''}" href="${link(i.url)}" style="${tint(t)}" tabindex="-1" aria-hidden="true">${top}</a>`:''}<div class="in">
-   ${t?`<p class="tag" style="${dot(t)}">${esc(name(t))}</p>`:''}
+   ${t&&!i.general?`<p class="tag" style="${dot(t)}">${esc(name(t))}</p>`:''}
    <h3><a href="${link(i.url)}">${tex(i.title)}</a></h3>
-   ${w?`<span class="badge">${esc(i.venue)} <span>${esc(i.place)}</span></span>`:reason(i)}<p class="when">${w?`${esc(i.dueNote)} ${fmt(i.due,{month:'long',day:'numeric'})}. Runs ${esc(i.when)}.`:when(i)}</p>${one?`<p class="one">${tex(one)}</p>`:''}
+   ${w?`<span class="badge">${esc(i.venue)} <span>${esc(i.place)}</span></span>`:reason(i)}<p class="when">${w?`${i.due?`${esc(i.dueNote)} ${fmt(i.due,{month:'long',day:'numeric'})}. `:''}Runs ${esc(i.when)}.`:when(i)}</p>${one?`<p class="one">${tex(one)}</p>`:''}
    <div class="act"><div class="more2">${c?`<button class="open" data-pop="ps" data-for="${id}">${c.problem?'Problem and solution':'Solution'}</button>`:''}${abs?`<button class="open" data-pop="abs" data-for="${id}">Full abstract</button>`:''}</div>
     <div class="icons"><button data-save="${id}" aria-pressed="${!!st.saved[i.id]}" aria-label="Save" title="${st.saved[i.id]?'Saved':'Save'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></button><button data-share="${id}" aria-label="Share link" title="Share link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.8a4.2 4.2 0 0 0 6 0l3.3-3.3a4.2 4.2 0 0 0-6-6L12 5.8M14 10.2a4.2 4.2 0 0 0-6 0l-3.3 3.3a4.2 4.2 0 0 0 6 6l1.3-1.3"/></svg></button></div></div></div></article>`;
 }
@@ -292,7 +306,7 @@ async function pop(id,what){
   if(what=='ps')return;
   whole??=fetch('data/abstracts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>{whole=null;return{}});
   const t=(await whole)[id]||'',s=i.text||'',best=t.length>=s.length?t:s;if($('#pop').dataset.id!=id+what)return;
-  const part=!t&&s.length>=900;
+  const part=!t&&s.length>=260;
   el.innerHTML=head+`<p class="abs">${tex(best)}${part?'…':''}</p>${part||!best?`<p class="abs"><a href="${link(i.url)}">Read the rest on the paper’s page</a></p>`:''}${credit}${no}`;
 }
 $('#pop').addEventListener('click',e=>{const h=e.target.closest('[data-hide]')?.dataset.hide;if(h){delete st.saved[h];st.hidden.push(h);keep()}if(h||e.target==$('#pop')||e.target.closest('[data-x]'))$('#pop').close();if(h)list()});
@@ -302,7 +316,7 @@ async function share(i){
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:i.title,url:i.url})}catch{}return}
   try{await navigator.clipboard.writeText(i.url);say('Link copied')}catch{prompt('Copy this link',i.url)}
 }
-const TABS=[['today','Today'],['papers','New papers'],['conf','Conferences'],['articles','Articles'],['tutorials','Tutorials'],['workshops','Workshops']];
+const TABS=[['today','Today'],['papers','New papers'],['conf','Conferences'],['articles','Articles'],['tutorials','Tutorials'],['workshops','Deadlines']];
 const FILTER={papers:i=>i.kind=='paper'&&!i.venue,conf:i=>i.kind=='paper'&&i.venue,articles:i=>i.kind=='article',tutorials:i=>i.kind=='tutorial',workshops:i=>i.kind=='workshop'};
 const showAll=on=>{st.on=on?feed.topics.map(t=>t.id):[];for(const o of st.own)o.on=on;keep();if(tab.startsWith('hot:'))tab='today';draw()};
 function status(){                                  // either your topics or one trend decides what is below, never both
@@ -322,11 +336,15 @@ function list(){
   const all=rank(feed.items.filter(i=>!st.hidden.includes(i.id)&&(i.kind!='workshop'||local(i.ends)>=Date.now()-DAY)));
   if(tab.startsWith('hot:')){const h=hot().find(h=>h.id==tab.slice(4)),l=inHot(h).map(i=>({...i,m:match(i)}));el.innerHTML=`<div class="list">${l.map(i=>item(i)).join('')}</div>`;return}
   if(!anyOn()){el.innerHTML='<div class="none"><p>No topics selected, so there is nothing to show. Pick one or more of your topics above, or see everything.</p><button class="more" data-all>Select all topics</button></div>';return}
-  if(tab=='today'){const five=pickFive(all);el.innerHTML=five.length?`<div class="today">${five.map(i=>item(i)).join('')}</div><p class="done">That’s today’s five. Come back tomorrow for more.</p>`:empty('Nothing matches yet. Switch on another of your topics above.');return}
+  if(tab=='today'){const five=fresh(all);el.innerHTML=five.length?`<div class="today">${five.map(i=>item(i)).join('')}</div><p class="done">That’s today’s five. Come back tomorrow for more.</p>`:empty('Nothing matches yet. Switch on another of your topics above.');return}
   let l=all.filter(FILTER[tab]);
-  if(tab=='workshops')l.sort((a,b)=>(local(a.due)<Date.now()-DAY)-(local(b.due)<Date.now()-DAY)||(a.due<b.due?-1:1));
+  if(tab=='conf')l=draw1(l);
+  const gone=i=>i.due?local(i.due)<Date.now()-DAY:false;
+  if(tab=='workshops')l.sort((a,b)=>gone(a)-gone(b)||((a.due||'9999')<(b.due||'9999')?-1:1));
   const show=l.slice(0,more[tab]||9);
-  el.innerHTML=l.length?`<div class="list">${show.map(i=>item(i)).join('')}</div>${l.length>show.length?`<button class="more" data-more>Show more</button>`:''}`:empty('Nothing here for your topics yet. Switch on another one above.');
+  const eds=[...new Set(l.map(i=>i.edition).filter(Boolean))].sort((a,b)=>b.slice(-4)-a.slice(-4)||(a<b?-1:1));
+  const lead=tab=='conf'&&eds.length?`<p class="intro">A new selection every day from ${esc([...new Set(eds.map(e=>e.slice(0,-5)))].sort().join(', '))}, ${esc([...new Set(eds.map(e=>e.slice(-4)))].sort().join(' and '))}.</p>`:tab=='workshops'?'<p class="intro">Submission dates for conferences are checked daily. Workshops with a date were picked by hand, so confirm it on their site.</p>':'';
+  el.innerHTML=l.length?`${lead}<div class="list">${show.map(i=>item(i)).join('')}</div>${l.length>show.length?`<button class="more" data-more>Show more</button>`:''}`:empty('Nothing here for your topics yet. Switch on another one above.');
 }
 // a picture that fails to load is dropped, and the list is drawn again without it
 $('#list').addEventListener('error',e=>{const id=e.target.dataset?.of,i=id&&feed.items.find(i=>i.id==id);if(!i)return;const a=e.target.closest('.it');delete i.img;for(const x of Object.values(st.saved))if(x.id==id)delete x.img;clearTimeout(a.t);clearTimeout(window.redo);window.redo=setTimeout(list,60)},true);
@@ -361,7 +379,7 @@ $('#list').addEventListener('click',e=>{
   if('more'in b.dataset){more[tab]=(more[tab]||9)+12;list()}
 });
 let width=0;const ro=new ResizeObserver(()=>{const w=$('#map').clientWidth;if(w!=width){width=w;map()}});
-fetch('data/feed.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
+fetch('data/page.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
   feed=d;const bad=Object.entries(d.status||{}).filter(([,v])=>v==null).map(([k])=>k);
   $('#stamp').textContent=`Updated ${new Date(d.updated).toLocaleString('en',{dateStyle:'long',timeStyle:'short'})}.`+(bad.length?` Didn’t respond last time: ${bad.join(', ')}.`:'');
   tidy();list();ro.observe($('#map'));

@@ -661,9 +661,39 @@
  ],
  "conferences": [
   {
-   "name": "NeurIPS 2026",
-   "date": "2026-12-08",
-   "url": "https://neurips.cc/static/virtual/data/neurips-2026-orals-posters.json"
+   "name": "NeurIPS",
+   "host": "neurips.cc",
+   "month": 12
+  },
+  {
+   "name": "CVPR",
+   "host": "cvpr.thecvf.com",
+   "month": 6
+  },
+  {
+   "name": "ICLR",
+   "host": "iclr.cc",
+   "month": 4
+  },
+  {
+   "name": "ICML",
+   "host": "icml.cc",
+   "month": 7
+  },
+  {
+   "name": "ICCV",
+   "host": "iccv.thecvf.com",
+   "month": 10
+  },
+  {
+   "name": "ECCV",
+   "host": "eccv.ecva.net",
+   "month": 9
+  },
+  {
+   "name": "AISTATS",
+   "host": "virtual.aistats.org",
+   "month": 5
   }
  ],
  "first_topics": [
@@ -675,5 +705,29 @@
   "representation",
   "ssl",
   "geometry"
+ ],
+ "deadlines": [
+  "AI/iclr",
+  "AI/icml",
+  "AI/nips",
+  "AI/cvpr",
+  "AI/iccv",
+  "AI/eccv",
+  "AI/wacv",
+  "CG/3dv",
+  "AI/aistats",
+  "AI/uai",
+  "AI/aaai",
+  "AI/ijcai",
+  "AI/colt",
+  "AI/acl",
+  "AI/emnlp",
+  "AI/corl",
+  "AI/colm",
+  "AI/icra",
+  "AI/iros",
+  "CG/sig",
+  "MX/miccai",
+  "AI/bmvc"
  ]
 }
