@@ -14,7 +14,7 @@ FIELDS = {"tldr": 34, "problem": 34, "solution": 42}           # most words allo
 ASK = """You summarise AI research abstracts for researchers skimming the news. Use only what the abstract says. Write plain, direct sentences with no hype and no opening like "This paper". Keep technical terms that matter. If the abstract doesn't say something, don't guess. If the abstract asks a question, don't turn it into a claim. When you state a result, use the abstract's own words for its direction, such as lowers or increases.
 Return JSON with:
 tldr: the main result and why it matters, at most 25 words.
-problem: what the abstract says was hard, missing or unknown before this work, at most 25 words. Do not mention the paper's own method. Leave it empty if the abstract names no problem.
+problem: what the abstract says was hard, missing or unknown before this work, at most 25 words. Do not mention the paper's own method. If the abstract names no problem, return an empty string and nothing else.
 solution: how the method works, concretely, at most 30 words. Name the method if it has a name. Do not repeat the tldr."""
 SCHEMA = {"type": "object", "properties": {k: {"type": "string"} for k in FIELDS}, "required": list(FIELDS)}
 
@@ -29,11 +29,15 @@ NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 CLAIMS = re.compile(r"\b(increas|decreas|reduc|lower(?:s|ed|ing)\b|rais(?:e|es|ed|ing)\b|worsen|degrad|doubl|halv|significant|substantial|dramatic|outperform|surpass|state-of-the-art|best\b|first\b|guarantee|prove[sn]?\b|cause[sd]?\b|never\b|always\b|eliminat)", re.I)
 STEM = {"lowers": "lower", "lowered": "lower", "lowering": "lower", "raise": "rais", "raises": "rais", "raised": "rais", "raising": "rais", "proves": "prov", "proven": "prov", "prove": "prov", "causes": "caus", "caused": "caus", "cause": "caus"}
 
+FILLER = re.compile(r"\b(the|this) abstract\b|^(none|n/a|not (specified|stated|mentioned))\b", re.I)
+
 def checked(card, source):
     """The card if it holds up against its source, otherwise None."""
     if not isinstance(card, dict) or not all(isinstance(card.get(k), str) for k in FIELDS):
         return None
     card = {k: re.sub(r"\s+", " ", card[k]).strip() for k in FIELDS}
+    if FILLER.search(card["problem"]):
+        card["problem"] = ""
     if not card["tldr"] or not card["solution"] or any(len(card[k].split()) > n for k, n in FIELDS.items()):
         return None
     known = set(NUMBER.findall(source))

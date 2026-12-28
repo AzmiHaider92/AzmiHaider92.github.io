@@ -113,10 +113,22 @@ PROPER = {v.lower(): v for v in ("NeurIPS", "ICLR", "ICML", "CVPR", "ICCV", "ECC
 def arxiv(days=14):
     """Newest arXiv papers per topic. The comment field often names the venue."""
     ns, out = {"a": "http://www.w3.org/2005/Atom", "x": "http://arxiv.org/schemas/atom"}, []
+    todo, missed, last, row = [(t, 0) for t in CFG["topics"]], [], None, 0
     since = (NOW - dt.timedelta(days=days)).date().isoformat()
-    for t in CFG["topics"]:
+    while todo:
+        t, tried = todo.pop(0)
         q = urllib.parse.urlencode({"search_query": t["arxiv"], "sortBy": "submittedDate", "sortOrder": "descending", "max_results": 60})
-        for e in ET.fromstring(get("https://export.arxiv.org/api/query?" + q)).findall("a:entry", ns):
+        try:
+            found = ET.fromstring(get("https://export.arxiv.org/api/query?" + q, tries=1)).findall("a:entry", ns)
+        except Exception as e:                   # one refused question must not cost the others: ask again at the end
+            last, row = e, row + 1
+            if row == 6:                         # it is refusing everything: carry on without it
+                missed += [t["name"]] + [x["name"] for x, _ in todo]; break
+            if tried < 3: todo.append((t, tried + 1)); time.sleep(45)
+            else: missed.append(t["name"])
+            continue
+        row = 0
+        for e in found:
             aid, date = arxiv_id(e.findtext("a:id", "", ns)), day(e.findtext("a:published", "", ns))
             if not aid or date < since:
                 continue
@@ -130,7 +142,11 @@ def arxiv(days=14):
                 it["signals"]["venue"], it["venue"] = level, " ".join(x for x in (PROPER.get(m[1].lower(), m[1]), m[2]) if x)
                 it["evidence"].append({"label": f"{level.capitalize()}, {it['venue']}", "source": "authors' note on arXiv", "url": it["url"]})
             out.append(it)
-        time.sleep(4)  # arXiv asks for at least 3 seconds between requests
+        time.sleep(8)  # arXiv asks for at least 3 seconds between requests
+    if missed:
+        print("  arXiv gave no answer for:", ", ".join(missed))
+        if len(missed) == len(CFG["topics"]):
+            raise last
     return out
 
 def conferences():
@@ -347,7 +363,7 @@ def prune(items, wanted=()):
         proven = it["quality"] > 0.2 or it["signals"].get("editor")
         slot = (best, proven, it["kind"])
         quota[slot] = quota.get(slot, 0) + 1
-        if quota[slot] <= (30 if proven else 7) and (proven or it["rel"][best] >= 0.6):
+        if quota[slot] <= (24 if proven else 6) and (proven or it["rel"][best] >= 0.6):
             keep.append(it)
     return keep
 
@@ -414,7 +430,7 @@ def main():
     for i in items:
         i["text"] = i.get("text", "")[:TEXT]
     feed = {"updated": NOW.isoformat(timespec="minutes"), "status": status, "hot": hot,
-            "topics": [{k: t[k] for k in ("id", "name", "about")} for t in CFG["topics"]], "items": items}
+            "areas": CFG["areas"], "topics": [{k: t[k] for k in ("id", "name", "area", "about")} for t in CFG["topics"]], "items": items}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(feed, ensure_ascii=False, indent=1))
     print(f"Wrote {len(items)} items to {OUT.name}")

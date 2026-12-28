@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PaperPluck</title>
 <meta name="description" content="Five things worth reading in AI today, picked for your interests.">
-<meta name="claude:search" content="A daily reading page for AI research. A map of tiles shows the topics trending among this week's voted papers, and tapping one lists its papers. Buttons below choose the reader's own topics, today's five picks appear as cards with a one-line summary, the problem and the solution, and tabs lead to conference papers, new papers, articles, tutorials and workshop deadlines. Each item cites its source. A trending papers feed or research radar.">
+<meta name="claude:search" content="A daily reading page for AI research. A map of tiles shows the topics trending among this week's voted papers, and tapping one lists its papers. Five collapsible areas below choose the reader's own topics, today's five picks appear as cards with a one-line summary, the problem and the solution, and tabs lead to conference papers, new papers, articles, tutorials and workshop deadlines. Each item cites its source. A trending papers feed or research radar.">
 <link rel="canonical" href="https://azmihaider92.github.io/paperpluck/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PaperPluck">
 <meta property="og:title" content="PaperPluck: five things worth reading in AI today">
@@ -58,21 +58,25 @@ h1{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}
 #map.some .tile:not([aria-pressed=true]):hover{--off:var(--line)}
 #key{margin-top:.6rem;color:var(--muted);font-size:.92rem}
 .own{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.7rem}.ownh{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.1rem}.own h2{font-size:1.25rem;letter-spacing:-.02em}.ownh p{color:var(--muted);margin-right:auto}.ownh button{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-weight:600}.ownh button:hover{text-decoration:underline}.ownh button:disabled{color:var(--muted);opacity:.55;cursor:default;text-decoration:none}
-.paused .chip,.paused .mine{opacity:.4}
+.paused #areas,.paused .mine{opacity:.45}
+#areas{flex-basis:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin-top:.2rem}
+.area{order:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:.15rem .5rem;padding:.75rem .9rem .7rem;border:1.5px solid var(--line);border-radius:.6rem;background:none;text-align:left}
+.area:hover,.area[aria-expanded=true]{border-color:var(--dot)}.area b{font-weight:650;line-height:1.2}.area b::before{content:"";display:inline-block;width:.65rem;height:.65rem;margin-right:.45rem;border-radius:50%;background:var(--dot)}.area small{grid-column:1/-1;color:var(--muted);font-size:.88rem;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.area i{width:.55rem;height:.55rem;margin:.25rem .15rem 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.area[aria-expanded=true] i{transform:translateY(.25rem) rotate(225deg)}
+.panel{order:2;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.3rem 0 .5rem}.panel .all{min-height:44px;padding:0 .5rem;border:0;background:none;color:var(--accent);font-weight:600}.panel .all:hover{text-decoration:underline}
 #mine{display:contents}
 .chip{min-height:42px;padding:0 1rem;border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--muted);font-weight:600;font-size:.95rem}.chip:hover{border-color:var(--muted);color:var(--ink)}
-#moreT{display:none;min-height:44px;padding:0 .4rem;border:0;background:none;color:var(--accent);font-weight:600}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--t)}
 .mine{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}.mine button{min-height:42px;border:0;background:none;color:var(--ink);font-weight:600;padding:0 .3rem 0 1rem}.mine button+button{padding:0 .9rem 0 .4rem;font-size:1.1rem;font-weight:400}.mine small{font-weight:400;opacity:.7}.mine:has([aria-pressed=true]){background:var(--ink);border-color:var(--ink)}.mine:has([aria-pressed=true]) button{color:var(--background)}
 .own input{width:11rem;min-height:44px;padding:0 1rem;border:1.5px dashed var(--offline);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:16px}
-@media(max-width:44rem){#home span{display:none}.bar{gap:.7rem}.ownh p{order:3;flex-basis:100%}.ownh h2{margin-right:auto}#map{height:440px}.tile:not(.big) .n{padding:1.3rem .5rem .45rem;font-size:.84rem;letter-spacing:-.015em}.tile:not(.big) .n small{font-size:.8rem;letter-spacing:0}.tile .k{top:.35rem;right:.35rem;width:1.25rem;height:1.25rem}.lead{margin-top:.5rem}.chip{min-height:44px;padding:0 .85rem;font-size:.92rem}#mine.few .chip.off{display:none}#mine.few #moreT{display:block}}
+@media(max-width:44rem){#home span{display:none}.bar{gap:.7rem}.ownh p{order:3;flex-basis:100%}.ownh h2{margin-right:auto}#map{height:440px}.tile:not(.big) .n{padding:1.3rem .5rem .45rem;font-size:.84rem;letter-spacing:-.015em}.tile:not(.big) .n small{font-size:.8rem;letter-spacing:0}.tile .k{top:.35rem;right:.35rem;width:1.25rem;height:1.25rem}.lead{margin-top:.5rem}.chip{min-height:44px;padding:0 .85rem;font-size:.92rem}#areas{grid-template-columns:1fr;gap:.45rem}.area,.panel{order:0}.area small{-webkit-line-clamp:1}}
 </style>
 <header class="w">
  <div class="bar"><h1>PaperPluck</h1><a id="home" aria-label="Back to Azmi Haider’s site" href="https://azmihaider92.github.io/">← Back<span> to site</span></a><button id="savedBtn" aria-pressed="false">Saved</button></div>
  <div class="lead"><h2>Trending in AI this week</h2><p id="state">Tap a tile to look inside it.</p></div>
  <div id="map" role="group" aria-label="Trending topics, sized by this week’s votes"></div>
  <p id="key"></p>
- <div class="own"><div class="ownh"><h2>Your topics</h2><p id="note"></p><button id="allOn">Select all</button><button id="allOff">Clear all</button></div><span id="mine"></span><form id="add"><input id="addIn" aria-label="Follow another topic" placeholder="Add a topic" maxlength="40" enterkeyhint="done"></form></div>
+ <div class="own"><div class="ownh"><h2>Your topics</h2><p id="note"></p><button id="allOn">Select all</button><button id="allOff">Clear all</button></div><div id="areas"></div><span id="mine"></span><form id="add"><input id="addIn" aria-label="Follow another topic" placeholder="Add a topic" maxlength="40" enterkeyhint="done"></form></div>
 </header>
 
 <style>
@@ -84,7 +88,7 @@ main{padding-block:1.8rem 3.5rem;min-height:60vh}
 .cover{display:block;overflow:hidden;aspect-ratio:16/9;background:var(--g);color:var(--t)}
 .pic{background:#fff;border-bottom:1px solid var(--line)}.pic img{display:block;width:100%;height:100%;object-fit:contain;padding:4%}.pic.full img{object-fit:cover;padding:0}
 .cover:has(.count){aspect-ratio:3/1;text-decoration:none}
-.band{height:.5rem;background:var(--g)}
+.tag{display:flex;align-items:baseline;gap:.45rem;margin-bottom:.4rem;font-size:.88rem;line-height:1.3;color:var(--muted)}.tag::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--dot,var(--offline))}
 .badge{display:inline-block;margin-top:.35rem;font-size:.92rem;font-weight:600;color:var(--accent);text-decoration:none}.badge:hover{text-decoration:underline}
 .badge span{color:var(--muted);font-weight:400}
 .it{border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
@@ -137,13 +141,15 @@ footer p{max-width:72ch;margin-bottom:.6rem}footer summary{cursor:pointer;min-he
 {
 const $=s=>document.querySelector(s),KEY='paper-signal-v1',DAY=864e5;
 const HALF={paper:25,conference:90,article:100,tutorial:400};      // days until freshness halves
-let st={on:['generative','spatial','probabilistic','cv','representation'],own:[],saved:{},hidden:[]},feed=null,tab='today',more={},openId=null,few=null;
-try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-if(!st.v){                                          // topics chosen before the list changed move to their closest new one
-  const to={diffusion:'generative',fields:'spatial',inference:'probabilistic',vision:'spatial',video:'multimodal',theory:'math'};
-  if(st.on.includes('driving')){st.on=st.on.filter(t=>t!='driving');st.own.push({w:'Autonomous driving',on:true})}
-  st.on=[...new Set(st.on.map(t=>to[t]||t))];st.v=2;
+let st={on:['genmodels','rendering','threed','inverse','probabilistic','representation'],own:[],saved:{},hidden:[]},feed=null,tab='today',more={},openId=null,area=null;
+let stored=false;try{const o=JSON.parse(localStorage.getItem(KEY));if(o){st={...st,v:0,...o};stored=true}}catch{}
+if((st.v||1)<3&&stored){                            // topics chosen before the list changed move to their closest new ones
+  const to={diffusion:['genmodels'],fields:['rendering'],inference:['probabilistic'],vision:['threed'],video:['videogen'],math:['theory'],generative:['genmodels','imagegen'],spatial:['threed','rendering'],cv:['recognition'],efficient:['efficient','compression']},
+   typed={driving:'Autonomous driving',robotics:'Robotics',science:'Scientific discovery',safety:'Safety',data:'Benchmark',continual:'Continual learning',human:'Human-AI'};
+  for(const t of st.on)if(typed[t]&&!st.own.some(o=>o.w==typed[t]))st.own.push({w:typed[t],on:true});
+  st.on=[...new Set(st.on.filter(t=>!typed[t]).flatMap(t=>to[t]||[t]))];
 }
+st.v=3;
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tex=s=>esc(String(s??'').replace(/\$([^$\s](?:[^$]*[^$\s])?)\$/g,(_,m)=>m.replace(/\\(?:mathbb|mathcal|mathrm|text|mathbf)/g,'').replace(/\^\{?([23])\}?/g,(_,n)=>n=='2'?'²':'³').replace(/\\([a-z]+)/gi,'$1').replace(/[{}_^]/g,'')).replace(/--/g,'–'));
@@ -187,8 +193,8 @@ function pickFive(list){                            // greedy, with a penalty fo
 
 /* ---- covers: one flat colour and one drawn idea per topic, varied by the item's id ----
    g ground, t text on it, a and b drawing colours */
-const LOOK={generative:['#174e86','#fff','#8fc6ff','#ff9b8a'],architectures:['#ffc9bd','#3d1420','#c33a4b','#174e86'],probabilistic:['#5a2a6e','#fff','#e3a8f0','#ffcf6b'],spatial:['#8fd0f0','#0c2c46','#174e86','#fff'],representation:['#ffd166','#3a2600','#b2432f','#174e86'],
- multimodal:['#c93b52','#fff','#ffb8ad','#ffe3a3'],llm:['#0f2747','#fff','#6fa8e8','#ffd166'],agents:['#ff8a70','#3b0f0a','#8a1f2e','#fff1d6'],robotics:['#cdbdf2','#26154a','#5a2a6e','#174e86'],math:['#0d5c6b','#fff','#8fe0e6','#ffb8ad'],cv:['#1c6e54','#fff','#9fe0c4','#ffd166'],rl:['#3a3f4b','#fff','#aab4c5','#ffd166'],efficient:['#b9e3a8','#17330f','#2f6b2a','#174e86'],science:['#0f766e','#fff','#9be7dc','#ffd166'],safety:['#8a1f2e','#fff','#ffb3b3','#ffe3a3'],data:['#b8c7dc','#14243a','#174e86','#c93b52'],continual:['#f4b860','#3a2000','#8a4a10','#174e86'],human:['#f3b6d3','#421029','#a02a63','#174e86'],other:['#d5dde7','#202733','#174e86','#c93b52']};
+const LOOK={h0:['#ff8a70','#3b0f0a','#8a1f2e','#fff1d6'],h1:['#0f2747','#fff','#6fa8e8','#ffd166'],h2:['#cdbdf2','#26154a','#5a2a6e','#174e86'],h3:['#1c6e54','#fff','#9fe0c4','#ffd166'],h4:['#174e86','#fff','#8fc6ff','#ff9b8a'],h5:['#c93b52','#fff','#ffb8ad','#ffe3a3'],h6:['#ffd166','#3a2600','#b2432f','#174e86'],h7:['#5a2a6e','#fff','#e3a8f0','#ffcf6b'],h8:['#8fd0f0','#0c2c46','#174e86','#fff'],h9:['#0d5c6b','#fff','#8fe0e6','#ffb8ad'],other:['#d5dde7','#202733','#174e86','#c93b52']};
+const AREA={gen:['#174e86','#fff','#91c4ff'],vis:['#1c6e54','#fff','#6fd0a8'],met:['#6b3283','#fff','#d3a0ea'],sys:['#bf3148','#fff','#ff93a0'],eff:['#ffd166','#3a2600','#ffd166']},area2=t=>AREA[feed.topics.find(x=>x.id==t)?.area],dot=t=>{const a=area2(t);return a?`--dot:light-dark(${a[0]=='#ffd166'?'#d99a00':a[0]},${a[2]})`:''},tint=t=>{const a=area2(t)||LOOK.other;return`--g:${a[0]};--t:${a[1]}`};
 const paint=t=>{const[g,x,a,b]=LOOK[t]||LOOK.other;return`--g:${g};--t:${x};--a:${a};--b:${b}`};
 function rng(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 const A='fill="var(--a)"',B='fill="var(--b)"',SA='fill="none" stroke="var(--a)"',SB='fill="none" stroke="var(--b)"',f=n=>n.toFixed(1),line=p=>'M'+p.map(q=>f(q[0])+' '+f(q[1])).join('L');
@@ -207,7 +213,7 @@ const DRAW={
  driving(r){let s='';const c=(r()-.5)*150;for(const q of[-230,-78,78,230])s+=`<path d="M${200+q} 260Q${f(200+q*.42)} 140 ${f(200+c+q*.05)} 48" ${SA} stroke-width="${Math.abs(q)>100?6:3}" ${Math.abs(q)<100?'stroke-dasharray="22 16"':''}/>`;for(let k=0;k<4;k++){const t=.16+k*.22,x=200+c*(1-t)*.6+(k%2?1:-1)*(20+t*70),y=58+t*165,w=16+t*56;s+=`<rect x="${f(x-w/2)}" y="${f(y-w*.34)}" width="${f(w)}" height="${f(w*.62)}" rx="${f(w*.12)}" ${B}/>`}return s},
  other(r){let s='';for(let k=0;k<26;k++)s+=`<rect x="${f(r()*380)}" y="${f(r()*240)}" width="${f(12+r()*50)}" height="12" ${r()<.3?B:A} transform="rotate(${r()<.5?0:90} 200 130)"/>`;return s}
 };
-const SHAPE={generative:'diffusion',spatial:'vision',probabilistic:'inference',architectures:'fields',multimodal:'video',math:'theory',rl:'driving',science:'inference',data:'llm',human:'agents',continual:'representation',safety:'theory',efficient:'other'};
+const SHAPE={genmodels:'diffusion',imagegen:'cv',videogen:'video',multimodal:'representation',recognition:'cv',videound:'video',lowlevel:'diffusion',threed:'vision',geometry:'vision',rendering:'fields',inverse:'inference',vfm:'cv',vlm:'llm',architectures:'fields',probabilistic:'inference',rl:'driving',optimization:'theory',ssl:'representation',worldmodels:'robotics',reasoning:'theory',efficient:'other',compression:'representation',synthetic:'diffusion'};
 const art=(t,id)=>`<svg class="art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(DRAW[SHAPE[t]||t]||DRAW.other)(rng(id))}</svg>`;
 
 /* ---- the map: this week's trending topics, found by the collector, sized by votes ---- */
@@ -217,7 +223,7 @@ function squarify(v,x,y,w,h){                       // v: [{id,a}] sorted by are
   for(const n of v){const s=Math.min(w,h);if(row.length&&worst([...row,n],s)>worst(row,s))place();row.push(n)}
   if(row.length)place();return out;
 }
-const hot=()=>feed.hot||[],HUES=['agents','llm','robotics','cv','generative','multimodal','representation','probabilistic','spatial','math'];
+const hot=()=>feed.hot||[],HUES=['h0','h1','h2','h3','h4','h5','h6','h7','h8','h9'];
 const inHot=h=>{const n=new Map(h.papers.map((p,k)=>[p,k]));return feed.items.filter(i=>n.has(i.id)).sort((a,b)=>n.get(a.id)-n.get(b.id))};
 function drawing(h,used){                                // the drawing of the followed topic most of its papers sit closest to
   const c={};for(const i of inHot(h))for(const[t,v]of Object.entries(i.rel))c[t]=(c[t]||0)+v;const l=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),k=t=>SHAPE[t]||t,t=l.slice(0,4).find(t=>!used.has(k(t)))||l[0]||'other';used.add(k(t));return t;
@@ -239,9 +245,12 @@ function map(){
     }
     $('#key').textContent=`Found automatically in the papers people voted for on Hugging Face. Size is the share of this week’s votes, arrows compare with the week before. Together these are ${Math.round(all.reduce((a,h)=>a+h.share,0))}% of the votes.`;
   }
-  few??=new Set(st.on.length?st.on:feed.topics.map(t=>t.id));$('#mine').classList.toggle('few',few.size<feed.topics.length);
-  $('#mine').innerHTML=feed.topics.map(t=>`<button class="chip${few.has(t.id)||st.on.includes(t.id)?'':' off'}" data-topic="${esc(t.id)}" aria-pressed="${st.on.includes(t.id)}" title="${esc(t.about)}" style="${paint(t.id)}">${esc(t.name)}</button>`).join('')
-   +st.own.map((o,k)=>`<span class="mine"><button data-own="${k}" aria-pressed="${o.on}">${esc(o.w)} <small>${feed.items.filter(i=>own(i,o.w)).length}</small></button><button data-drop="${k}" aria-label="Remove ${esc(o.w)}">×</button></span>`).join('')+`<button id="moreT">All ${feed.topics.length} topics</button>`;
+  $('#areas').innerHTML=feed.areas.map(a=>{
+    const l=feed.topics.filter(t=>t.area==a.id),on=l.filter(t=>st.on.includes(t.id)),o=area==a.id;
+    return`<button class="area" data-area="${a.id}" aria-expanded="${o}" style="${dot(l[0].id)}"><b>${esc(a.name)}</b><i aria-hidden="true"></i><small>${on.length==l.length?`All ${l.length} selected`:on.length?on.map(t=>esc(t.name)).join(', '):'None selected'}</small></button>`
+     +(o?`<div class="panel" role="group" aria-label="${esc(a.name)}">${l.map(t=>`<button class="chip" data-topic="${esc(t.id)}" aria-pressed="${st.on.includes(t.id)}" title="${esc(t.about)}" style="${tint(t.id)}">${esc(t.name)}</button>`).join('')}<button class="all" data-whole="${a.id}">${on.length==l.length?'Clear these':`Select these ${l.length}`}</button></div>`:'')}).join('');
+  $('#mine').innerHTML=''
+   +st.own.map((o,k)=>`<span class="mine"><button data-own="${k}" aria-pressed="${o.on}">${esc(o.w)} <small>${feed.items.filter(i=>own(i,o.w)).length}</small></button><button data-drop="${k}" aria-label="Remove ${esc(o.w)}">×</button></span>`).join('');
 }
 
 /* ---- items ---- */
@@ -255,10 +264,11 @@ function reason(i){
   return`<a class="badge" href="${link(e.url)}">${esc(e.label)}${src}</a>`;
 }
 function item(i){
-  const t=best(i)&&(i.m.main in LOOK?i.m.main:best(i))||'other',id=esc(i.id),open=openId==i.id,w=i.kind=='workshop',shut=w&&local(i.due)<Date.now()-DAY,c=i.card,one=c?.tldr||i.summary;
+  const t=i.m.r>=.35&&i.m.main||best(i),id=esc(i.id),open=openId==i.id,w=i.kind=='workshop',shut=w&&local(i.due)<Date.now()-DAY,c=i.card,one=c?.tldr||i.summary;
   const days=w&&Math.max(0,Math.ceil((local(i.due)-Date.now())/DAY)),aid=i.id.match(/^\d{4}\.\d+$/)?i.id:i.arxiv,abs=aid?'https://arxiv.org/abs/'+aid:i.url;
   const top=w?`<div class="count">${shut?'<small>Submissions closed</small>':`${days}<small>days left</small>`}</div>`:i.img?`<img src="${/^img\/[\w.]+$/.test(i.img.src)?i.img.src:link(i.img.src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-of="${id}">`:'';
-  return`<article class="it${top?' shown':''}">${top?`<a class="cover${i.img?' pic'+(i.img.type=='preview'?' full':''):''}" href="${link(i.url)}" style="${paint(t)}" tabindex="-1" aria-hidden="true">${top}</a>`:`<div class="band" style="${paint(t)}"></div>`}<div class="in">
+  return`<article class="it${top?' shown':''}">${top?`<a class="cover${i.img?' pic'+(i.img.type=='preview'?' full':''):''}" href="${link(i.url)}" style="${tint(t)}" tabindex="-1" aria-hidden="true">${top}</a>`:''}<div class="in">
+   ${t?`<p class="tag" style="${dot(t)}">${esc(name(t))}</p>`:''}
    <h3><a href="${link(i.url)}">${tex(i.title)}</a></h3>
    ${w?`<span class="badge">${esc(i.venue)} <span>${esc(i.place)}</span></span>`:reason(i)}${one?`<p class="one">${tex(one)}</p>`:''}
    ${open?`${c?`<dl class="ps">${c.problem?`<div><dt>Problem</dt><dd>${tex(c.problem)}</dd></div>`:''}<div><dt>Solution</dt><dd>${tex(c.solution)}</dd></div></dl>`:''}<div class="info">
@@ -274,7 +284,7 @@ function status(){                                  // either your topics or one
   const h=tab.startsWith('hot:')&&hot().find(h=>h.id==tab.slice(4)),n=st.on.length+st.own.filter(o=>o.on).length,all=feed.topics.length+st.own.length;
   $('#tabs').hidden=!!h;$('#trend').hidden=!h;$('.own').classList.toggle('paused',!!h);
   if(h)$('#trend').innerHTML=`<h2>${esc(h.name)}</h2><p>${h.papers.length} trending papers, most votes first</p><button data-back>Back to my topics</button>`;
-  $('#note').textContent=h?`Paused while you look at ${h.name}.`:!n?'None selected.':`${n} of ${all} selected. They choose everything below.`;
+  $('#note').textContent=h?`Paused while you look at ${h.name}.`:!n?'None selected.':`${n} of ${all} selected. Open an area to change them.`;
   $('#allOn').disabled=!h&&n==all;$('#allOff').disabled=!h&&!n;
 }
 function list(){
@@ -300,7 +310,12 @@ const draw=()=>{map();list()};
 /* ---- events ---- */
 const refocus=s=>document.querySelector(s)?.focus({preventScroll:true});
 $('#map').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const t='hot:'+b.dataset.hot;go(tab==t?'today':t);refocus(`[data-hot="${CSS.escape(b.dataset.hot)}"]`);if(tab==t&&$('#list').getBoundingClientRect().top>innerHeight*.75)$('nav').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-$('#mine').addEventListener('click',e=>{if(e.target.id=='moreT'){few=new Set(feed.topics.map(t=>t.id));map();refocus('.chip');return}const c=e.target.closest('[data-topic]');if(c){const t=c.dataset.topic;st.on=st.on.includes(t)?st.on.filter(x=>x!=t):[...st.on,t];keep();if(tab.startsWith('hot:'))tab='today';draw();refocus(`[data-topic="${t}"]`);return}const x=e.target.closest('[data-drop]');if(x){st.own.splice(+x.dataset.drop,1);keep();draw();refocus('#addIn');return}const b=e.target.closest('[data-own]');if(!b)return;const o=st.own[b.dataset.own];o.on=!o.on;keep();if(tab.startsWith('hot:'))tab='today';draw();refocus(`[data-own="${b.dataset.own}"]`)});
+$('#areas').addEventListener('click',e=>{
+  const a=e.target.closest('[data-area]'),w=e.target.closest('[data-whole]'),c=e.target.closest('[data-topic]');
+  if(a){area=area==a.dataset.area?null:a.dataset.area;map();refocus(`[data-area="${a.dataset.area}"]`);return}
+  if(w){const l=feed.topics.filter(t=>t.area==w.dataset.whole).map(t=>t.id),all=l.every(t=>st.on.includes(t));st.on=st.on.filter(t=>!l.includes(t));if(!all)st.on.push(...l);keep();if(tab.startsWith('hot:'))tab='today';draw();refocus('[data-whole]');return}
+  if(c){const t=c.dataset.topic;st.on=st.on.includes(t)?st.on.filter(x=>x!=t):[...st.on,t];keep();if(tab.startsWith('hot:'))tab='today';draw();refocus(`[data-topic="${t}"]`)}});
+$('#mine').addEventListener('click',e=>{const x=e.target.closest('[data-drop]');if(x){st.own.splice(+x.dataset.drop,1);keep();draw();refocus('#addIn');return}const b=e.target.closest('[data-own]');if(!b)return;const o=st.own[b.dataset.own];o.on=!o.on;keep();if(tab.startsWith('hot:'))tab='today';draw();refocus(`[data-own="${b.dataset.own}"]`)});
 $('#mine').addEventListener('keydown',e=>{const k=e.target.dataset?.own;if(k!=null&&/Delete|Backspace/.test(e.key)){e.preventDefault();st.own.splice(+k,1);keep();draw();refocus('#addIn')}});
 $('#add').addEventListener('submit',e=>{e.preventDefault();const w=$('#addIn').value.trim();if(w.length<2)return;const had=st.own.find(o=>norm(o.w)==norm(w));if(had)had.on=true;else st.own.push({w,on:true});tidy();$('#addIn').value='';keep();if(tab.startsWith('hot:'))tab='today';draw()});
 if(location.hash=='#share')document.documentElement.classList.add('share');

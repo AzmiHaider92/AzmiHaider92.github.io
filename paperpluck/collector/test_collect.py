@@ -49,7 +49,7 @@ p = by["Neural fields via flow matching"]
 assert p["signals"] == {"upvotes": 80, "stars": 10, "venue": "oral", "citations": 30}, p["signals"]
 assert {e["source"] for e in p["evidence"]} == {"Hugging Face", "authors' note on arXiv", "Semantic Scholar"} and len(p["evidence"]) == 3
 assert not p.get("code"), "unsafe link kept"
-assert p["rel"]["spatial"] > .6 and p["rel"]["generative"] > .6 and p["quality"] > .85
+assert p["rel"]["rendering"] > .6 and p["rel"]["genmodels"] > .6 and p["quality"] > .85
 assert "Grain yield statistics" not in by and "LLM" not in by
 assert by["A tutorial on diffusion models"]["kind"] == "tutorial" and by["A tutorial on diffusion models"]["summary"] == "Hi"
 assert by["LLM reasoning notes"]["url"] == "https://x.example/a"
@@ -84,6 +84,7 @@ assert cards.checked({**good, "tldr": "Runs 4x faster."}, SRC) is None, "made-up
 assert cards.checked({**good, "tldr": "word " * 60}, SRC) is None and cards.checked({"tldr": "x"}, SRC) is None
 assert cards.checked({**good, "solution": "It increases error."}, SRC) is None, "a result the abstract doesn't state"
 assert cards.checked({**good, "solution": "It lowers error."}, SRC + " It lowers error.")
+assert cards.checked({**good, "problem": "The abstract does not specify a problem."}, SRC)["problem"] == ""
 paper = lambda n, **k: {"id": n, "kind": "paper", "title": n, "text": SRC * 10, "rel": {"cv": .9}, "quality": .5, **k}
 q = [paper("a"), paper("b"), paper("c", card=good), paper("d", kind="article"), paper("e", text="")]
 assert [i["id"] for i in cards.order(q, ["b"])] == ["b", "a"]
@@ -94,4 +95,12 @@ cards.write(cards.order(q, ["b"]), model, 1)
 assert q[1]["card"] == good and "card" not in q[0] and q[0]["nocard"]
 long = c.merge([[{"title": "T", "url": "u", "signals": {}, "evidence": [], "text": "short"}], [{"title": "T", "url": "u", "signals": {}, "evidence": [], "text": "the whole abstract"}]])
 assert long[0]["text"] == "the whole abstract"
+asked = []
+def flaky(url, *a, **k):                             # arXiv refuses some questions the first time
+    asked.append(url)
+    if asked.count(url) == 1 and len(set(asked)) % 3: raise TimeoutError()
+    return AX.encode()
+c.get = flaky
+assert len(c.arxiv()) == 2 * len(c.CFG["topics"]), "papers lost when arXiv refuses some questions"
+assert {t["area"] for t in c.CFG["topics"]} == {a["id"] for a in c.CFG["areas"]} and len({t["id"] for t in c.CFG["topics"]}) == len(c.CFG["topics"])
 print("All checks passed")
