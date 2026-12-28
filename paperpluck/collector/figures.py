@@ -9,7 +9,7 @@ import html, io, json, os, re, time, urllib.parse, urllib.robotparser
 from pathlib import Path
 
 IMG = Path(__file__).parent.parent / "img"
-MINUTES = float(os.getenv("PICTURE_MINUTES") or 14)           # time per run. arXiv asks for a long gap between requests, so pictures fill in over several runs
+MINUTES = float(os.getenv("PICTURE_MINUTES") or 24)           # time per run. arXiv asks for a long gap between requests, so pictures fill in over several runs
 AGENT = "paper-pluck"
 _robots, _last = {}, {}
 
@@ -46,8 +46,18 @@ def trim(im):
 GOOD = re.compile(r"overview|teaser|pipeline|framework|architecture|illustrat|qualitative|sample|example|visuali|we (?:introduce|present|propose)|our (?:method|approach|model)", re.I)
 LICENCE = re.compile(r"License:\s*(CC[^<\n]{0,40})")
 
-def paper_figure(get, aid):
+def project_link(page):
+    """The paper's own project page, from the links near the top of its arXiv version."""
+    top = page[:page.find("ltx_bibliography")] if "ltx_bibliography" in page else page
+    links = [(html.unescape(u), re.sub(r"<[^>]+>|\s+", " ", t).strip()) for u, t in re.findall(r'<a[^>]+href="(https?://[^"#]+)[^"]*"[^>]*>(.*?)</a>', top[:160000], re.S)]
+    links = [(u, t) for u, t in links if not re.search(r"arxiv\.org|doi\.org|github\.com|huggingface\.co|creativecommons|latexml|cornell|orcid", u)]
+    named = [u for u, t in links if re.search(r"project|website|webpage|homepage", t, re.I)]
+    return next(iter(named + [u for u, t in links if re.search(r"\.github\.io/?", u)][:1]), None)
+
+def paper_figure(get, aid, i=None):
     page = polite(get, f"https://arxiv.org/html/{aid}").decode("utf8", "ignore")
+    if i is not None and not i.get("project") and project_link(page):
+        i["project"] = project_link(page).replace("http://", "https://")
     m = LICENCE.search(page)
     if not m or "ND" in m[1]:
         return None
@@ -77,7 +87,7 @@ def paper_figure(get, aid):
         im.save(IMG / f"{aid}.webp", quality=80, method=6)
         return {"src": f"img/{aid}.webp", "type": "figure", "licence": " ".join(m[1].split()), "w": im.width, "h": im.height}
 
-def preview(get, url):
+def preview(get, url, post=True):
     page = polite(get, url)[:400000].decode("utf8", "ignore")
     for tag in re.findall(r"<meta[^>]+>", page):
         if re.search(r"""(property|name)=["'](og:image|twitter:image)(:url|:src)?["']""", tag):
@@ -87,6 +97,8 @@ def preview(get, url):
                 im = open_image(get(src, tries=1))
                 if im.width >= 400 and 1.1 <= im.width / im.height <= 2.8:
                     return {"src": src, "type": "preview", "w": im.width, "h": im.height}
+    if not post:
+        return None
     # no preview offered: the first real picture in the post, linked from its own site and credited on the page
     start = max(0, page.find("<article"), page.find("<main"))
     for tag in re.findall(r"<img[^>]+>", page[start:])[:8]:
@@ -111,6 +123,11 @@ def find_arxiv(get, title, key):
         if key(p.get("title") or "") == key(title):
             return p
 
+def links(i, p):
+    for field, name in (("project", "projectPage"), ("code", "githubRepo")):
+        if not i.get(field) and re.match(r"https?://", p.get(name) or ""):
+            i[field] = p[name]
+
 def abstracts(items, get, key, gist, limit=200):
     """Conference lists often leave out abstracts. Hugging Face usually has the paper."""
     done = 0
@@ -124,6 +141,7 @@ def abstracts(items, get, key, gist, limit=200):
             continue
         if p:
             i["arxiv"], i["text"] = p["id"], p.get("summary") or ""
+            links(i, p)
             i["summary"] = gist(p.get("ai_summary") or i["text"])
         time.sleep(0.5)
     print(f"  abstracts filled in: {sum(bool(i.get('summary')) for i in items if i.get('asked'))} of {done} looked up")
@@ -133,15 +151,16 @@ def attach(items, get, key, arxiv_id, today, first=(), hot=()):
     strength = lambda i, t: i["rel"].get(t, 0) * (0.35 + 0.65 * i["quality"])
     topics, stop = {t for i in items for t in i["rel"]}, time.time() + MINUTES * 60
     queue, seen = [i for i in items if i["kind"] in ("article", "tutorial")], set()
-    def best(group, per):                        # the strongest papers of each topic in turn
-        lists = [sorted((i for i in items if i["kind"] == "paper" and bool(i.get("venue")) == v), key=lambda i: -strength(i, t)) for t in sorted(group) for v in (True, False)]
+    def best(group, per, kinds=(True, False)):                        # the strongest papers of each topic in turn
+        lists = [sorted((i for i in items if i["kind"] == "paper" and bool(i.get("venue")) == v), key=lambda i: -strength(i, t)) for t in sorted(group) for v in kinds]
         return [l[n] for n in range(per) for l in lists if n < len(l)]
     by_id = {arxiv_id(i["url"]): i for i in items if "arxiv.org" in i["url"]}
     queue += [by_id[p] for p in hot if p in by_id]
-    queue += best(first, 5) + best(topics, 3) + best(topics, 10)
+    queue += best(first, 5) + best(topics, 8, (True,)) + best(topics, 10)
+    queue += sorted((i for i in items if i["kind"] == "paper"), key=lambda i: (not i.get("venue"), -i["quality"]))
     count = {"figure": 0, "preview": 0, "post": 0, "none": 0}; errors = {}
     for i in queue:
-        if i["id"] in seen or i.get("img") or (i.get("tried") and (i["kind"] == "paper" or i.get("tried2"))):
+        if i["id"] in seen or i.get("img") or i.get("tried3"):
             continue
         if time.time() > stop:
             break
@@ -155,14 +174,15 @@ def attach(items, get, key, arxiv_id, today, first=(), hot=()):
         aid = arxiv_id(i["url"]) if "arxiv.org" in i["url"] else i.get("arxiv")
         if not aid and i["kind"] == "paper":
             aid = attempt(find_arxiv, i["title"], key)
-            if aid: aid = i["arxiv"] = aid["id"]
+            if aid:
+                links(i, aid); aid = i["arxiv"] = aid["id"]
         if aid:
-            found = attempt(paper_figure, aid)
+            found = attempt(paper_figure, aid, i)
         if not found and i.get("project"):
-            found = attempt(preview, i["project"])
+            found = attempt(preview, i["project"], False)
         if not found and i["kind"] != "paper" and "arxiv.org" not in i["url"]:
             found = attempt(preview, i["url"])
-        i["tried"] = today; i["tried2"] = 1
+        i["tried"] = today; i["tried3"] = 1
         if found: i["img"] = found
         count[found["type"] if found else "none"] += 1
     used = {}                                    # one picture on several items is a site's logo, not a preview

@@ -72,4 +72,8 @@ assert len(m) == 1 and m[0]["signals"]["venue"] == "award"
 z = [{"kind": "paper", "title": "No abstract here", "quality": .5}]
 figures.abstracts(z, fake, c.key, c.gist)
 assert z[0]["summary"] == "We propose a thing that helps with it." and z[0]["arxiv"] == "2612.00009"
+figures._robots.clear()
+LINKS = '<a href="https://arxiv.org/x">arXiv</a>License: arXiv.org perpetual<a href="https://other.github.io/x">[3]</a><a href="http://mine.example/city">our <b>website</b></a>'
+w = {"title": "x"}
+assert figures.paper_figure(lambda u, **k: b"" if "robots" in u else LINKS.encode(), "2612.00001", w) is None and w["project"] == "https://mine.example/city", w
 print("All checks passed")

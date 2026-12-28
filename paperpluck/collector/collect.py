@@ -257,7 +257,7 @@ def merge(groups):
                 if any(x["label"] == e["label"] and x["url"] != e["url"] for x in old["evidence"]):
                     continue                     # the same reason from the same place, worded once
                 old["evidence"] = [x for x in old["evidence"] if (x["source"], x["url"]) != (e["source"], e["url"])] + [e]
-            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "tried2", "asked", "kw"):
+            for f in ("summary", "text", "by", "code", "venue", "seen", "project", "arxiv", "img", "tried", "tried3", "asked", "kw"):
                 if it.get(f) and not old.get(f):
                     old[f] = it[f]
         for k in keys:
