@@ -1,0 +1,242 @@
+[
+ {
+  "id": "generativemodelingviadrifting",
+  "arxiv": "2602.04770",
+  "title": "Generative Modeling via Drifting",
+  "text": "Generative modeling can be formulated as learning a mapping f such that its pushforward distribution matches the data distribution. The pushforward behavior can be carried out iteratively at inference time, for example in diffusion and flow-based models. In this paper, we propose a new paradigm called Drifting Models, which evolve the pushforward distribution during training and naturally admit one-step inference. We introduce a drifting field that governs the sample movement and achieves equilibrium when the distributions match. This leads to a training objective that allows the neural network optimizer to evolve the distribution. In experiments, our one-step generator achieves state-of-the-art results on ImageNet at 256 x 256 resolution, with an FID of 1.54 in latent space and 1.61 in pixel space. We hope that our work opens up new opportunities for high-quality one-step generation.",
+  "card": {
+   "tldr": "Drifting Models evolve the pushforward distribution during training, enabling one-step inference for high-quality generation.",
+   "problem": "Iterative inference is required in existing generative models like diffusion and flow-based models.",
+   "solution": "Drifting Models use a drifting field to evolve the pushforward distribution during training, allowing one-step inference."
+  },
+  "seconds": 21.0
+ },
+ {
+  "id": "djviewloopingtransformersformultiview3dr",
+  "arxiv": "2605.30215",
+  "title": "Déjà View: Looping Transformers for Multi-View 3D Reconstruction",
+  "text": "Recent feed-forward 3D reconstruction transformers have scaled to over a billion parameters, following the broader trend of increasing model capacity in computer vision. Yet emerging evidence suggests that contiguous transformer layers often behave like repeated applications of similar operations, and multi-view reconstruction transformers refine their predictions progressively across decoder depth. We posit that model depth partially buys iteration, paid for inefficiently in unique parameters, and instead make that iteration explicit in architecture. Our model, DéjàView, applies a single looped transformer block recurrently to per-view features for K refinement steps. Trained once, it exposes K as an inference-time compute knob, matching or outperforming substantially larger feed-forward baselines across five reconstruction benchmarks spanning indoor, outdoor, object-centric, and driving scenes, while using a fraction of their parameters and comparable or lower compute. Importantly, the same looped block formulation outperforms an otherwise identical variant with independent per-step parameters under matched training data and compute, suggesting that explicit iteration is not merely a compute-efficient substitute for capacity but a stronger inductive bias for multi-view 3D reconstruction.",
+  "card": {
+   "tldr": "DéjàView uses a single looped transformer block for multi-view 3D reconstruction, achieving performance comparable to larger models with fewer parameters.",
+   "problem": "Contiguous transformer layers in 3D reconstruction often behave like repeated similar operations, inefficiently using parameters for iteration.",
+   "solution": "DéjàView applies a single looped transformer block recurrently to per-view features for K refinement steps, exposing K as an inference-time knob."
+  },
+  "seconds": 19.0
+ },
+ {
+  "id": "3radapterretrievalrewiringandrefinementf",
+  "arxiv": "2611.11964",
+  "title": "3R-Adapter: Retrieval, Rewiring, and Refinement for Efficient Adaptation of 3D Reconstruction Model",
+  "text": "Feed-forward 3D reconstruction models have demonstrated strong generalization under large-scale pre-training, yet they struggle in long-tail scenarios such as low-light reconstruction, joint human-scene reconstruction, and test-time adaptation. We observe relational attention structure collapse, manifested as the failure of cross-view correspondences, as a primary cause of these limitations. While adaptation offers a practical way to bridge this gap, existing parameter-efficient fine-tuning (PEFT) approaches mainly perform channel-wise feature adjustment and lack mechanisms to explicitly adapt relational structures, leaving correspondence failures unresolved. In this work, we formulate adaptation of 3D reconstruction models as a problem of correspondence recovery under domain shift and propose 3R-Adapter, a PEFT paradigm for long-tail 3D reconstruction scenarios. Our method consists of three components: Deformable Retrieval for task-adaptive relation candidate retrieval, Relational Rewiring for reconstructing cross-view relational structures, and Consistency Refinement for injecting the rewired relations into stable predictions. Extensive experiments on low-light reconstruction, joint human-scene reconstruction, and test-time adaptation demonstrate that our approach significantly improves robustness over existing PEFT methods while maintaining efficient lightweight adaptation. Our code is released at https://github.com/PKU-OV3-LAB/3R-Adapter.",
+  "card": {
+   "tldr": "3R-Adapter improves 3D reconstruction robustness in long-tail scenarios by explicitly recovering relational structures.",
+   "problem": "Feed-forward 3D models fail in long-tail scenarios due to relational attention structure collapse and correspondence failures.",
+   "solution": "3R-Adapter uses Deformable Retrieval, Relational Rewiring, and Consistency Refinement to recover cross-view relational structures."
+  },
+  "seconds": 19.6
+ },
+ {
+  "id": "flowdppodivergenceproximalpolicyoptimiza",
+  "arxiv": "2606.11025",
+  "title": "Flow-DPPO: Divergence Proximal Policy Optimization for Flow Matching Models",
+  "text": "Recent work has demonstrated that online reinforcement learning (RL) can substantially improve the quality and alignment of flow matching models for image and video generation. Methods such as Flow-GRPO and CPS cast the denoising process as a Markov Decision Process and apply PPO-style ratio clipping to enforce a trust region. However, we argue that ratio clipping is structurally ill-suited for flow models: the probability ratio between new and old policies is a noisy, single-sample estimate of the true policy divergence, leading to over-constraining in some regions of the trajectory and under-constraining in others. We propose Flow-DPPO (Flow Divergence Proximal Policy Optimization), which replaces ratio clipping with a divergence proximal constraint. A key observation is that the per-step policy in flow models is Gaussian, enabling exact and cheap computation of the KL divergence between old and new policies. Flow-DPPO employs an asymmetric divergence mask that blocks gradient updates only when they simultaneously move away from the trusted region and violate the divergence threshold. Experiments show that Flow-DPPO achieves higher rewards with better KL-proximal efficiency, alleviates catastrophic forgetting, promotes balanced multi-objective optimization, and enables stable multi-epoch training where ratio clipping degrades. Code and models are available at https://github.com/Tencent-Hunyuan/UniRL/tree/main/FlowDPPO.",
+  "card": {
+   "tldr": "Flow-DPPO replaces ratio clipping in flow matching RL with a divergence proximal constraint for better stability.",
+   "problem": "Ratio clipping in flow models is ill-suited because the probability ratio is a noisy, single-sample estimate of true policy divergence.",
+   "solution": "Flow-DPPO uses a divergence proximal constraint, leveraging the Gaussian nature of per-step policies for exact KL divergence computation."
+  },
+  "seconds": 20.9
+ },
+ {
+  "id": "helix4dcomplex4dmeshgeneration",
+  "arxiv": "2605.26109",
+  "title": "Helix4D: Complex 4D Mesh Generation",
+  "text": "Current video-to-4D methods struggle with complex topology changes, transparent materials, thin structures, and inner surfaces. We present Helix4D, a dynamic mesh generation framework by inheriting the expressive representation of Trellis2, adapting it from image-to-3D to video-conditioned 4D generation. Our design arises from two key questions: (a) how to enable Trellis2's frame-local attention to share information across frames while preserving its pretrained quality on rare cases such as transparent objects and inner surfaces, and (b) how to inject temporal information into a purely 3D positional encoding without breaking pretrained capabilities. We address (a) with a sliding-window cross-frame attention and anchor on the first frame. The first frame is generated by the base Trellis2 model and injected into our model, letting it inherit Trellis2's quality in rare cases through cross-frame attention. We address (b) with a 4D temporal encoding that repurposes redundant low-frequency spatial RoPE bands for time, extending the encoding from 3D with no additional parameters. Extensive experiments show the effectiveness of Helix4D for high-quality dynamic mesh generation on ActionBench and our own challenging complex dynamics set.",
+  "card": {
+   "tldr": "Helix4D generates complex 4D meshes by adapting Trellis2 for video conditioning, handling topology changes and transparency.",
+   "problem": "Existing video-to-4D methods struggle with complex topology changes, transparent materials, thin structures, and inner surfaces.",
+   "solution": "Helix4D uses sliding-window cross-frame attention and a 4D temporal encoding repurposing low-frequency spatial RoPE bands."
+  },
+  "seconds": 19.1
+ },
+ {
+  "id": "strongstochasticflowmaps",
+  "arxiv": "2606.01086",
+  "title": "Strong Stochastic Flow Maps",
+  "text": "Flow and diffusion models generate high-quality samples in many modalities; however, many network evaluations are required during inference due to numerical integration of an underlying differential equation. Flow maps alleviate this problem by learning the solution map of the differential equation directly, enabling few-step sampling. Yet, current methods are restricted to approximating the solution map of ODEs. These methods can be used to learn the transition kernel of an SDE, thereby obtaining a solution map that recovers the marginal distributions of the process (weak convergence) rather than the solution path (strong convergence). We propose Strong Stochastic Flow Maps (SSFMs) as a novel framework for learning the strong solution map of additive-noise SDEs, directly generalizing deterministic flow maps to the stochastic setting. Further, a polynomial approximation to Brownian motion is introduced and shown to converge pathwise. These results enable a simulation-free training objective for the solution map of diffusion models. We demonstrate that SSFMs outperform previous stochastic flow map methods on image generation and enable few-step sampling of molecular systems.",
+  "card": {
+   "tldr": "SSFMs learn the strong solution map for additive-noise SDEs, enabling few-step sampling and simulation-free training.",
+   "problem": "Existing flow map methods approximate ODE solutions, only recovering marginal distributions, not the strong solution path of SDEs.",
+   "solution": "SSFMs learn the strong solution map of additive-noise SDEs, using a polynomial approximation to Brownian motion."
+  },
+  "seconds": 17.2
+ },
+ {
+  "id": "2612.22573",
+  "arxiv": "2612.22573",
+  "title": "360°-JEPA: Latent Prediction Is All You Need",
+  "text": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360^circ-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective---predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions. One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that predicting already visible rays across rotated frames drives most of the gain by directly suppressing projection-induced feature drift. Without task priors or architectural customization, the same recipe improves rotated segmentation across 15 of 16 diverse pretrained backbones---and even upgrades task-distilled panoramic encoders---while scaling monotonically across six DINOv3 capacities from 21M to 6.7B parameters to reach 54.98 upright and 54.49 rotated mIoU, virtually closing the orientation gap. Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+  "card": {
+   "tldr": "Latent prediction on spheres improves 360° geometry understanding using unmodified visual encoders.",
+   "problem": "Plain pretrained visual encoders struggle to master 360° panoramic geometry using only latent prediction.",
+   "solution": "360°-JEPA adapts encoders by predicting momentum-teacher representations along aligned physical rays."
+  },
+  "seconds": 20.7
+ },
+ {
+  "id": "2603.28764",
+  "arxiv": "2603.28764",
+  "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
+  "text": "Similarity measures such as centred kernel alignment (CKA) or representational similarity analysis (RSA) are widely used to compare the representational geometries employed by different neural networks to solve the same task. Yet, because existing methods compare the extrinsic geometry of representations in state space, rather than their intrinsic geometry, they may fail to capture subtle yet crucial distinctions between fundamentally different computations. Here, we introduce metric similarity analysis (MSA), a novel method which leverages tools from Riemannian geometry to compare the intrinsic geometry of neural representations under the manifold hypothesis. We show that MSA can be used to (i) disentangle neural computations of deep networks in rich vs. lazy learning regimes, (ii) compare the dynamics of recurrent neural networks and state-space models, and (iii) investigate the statistical manifolds of diffusion models. Overall, we introduce a mathematically grounded and broadly applicable framework to understand the mechanisms behind neural computations by contrasting their intrinsic geometries.",
+  "card": {
+   "tldr": "Metric Similarity Analysis (MSA) uses Riemannian geometry to compare the intrinsic geometry of neural representations.",
+   "problem": "Existing similarity measures compare extrinsic geometry, failing to capture subtle distinctions in intrinsic neural computation.",
+   "solution": "MSA leverages Riemannian geometry tools to compare the intrinsic geometry of neural representations under the manifold hypothesis."
+  },
+  "seconds": 14.8
+ },
+ {
+  "id": "mindalignbridgingeegvisionandlanguagefor",
+  "arxiv": "2605.24523",
+  "title": "MindAlign: Bridging EEG, Vision, and Language for Zero-Shot Visual Decoding",
+  "text": "Visual decoding from brain signals is a key challenge at the intersection of computer vision and neuroscience, requiring methods that bridge neural representations and computational models of vision. We introduce a tri-modal contrastive framework for EEG-based visual decoding that aligns EEG, visual, and textual representations within a unified latent space. Our approach follows a two-stage design. First, we pre-train an EEG encoder via masked reconstruction on unlabeled trials, learning spatio-temporal regularities that transfer robustly to downstream tasks. Second, we jointly align EEG, image, and LLM-generated textual descriptions through contrastive learning, where text supervision acts as a semantic regularizer that injects linguistic structure into the shared space without overwhelming the primary EEG-image signal. The encoder integrates subject-specific adaptation, graph-attention over channels, and temporal-spatial convolutional embeddings. On the Things-EEG2 200-way zero-shot benchmark, our framework achieves 54.1% Top-1 and 83.4% Top-5 accuracy, substantially exceeding the strongest prior baseline (32.4% / 64.0%), with paired Wilcoxon tests confirming significance (p < 0.01) over all in-subject baselines. We validate generalization on Things-MEG. Analysis reveals that compact embedding geometries (CN-CLIP) outperform much larger backbones, and that decoding aligns with established neurophysiology of visual processing. This work is a critical step towards robust, semantically-grounded visual decoding from non-invasive temporal neural signals. The source code is publicly available in https://github.com/anon-eeg/eeg_image_decoding.",
+  "card": {
+   "tldr": "A tri-modal contrastive framework aligns EEG, visual, and text representations for zero-shot visual decoding from brain signals.",
+   "problem": "Bridging neural representations from EEG signals with computational models of vision for visual decoding is a key challenge.",
+   "solution": "The framework pre-trains an EEG encoder and then jointly aligns EEG, image, and LLM text descriptions using contrastive learning."
+  },
+  "seconds": 21.6
+ },
+ {
+  "id": "surfloconsistent3dsurfaceflowmodelwithgl",
+  "arxiv": "2606.13644",
+  "title": "Surflo: Consistent 3D Surface Flow Model with Global State",
+  "text": "Geometry is invariant to viewpoint, which makes any collection of images a redundant encoding of a single 3D state. Existing feed-forward reconstruction models fail to exploit this: per-view methods emit overlapping, unaligned pointmaps that grow linearly with input count, while global-latent methods commit to a fixed, low-resolution output. We introduce Surflo, which compresses a variable number of unposed RGB views into K latent tokens-one global state-and decodes oriented 3D surface points by independently transporting them from noise onto the surface via flow matching. This frees the output from any fixed grid or token budget: the same latent yields from a few thousand to a million points in a single forward pass. To suppress the local inconsistencies inherent to independent per-point decoding, an inference-time guidance term correlates nearby points by injecting a photometric gradient during ODE integration. Surflo matches or surpasses feed-forward baselines on surface metrics, runs an order of magnitude faster than optimization-based methods that require hundreds of views, and is the only feed-forward approach to combine a global latent with arbitrary-resolution decoding.",
+  "card": {
+   "tldr": "Surflo compresses variable views into global latent tokens, decoding oriented 3D surface points via flow matching.",
+   "problem": "Existing methods either produce overlapping pointmaps or commit to fixed, low-resolution outputs, failing to exploit 3D invariance.",
+   "solution": "Surflo compresses views into K latent tokens and decodes oriented 3D surface points using flow matching with an inference-time guidance term."
+  },
+  "seconds": 18.1
+ },
+ {
+  "id": "2612.34577",
+  "arxiv": "2612.34577",
+  "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+  "text": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++. For each scene, a coding agent estimates the layout from multiple views and writes Python code to construct the geometry, assign materials, and set up lighting. It then renders the scene from the original camera viewpoints and compares the results with the source images to guide further revisions. We review every scene manually before release. Each Blender project preserves the camera trajectory alongside the geometry, materials, and lighting. Users can edit individual objects, add joints and physical properties, and render the resulting changes from the original viewpoints.",
+  "card": {
+   "tldr": "LLScenes provides editable 3D scenes from real scans, allowing physical simulation and object manipulation.",
+   "problem": "Creating high-fidelity, editable 3D scenes from real-world scans for simulation was challenging.",
+   "solution": "A coding agent estimates scene layout and writes Python code to construct geometry, materials, and lighting in Blender."
+  },
+  "seconds": 16.1
+ },
+ {
+  "id": "2612.41291",
+  "arxiv": "2612.41291",
+  "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+  "text": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
+  "card": {
+   "tldr": "A new benchmark tests coding agents' ability to handle evolving game requirements across multiple dialogue turns.",
+   "problem": "Testing only the latest request can miss broken features, and reusing all past tests penalizes requested changes.",
+   "solution": "3DGameAgentBench follows 65 3D games through 529 requests, using request history to determine test expectations."
+  },
+  "seconds": 17.9
+ },
+ {
+  "id": "2612.41450",
+  "arxiv": "2612.41450",
+  "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+  "text": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+  "card": {
+   "tldr": "RSIBench tests if agents can improve their own harnesses, showing some models achieve performance gains on unseen tasks.",
+   "problem": "It was unclear if current agents could improve their own harnesses and if those improvements generalized to new tasks.",
+   "solution": "RSIBench tests agents revising their open-source Pi harness using task trajectories, evaluating the final harness on held-out tasks."
+  },
+  "seconds": 22.1
+ },
+ {
+  "id": "2612.37536",
+  "arxiv": "2612.37536",
+  "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+  "text": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
+  "card": {
+   "tldr": "Dedicated memory-writing models improve long-term agent memory by balancing information completeness, structure, and cost.",
+   "problem": "General-purpose LLMs struggle to simultaneously control information completeness, structural consistency, and output cost in memory writing.",
+   "solution": "MemoraX W1 uses a five-field protocol and two sequential RL phases (Quality Writer, Efficient Writer) for structured memory generation."
+  },
+  "seconds": 22.7
+ },
+ {
+  "id": "2612.41456",
+  "arxiv": "2612.41456",
+  "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+  "text": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.",
+  "card": {
+   "tldr": "A native MLLM unifies streaming spatial reasoning and 3D reconstruction in a single causal pass.",
+   "problem": "3D reconstruction models lack reasoning, while MLLMs provide partial geometry or require external 3D modules.",
+   "solution": "Uspace is a native MLLM using StreamLink for early temporal modeling to decode depth and camera pose directly."
+  },
+  "seconds": 21.2
+ },
+ {
+  "id": "2612.37079",
+  "arxiv": "2612.37079",
+  "title": "Parallelizing Flows for One-Pass Action Generation",
+  "text": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30times end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+  "card": {
+   "tldr": "OneFlow enables one-pass action generation for flow-based policies by parallelizing sequential denoising across replanning steps.",
+   "problem": "Iterative denoising in flow-based robot policies causes bottlenecks in closed-loop responsiveness.",
+   "solution": "OneFlow maintains rolling action chunks at staggered noise levels, advancing them in parallel during a single forward pass."
+  },
+  "seconds": 21.6
+ },
+ {
+  "id": "2612.34550",
+  "arxiv": "2612.34550",
+  "title": "Ichnia: From General to Medical Deep Research",
+  "text": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific understanding or clinical recommendations. We introduce Ichnia, a family of 35B-A3B agents for general (Ichnia-base) and medical (Ichnia-med) deep research. To preserve key information across context compression, both agents maintain a structured research state that records candidate answers, supporting and conflicting evidence, and open questions. Each state update is checked against tool outputs to maintain consistency and source traceability. Training combines supervised fine-tuning and reinforcement learning on multi-step research tasks, with trajectories selected for factual accuracy, evidence support, and search quality. Ichnia-med additionally draws on medical literature curated for relevance and timeliness and receives specialized training in medical evidence synthesis. Ichnia-base led agents below 40B parameters across six general benchmarks, scoring 88.1% on BrowseComp and 63.5% on the text-only subset of Humanity's Last Exam with tools. Ichnia-med scored 52.4/100 on MedProbeBench for guideline generation and 20.8/100 on GuideEvo-Bench for guideline revision, leading compact agents and outperforming two of three larger open-weight models on each benchmark. Analysis of execution traces showed that Ichnia reformulated queries in response to new clues and adjusted the balance between search and reading across tasks. We will open-source Ichnia-base and release a subset of our training data to support further research on medical evidence synthesis and guideline updates, helping connect emerging medical evidence with clinical practice.",
+  "card": {
+   "tldr": "Ichnia agents perform deep research, with Ichnia-med specifically handling medical evidence synthesis and guideline revision.",
+   "problem": "Deep research agents need to assess evidence strength and determine when to revise scientific understanding in medicine.",
+   "solution": "Ichnia agents maintain a structured research state, using SFT and RL on multi-step tasks, with Ichnia-med using curated medical literature."
+  },
+  "seconds": 22.1
+ },
+ {
+  "id": "2612.41443",
+  "arxiv": "2612.41443",
+  "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+  "text": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
+  "card": {
+   "tldr": "PixRenderer is a VAE-free streaming generative renderer that achieves high quality while being significantly faster and more memory efficient.",
+   "problem": "Current generative renderers using 3D VAEs are slow, tint the output, and delay chunk decoding for interactive use.",
+   "solution": "PixRenderer uses VAE-Free In-Context Structure Conditioning for geometry and a Feature-Coupled Streaming Decoder for pixel output."
+  },
+  "seconds": 21.3
+ },
+ {
+  "id": "2612.37032",
+  "arxiv": "2612.37032",
+  "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+  "text": "Human egocentric video captures dexterous manipulation at scale. Robots learning from it need supervision for hand-object approach, contact onset, and changes in tactile response during contact. Touch-AoE unifies this supervision using measured geometry and touch. We define the Ego Hand Interface (EHI) to represent hand pose, a surface interaction field (SIF), contact, and relative tactile response on a shared hand mesh. We introduce FeelFormer, a model that jointly predicts these fields for both hands from four consecutive RGB frames and camera intrinsics. We train it using hand poses, object motion capture, and tactile glove measurements synchronized with egocentric video. Our public evaluation spans 14 datasets. Bidirectional appearance pairing and regional contrastive learning reduce aligned joint error by 2.0 mm on real gloved video and raise response cIoU by 9.0 percentage points on edited bare-hand video. FeelFormer improves response vIoU over tactile specialists. Two high-precision systems provide geometry and touch for Touch-AoE GT. Qualitative examples on in-the-wild egocentric video show FeelFormer generalizing to novel objects in unseen scenes. We validate the transferability and scaling effects of FeelFormer Annotations for tactile forecasting on a physical dexterous hand. We publicly release FeelFormer, Touch-AoE GT, and FeelFormer Annotations.",
+  "card": {
+   "tldr": "Touch-AoE unifies tactile and geometric supervision for egocentric hand manipulation using FeelFormer.",
+   "problem": "Robots learning from egocentric video lack supervision for hand-object approach, contact onset, and tactile response.",
+   "solution": "FeelFormer jointly predicts hand pose, surface interaction field, contact, and tactile response from RGB frames and intrinsics."
+  },
+  "seconds": 20.3
+ },
+ {
+  "id": "2612.35523",
+  "arxiv": "2612.35523",
+  "title": "States Before Pixels: Large-scale Text-to-Video Generation in Representation Space",
+  "text": "Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance. While representation autoencoders have shown promise for image generation, representation-space video generation remains largely underexplored, with the higher dimensionality of video representations posing additional challenges. In this paper, we demonstrate that native video representations can serve as effective modeling targets for large-scale, open-domain text-to-video generation. Our approach, WorldFlow, separates world-state modeling from visual rendering: a text-conditioned flow model first generates latent world states directly in native V-JEPA space, and a second-stage flow model then renders these states into high-quality videos in VAE space. This design retains the learned semantic structure of pretrained video representations as the basis for generation, while allowing fine visual details to be synthesized in a space designed for reconstruction. To enable effective diffusion-transformer denoising in this high-dimensional representation space, we systematically study its geometry and prediction parameterization. We find that by conducting Riemannian flow matching on the native representation manifold with v-prediction, high-dimensional video representations can be effectively modeled without introducing additional compression. Extensive experiments demonstrate that WorldFlow achieves high-quality text-to-video generation. Beyond RGB, the same generated world states can be readily rendered into well-aligned multimodal outputs such as depth, optical flow, segmentation, and human pose. These results demonstrate the feasibility of generating unified world states containing appearance, semantics, geometry, and dynamics within a shared representation.",
+  "card": {
+   "tldr": "WorldFlow generates video from text by modeling latent world states in representation space, allowing for multi-modal output.",
+   "problem": "Representation-space video generation is underexplored, and the high dimensionality of video representations presents modeling challenges.",
+   "solution": "WorldFlow uses a text-conditioned flow model to generate latent world states in V-JEPA space, followed by a second-stage flow model for rendering."
+  },
+  "seconds": 21.4
+ }
+]
